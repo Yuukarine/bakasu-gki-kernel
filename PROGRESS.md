@@ -439,3 +439,7 @@ rejected exit2: protected flag disabled/missing: CONFIG_KPROBES. Both supplied
 working and actual test04 use y. No gate/config weakened; explicit user decision
 pending before dispatch/build/package test05. No test05 ZIP or runtime repair
 claimed. Reference clones removed; sim_baseline and test01..04 hashes preserved.
+
+
+## Overnight research completed on isolated branch
+Research based f26f3f4 on research/stealth-overnight; see docs/overnight-research/FINAL_MORNING_REPORT.md and PROGRESS.md (Phase1..5 DONE; ALL_PHASES_COMPLETE). Pristine protected-export baseline gate + negative fixtures only; no kernel/config/AK3/source-pin changes. Rust12/12,ShellCheck/actionlint,YAML,11shellfixturesPASS. Rechecked real test05 stock15615/WLAN3081/consumer2642(46):0missing/CRCdrift; protected330 input byte-identical. Garuda6 mapping and PJF110 L1 restoration remain unproven, no bypass success claimed.18 clones cleaned; original30 local-build/baseline file hashes preserved; no device commands or production workflows. Main5d66260 unchanged; local research branch only.

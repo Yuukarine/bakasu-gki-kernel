@@ -41,3 +41,34 @@ for mutation in missing wrong-crc unrelated; do
   grep -Fq 'exactly four verified ROM TIPC exports' "$tmp/error"
 done
 printf 'ROM export policy fixtures: PASS\n'
+# Keep every unrelated protected row, not merely the expected count.
+printf 'other_protected\nsecond_protected\nrfkill_alloc\nrfkill_register\ntipc_dump_done\ntipc_dump_start\ntipc_nl_sk_walk\ntipc_sk_fill_sock_diag\n' > "$tmp/pristine"
+cp "$tmp/pristine" "$tmp/source/android/abi_gki_protected_exports_aarch64"
+cp "$tmp/good-exports" "$tmp/exports"
+python3 "$root/scripts/prepare_rom_module_exports.py" --source "$tmp/source" --exports "$tmp/exports" --baseline-protected "$tmp/pristine"
+cp "$tmp/source/android/abi_gki_protected_exports_aarch64" "$tmp/intact"
+python3 "$root/scripts/prepare_rom_module_exports.py" --check-only --source "$tmp/source" --exports "$tmp/exports" --baseline-protected "$tmp/pristine"
+for mutation in deleted substituted whitespace crlf; do
+  case $mutation in
+    deleted) printf 'other_protected\n' ;;
+    substituted) printf 'other_protected\nwrong_protected\n' ;;
+    whitespace) printf 'other_protected \nsecond_protected\n' ;;
+    crlf) printf 'other_protected\r\nsecond_protected\r\n' ;;
+  esac > "$tmp/source/android/abi_gki_protected_exports_aarch64"
+  cp "$tmp/source/android/abi_gki_protected_exports_aarch64" "$tmp/before"
+  for mode in apply check; do
+    args=()
+    [[ $mode == check ]] && args+=(--check-only)
+    if python3 "$root/scripts/prepare_rom_module_exports.py" "${args[@]}" --source "$tmp/source" --exports "$tmp/exports" --baseline-protected "$tmp/pristine" > "$tmp/error" 2>&1; then
+      echo "unrelated protected change accepted: $mutation/$mode" >&2; exit 1
+    fi
+    grep -Fq 'unrelated protected exports changed' "$tmp/error"
+    cmp "$tmp/before" "$tmp/source/android/abi_gki_protected_exports_aarch64"
+  done
+done
+cp "$tmp/intact" "$tmp/source/android/abi_gki_protected_exports_aarch64"
+python3 "$root/scripts/prepare_rom_module_exports.py" --source "$tmp/source" --exports "$tmp/exports" --baseline-protected "$tmp/pristine"
+cmp "$tmp/intact" "$tmp/source/android/abi_gki_protected_exports_aarch64"
+[[ $(grep -Fc -- "--baseline-protected \"\$baseline\"" "$root/.github/workflows/build-oneplus.yml") == 2 ]]
+grep -Fq 'show HEAD:android/abi_gki_protected_exports_aarch64' "$root/.github/workflows/build-oneplus.yml"
+printf 'ROM protected integrity fixtures: PASS (delete, substitute, whitespace, CRLF, no-write, idempotence, CI contract)\n'
