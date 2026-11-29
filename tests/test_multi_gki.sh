@@ -6,3 +6,6 @@ export PYTHONDONTWRITEBYTECODE=1
 python3 tests/test_multi_gki.py
 
 python3 tests/test_pixel_consumers.py
+
+python3 tests/test_page_guard.py
+python3 tests/test_oplus_enrollment.py

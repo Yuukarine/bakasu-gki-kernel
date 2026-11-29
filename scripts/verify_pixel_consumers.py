@@ -8,7 +8,7 @@ import zipfile
 from gki_profiles import ROOT, require, sha, profile
 from verify_qemu_log import check
 from verify_staging_guard import verify as guard_verify
-from render_universal_ak3 import render
+from render_universal_ak3 import installer_for_artifact
 
 
 def rows(path, width):
@@ -92,7 +92,7 @@ def qualify(descriptor, bundle, qemu_log):
     require(result['modules'] == d['expected_modules'] and result['imports'] == d['expected_imports'], 'inventory count mismatch')
     p = profile(ROOT / d['parent_profile'])
     require(d['linux_release'] == p['release'], 'candidate release/profile mismatch')
-    expected = render((ROOT / p['packager']['template'] / 'anykernel.sh').read_text(), p)
+    expected = installer_for_artifact((ROOT / p['packager']['template'] / 'anykernel.sh').read_text(), p, sha(b / 'kernel.zip'))
     with zipfile.ZipFile(b / 'kernel.zip') as z:
         require(z.testzip() is None and z.read('anykernel.sh').decode() == expected, 'AK3 installer mismatch')
     guard = guard_verify(expected, p)

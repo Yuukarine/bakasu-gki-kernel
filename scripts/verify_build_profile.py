@@ -102,8 +102,8 @@ def verify(ns):
         require(z.read('Image') == image.read_bytes(), 'package/Image mismatch')
         expected_installer = (ROOT / p['packager']['template'] / 'anykernel.sh').read_text()
         if p['route'] == 'aosp':
-            from render_universal_ak3 import render
-            expected_installer = render(expected_installer, p)
+            from render_universal_ak3 import installer_for_artifact
+            expected_installer = installer_for_artifact(expected_installer, p, sha(package))
         require(z.read('anykernel.sh') == expected_installer.encode(), 'wrong AK3 route/guard/KMI')
         require(__import__('hashlib').sha256(z.read('tools/ak3-core.sh')).hexdigest() == p['packager']['core_sha256'], 'unpinned AK3 core')
         for name, expected in p['packager']['framework_sha256'].items():

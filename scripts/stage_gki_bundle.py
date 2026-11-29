@@ -9,7 +9,7 @@ import pathlib
 import shutil
 import subprocess
 from gki_profiles import profile, release_gate, require, sha
-from render_universal_ak3 import render
+from render_universal_ak3 import installer_for_artifact
 from verify_qemu_log import check
 
 
@@ -52,7 +52,7 @@ def stage(profile_path, bundle, output, run_id):
     subprocess.run(['unzip', '-tq', str(out / name)], check=True)
     # Exercise the generated installer guard in a host harness, never on a device.
     from verify_staging_guard import verify
-    guard = verify(render(pathlib.Path(p['packager']['template'], 'anykernel.sh').read_text(), p), p)
+    guard = verify(installer_for_artifact(pathlib.Path(p['packager']['template'], 'anykernel.sh').read_text(), p, sha(source / 'kernel.zip')), p)
     check((source / 'qemu.log').read_text())
     files = {f.name: sha(f) for f in out.iterdir() if f.is_file()}
     (out / 'SHA256SUMS.txt').write_text(''.join(f'{v}  {k}\n' for k, v in sorted(files.items())))

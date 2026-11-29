@@ -720,6 +720,24 @@
       "active_susfs": "NOT QUALIFIED",
       "zip_sha256": null,
       "reason": "Native API/lifetime port unresolved; no proof that a correct zero-drift port is impossible"
+    },
+    "status": "blocked",
+    "current_evidence": {
+      "apply_check": "exit 1",
+      "reject_paths": [
+        "fs/Makefile",
+        "fs/namei.c",
+        "fs/namespace.c",
+        "fs/open.c",
+        "fs/readdir.c",
+        "fs/stat.c",
+        "mm/memory.c",
+        "security/selinux/hooks.c"
+      ],
+      "fallback": "temporary SUSFS source no-log signatures verified; not integrated",
+      "build_run": null,
+      "qemu_active": null,
+      "zip": null
     }
   },
   "qualified_pixel": {
@@ -845,5 +863,43 @@
     }
   ],
   "continuation_report": "docs/multi-device-qualification/05-partial-gap-followup.md",
-  "completion_scope": "Three avenues investigated; Pixel firmware4K CI-qualified, native6.18 port PARTIAL and new Oplus BLOCKED concretely documented, not implementation-complete"
+  "completion_scope": "Three avenues investigated; Pixel firmware4K CI-qualified, native6.18 port PARTIAL and new Oplus BLOCKED concretely documented, not implementation-complete",
+  "universal_ak3_page_size_guard": {
+    "version": 2,
+    "package_page_size": 4096,
+    "check_order": "Samsung identity -> exact KMI -> runtime page size -> ak3-core",
+    "runtime_sources": [
+      "getconf PAGE_SIZE",
+      "/proc/config.gz",
+      "/proc/self/smaps"
+    ],
+    "sixteen_k_abort": "ABORT: 16K page-size kernel cannot install this 4K package",
+    "sixtyfour_k_abort": "ABORT: 64K page-size kernel cannot install this 4K package",
+    "unknown_abort": "ABORT: Cannot verify running page size; this package requires 4K",
+    "historical_bundles_unchanged": true,
+    "new_render_regression": "tests/test_page_guard.py"
+  },
+  "offline_oplus_enrollment": {
+    "state": "READY_FOR_MANUAL_OTA_DROP_IN",
+    "command": "scripts/enroll-oplus-local-ota.sh oneplus12 --baseline-protected PATH",
+    "inputs": [
+      ".tmp/oplus-fw/oneplus12/payload.bin",
+      ".tmp/oplus-fw/oneplus12/vendor_dlkm.img"
+    ],
+    "output": "configs/abi/oplus-local/oneplus12",
+    "device_map": {
+      "oneplus12": "sm8650",
+      "oneplus12r": "sm8550"
+    },
+    "checks": [
+      "full payload v2 only",
+      "operation and partition SHA256",
+      "vendor_dlkm extraction",
+      "real .ko imports/exports/vermagic",
+      "protected baseline byte integrity",
+      "consumer-proven allowlist only"
+    ],
+    "state_after_enroll": "ENROLLED_UNQUALIFIED until source mapping/build/0-CRC/AK3 qualification",
+    "source_unmodified": true
+  }
 }

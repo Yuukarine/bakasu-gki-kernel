@@ -1,0 +1,8 @@
+fs/Makefile.rej
+fs/namei.c.rej
+fs/namespace.c.rej
+fs/open.c.rej
+fs/readdir.c.rej
+fs/stat.c.rej
+mm/memory.c.rej
+security/selinux/hooks.c.rej

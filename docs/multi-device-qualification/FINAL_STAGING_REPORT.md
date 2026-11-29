@@ -191,3 +191,40 @@ tag object `e02fe2a1eeb50d9a74523a4f60e630d4c8b7c78f`, toàn bộ tag/release in
 đều giữ nguyên. Chứng cứ machine-readable: `evidence/partial-gaps/final-preservation.json`.
 Mọi thay đổi commit chỉ nằm trên `feat/multi-gki-architecture`; không tạo release/tag mới.
 CI validation cuối của commit báo cáo được theo dõi riêng, Run ID bàn giao cùng commit SHA.
+
+## Tiếp tục sau bfbcc06 — 3 nút thắt được xử lý trung thực
+
+### 6.18
+Đã khôi phục đúng common `531718cea1e32dd7cc6c91731f0f6a07c8aae153`, SUSFS
+`936738f95f99304812a1a6056ee89a30edefb247` và BakaSU
+`cac1e79355ef451539f5c5ba9dc2bda1c64069de`. Chạy lại `git apply --reject`
+trên bản sao: exit **1**, đúng 8 reject paths (`fs/Makefile`, `fs/namei.c`,
+`fs/namespace.c`, `fs/open.c`, `fs/readdir.c`, `fs/stat.c`, `mm/memory.c`,
+`security/selinux/hooks.c`). No-log signatures được kiểm tra trên source SUSFS tạm,
+nhưng chưa tích hợp vào native 6.18. Vì vậy không tạo build/ZIP, không ghi `0/0`
+được port stack, không nâng `ci-verified`. Pristine Run `46265263820` vẫn chỉ là
+Google baseline diagnostic 10.029 symbols 0/0 với active SUSFS negative control.
+
+### 4K Page-Size Guard
+Universal renderer mới chèn guard trước `ak3-core`, sau Samsung/KMI identity:
+`getconf PAGE_SIZE`, fallback `/proc/config.gz`, rồi `/proc/self/smaps`; 16K/64K
+và unknown đều abort trước core/boot. `tests/test_page_guard.py` chứng minh 4K
+được đi tiếp, 16K/64K bị từ chối; historical năm bundle không đổi byte.
+
+### OnePlus 12 / 12R
+Không lặp endpoint 403/2306. Đã chuẩn hóa drop-in offline duy nhất:
+`/home/yuukari_ne/My-Project/custom-phone/kernel-build/scripts/enroll-oplus-local-ota.sh`.
+Đặt **một** `payload.bin` full v2 hoặc `vendor_dlkm.img` vào
+`.tmp/oplus-fw/<device>/`, chạy lệnh với `--baseline-protected PATH`. Công cụ
+kiểm tra payload/partition SHA256, chỉ nhận full payload, trích `.ko` read-only,
+đọc imports/exports/vermagic, bảo toàn protected baseline và sinh allowlist chỉ
+cho export có consumer CRC khớp. Kết quả chỉ là `ENROLLED_UNQUALIFIED`; phải còn
+map đúng `OnePlusOSS`, build, ABI 0/0, AK3/Samsung/KMI để ci-verified. Không có
+OTA tự động hợp lệ trong phiên này, nên 12/12R vẫn **BLOCKED (manual OTA required)**.
+
+## Cuối đợt staging này
+
+Validation cuối sau thay đổi guard/drop-in sẽ chạy trên commit mới; không dùng kết quả
+CI của parent để giả mạo một Run 6.18. Mọi blocker còn lại đã được xử lý thành một
+trạng thái có thể tái lập: 6.18 reject evidence + no-log audit, 4K guard regression,
+và Oplus offline enrollment path.

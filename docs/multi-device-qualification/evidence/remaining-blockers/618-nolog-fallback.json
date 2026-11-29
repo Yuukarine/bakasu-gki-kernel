@@ -1,0 +1,8 @@
+{
+  "source": "temporary SUSFS6.12 fs/susfs.c",
+  "enabled_and_disabled_signatures": "verified",
+  "disabled_form": "do {} while (0)",
+  "source_sha256": "f1b98afa02dea7f512ee947307d7d514d894775762361ae4aaed817a2d554dbf",
+  "repaired_sha256": "79d67ef26830ab6fd400ed969a50922acd17e3724feab06687f51f4f393a2629",
+  "integrated_into_618": false
+}

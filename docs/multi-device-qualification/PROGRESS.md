@@ -134,3 +134,25 @@ Mũi2 DONE for2exact4K firmware profiles; Mũi3 DOCUMENTED_BLOCKED for2Oplus
 candidates. Completion token means resolved OR evidenced/documented, **not**
 all devices ci-verified or all requested kernel porting complete. CHƯA RELEASE.
 ALL_PARTIAL_GAPS_RESOLVED_OR_DOCUMENTED
+
+## Tiếp tục từ bfbcc06
+
+Mục 1: 6.18 **DOCUMENTED_PARTIAL** — exact native trial `git apply --reject` exit1,
+8 reject paths; no-log fallback verified only on temporary SUSFS source; no
+integrated build/ABI/QEMU/ZIP claim.
+
+Mục 2: Universal AK3 renderer **4K GUARD IMPLEMENTED** before `ak3-core`; 4K
+allow, 16K/64K/unknown abort fixtures PASS. Existing five AOSP/Pixel bundles
+remain byte-identical; new packaging receives guard.
+
+Mục 3: Oplus **BLOCKED (manual OTA required)** — offline drop-in command and
+bounded full-payload/vendor_dlkm enrollment tool plus fixtures added. It never
+modifies source or infers 0/0 from unverified input.
+
+Checkpoint guard/drop-in: local `13 Rust /40 multi-GKI /12 shell + page-guard 2 /
+Oplus-enrollment 6` tests PASS; old AOSP/Pixel package hashes remain unchanged.
+Offline Oplus parser requires exactly one full payload v2 or vendor_dlkm.img,
+never mutates source and emits ENROLLED_UNQUALIFIED until real build gates pass.
+Temporary firmware/source trees are removed after checks; only sim_baseline/sim_debug
+remain. No main/tag/release/adb/fastboot operation.
+ALL_REMAINING_BLOCKERS_PROCESSED
