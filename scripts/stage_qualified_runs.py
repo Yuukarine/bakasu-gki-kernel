@@ -32,7 +32,12 @@ def main():
         (inputs / 'ci-provenance.json').write_text(json.dumps(provenance, indent=2) + '\n')
         subprocess.run(['python3', 'scripts/stage_gki_bundle.py', '--profile', 'profiles/gki/' + kmi + '.yaml',
                         '--bundle', str(inputs), '--output', str(target), '--run-id', run_id], check=True)
-    index = {r['kmi']: json.loads((out / r['kmi'] / 'manifest.json').read_text()) for r in records}
+    index = {}
+    for path in sorted(out.glob('*/manifest.json')):
+        record = json.loads(path.read_text())
+        for name, entry in record['files'].items():
+            require(sha(path.parent / name) == entry['sha256'], 'existing staging artifact changed: ' + name)
+        index[path.parent.name] = record
     (out / 'index.json').write_text(json.dumps(index, indent=2) + '\n')
     print('STAGING COMPLETE; no tag/release/main operation performed: ' + str(out))
 
