@@ -628,3 +628,10 @@ hashes unchanged. Four-role copy/patch/rollback probe recorded and reopened.
 - Independent pristine enrollment46257523067 PASS on untouched source5a9b268f: native Rust available, RUST=y/RUSTC_VERSION108200/LLVM190001, GENDWARFKSYMS=y, LTO_NONE=y, Rust binder=m, ASHMEM/WRAPFD=y, stable upstream environment. Commit only new pristine stock.config485c4d05399b65e9ad24e183334bd37306542e4e3cbb7b99ee02dd5f74faa17f before pinning immutable config URL; Google stock.symvers unchanged. Not yet full ABI qualification.
 
 - Native6.12 pristine config immutable URL pinned tobed6b62e4d17a9dfea4e1e37fd575f6ba71d3fc9; reopen qualification with strict native CRC/Rust equality. Candidate build still must prove10719 official Google CRC refs0/0, active SUSFS QEMU and AK3.
+
+## Runtime unlock final outcomes
+- Wave1 DONE:6.1/46240052661,6.6/46250740850,5.15/46252470668 all real ci-verified; Wave2 DONE:5.10/46254097910 ci-verified with native host pahole proof. Wave3 DONE:6.12/46258512776 ci-verified10719refs0/0 (formerly20/10699); exact native Rust/DWARF recipe, independent pristine enrollment46257523067.6.18 stays byte-identical BLOCKED.
+- Every downloaded Image/ZIP re-audited offline: full truthful banner/exact release/timestamp, Kconfig/Google CRC, fresh QEMU init+active SUSFSv2.4.0/GKI/features/status0, clean poweroff, AK3 unzip/hash. No ENABLE_LOG workaround; no Google CRC edits.
+- Final local gates:13Rust/34multi-GKI/12shell suites,fmt/clippy-Dwarnings/ShellCheck/actionlint/YAML/syntax/diff PASS. Ace full offline recheck ACE_REGRESSION_PASS:15615stock+3081WLAN+2642consumer/46,protected330,SELinux5/5,rfkill15/TIPC4. main/tag and64 preserved hashes PASS locally+remote.
+- Updated FINAL_RELEASE_REPORT.md and QUALIFICATION_RESULTS.json. Native roles extended on the same4 absolute paths: baseline3e952c9; BASELINE1/MODIFIED0/ROLLBACK1 against identical passive+actual-UAPI inputs; restored hash/mode equality required. Bounded task scratch cleanup and final feature-docs CI evidence recorded in ignored checkpoint/verification ledger after execution.
+- RUNTIME_UNLOCK_COMPLETE:5AOSP_CI_VERIFIED;6.18_BLOCKED_UNCHANGED;ACE_STABLE_PRESERVED.
