@@ -44,7 +44,12 @@ def verify(path, mode="thin"):
     for key, value in expected.items():
         actual = values.get(key, "n")
         if actual != value:
-            raise ValueError(f"{key}: expected={value} actual={actual}")
+            context = ", ".join(f"{name}={values.get(name, 'n')}" for name in
+                                 ("CONFIG_HAS_LTO_CLANG", "CONFIG_CC_IS_CLANG",
+                                  "CONFIG_LD_IS_LLD", "CONFIG_ARCH_SUPPORTS_LTO_CLANG",
+                                  "CONFIG_ARCH_SUPPORTS_LTO_CLANG_THIN", "CONFIG_FTRACE_MCOUNT_USE_RECORDMCOUNT",
+                                  "CONFIG_GCOV_KERNEL", "CONFIG_KASAN", "CONFIG_KASAN_HW_TAGS"))
+            raise ValueError(f"{key}: expected={value} actual={actual} ({context})")
     return values
 
 
