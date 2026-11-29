@@ -8,11 +8,14 @@ thực thi shell từ cấu hình. `scripts/gki_profiles.py` dùng chung cho bui
 
 | Tuyến | Profile | Nguồn / compiler / pahole | Trạng thái |
 |---|---|---|---|
-| Oplus | `profiles/oplus/ace3v-6.1.118.yaml` | OnePlus common `65c3035`, Clang17 r487747c, pahole1.23 | Profile tham chiếu, artifact test-05 kiểm tra lại offline |
-| AOSP | `profiles/gki/android12-5.10.yaml` | Google common `4c7c54d`, Clang12 r416183b, pahole1.19 | Template khóa nguồn; chưa đủ điều kiện build/release |
-| AOSP | `profiles/gki/android13-5.15.yaml` | Google common `7f10d30`, Clang14 r450784e, pahole1.23 | Template khóa nguồn; chưa đủ điều kiện build/release |
-| AOSP | `profiles/gki/android14-6.1.yaml` | Google common `dd2874e`, Clang17 r487747c, pahole1.23 | Ứng viên thử đầu tiên; chưa enroll baseline Google |
-| AOSP | `profiles/gki/android15-6.6.yaml` | Google common `3cd1706`, Clang18 r510928, pahole1.25 | Template khóa nguồn; chưa đủ điều kiện build/release |
+| Oplus | `profiles/oplus/ace3v-6.1.118.yaml` | OnePlus common `65c3035`, Clang17 r487747c, pahole1.23 | Stable test-05; runtime do chủ máy xác nhận, hash pin |
+| AOSP | `profiles/gki/android12-5.10.yaml` | Google common `4c7c54d`, Clang12 r416183b, pahole1.19 | BLOCKED: SUSFS no-log thiếu fallback macro |
+| AOSP | `profiles/gki/android13-5.15.yaml` | Google common `7f10d30`, Clang14 r450784e, pahole1.23 | BLOCKED: SUSFS no-log thiếu fallback macro |
+| AOSP | `profiles/gki/android14-6.1.yaml` | Google common `dd2874e`, Clang17 r487747c, pahole1.23 | BLOCKED: compile thật lỗi SUSFS_LOGI_RL |
+| AOSP | `profiles/gki/android15-6.6.yaml` | Google common `3cd1706`, Clang18 r510928, pahole1.25 | BLOCKED: SUSFS no-log thiếu fallback macro |
+
+| AOSP | `profiles/gki/android16-6.12.yaml` | Google common `5a9b268`, Clang19 r536225, pahole1.25 | BLOCKED: SUSFS no-log thiếu fallback macro |
+| AOSP | `profiles/gki/android17-6.18.yaml` | Google common `531718c`, Clang22 r596125, pahole chưa qualified | BLOCKED: chưa có SUSFS branch, toolchain Bazel chưa qualified |
 
 Các SHA đầy đủ nằm trong profile, cùng SHA `kernel/superproject` gốc. Đã đối
 chiếu `build.config.common`, `build.config.constants`, `Makefile` tại các commit
@@ -27,8 +30,9 @@ Nguồn AOSP:
 
 Không lấy repo orchestration WildKernels làm kernel `common`. Không đưa patch
 Oplus, Faster SDP, rfkill/TIPC exceptions hoặc consumer baseline Ace3V sang AOSP.
-Không áp SUSFS 6.1 vào 5.10/5.15/6.6: các nhánh chưa có patch pin đã kiểm chứng
-để `qualified=false`, và bị chặn trước khi tốn runner.
+Không áp chéo SUSFS giữa KMI. Năm nhánh 5.10..6.12 đã có pin và dry-run patch sạch;
+qualification vẫn BLOCKED vì thiếu macro khi tắt log. Host gate không sửa C hay
+bật log để né lỗi. 6.18 chưa có SUSFS tương ứng, không bịa SHA.
 
 ## 2. Năm gate và đường chạy
 
@@ -37,7 +41,7 @@ Không áp SUSFS 6.1 vào 5.10/5.15/6.6: các nhánh chưa có patch pin đã ki
    release bằng tuyệt đối, full banner thật, timestamp commit và build-user@build-host.
    Không chấp nhận `-dirty`, `+` hoặc banner runner.
 2. **ABI/KMI**: `ktool verify-abi` kiểm tra toàn bộ baseline, không chỉ intersection.
-   Google baseline `vmlinux.symvers` **và config thật** phải enroll URL/SHA/count trong
+   Google baseline CRC từ STG/XML ELF exports **và config hash** phải enroll URL/SHA/count trong
    profile; không tự lấy candidate làm baseline. Oplus chạy thêm hai bộ imports,
    kiểm tra byte-exact pristine protected list và danh sách 330 còn lại. Profile
    Oplus mới thiếu consumer/protected evidence không hợp lệ, không có Stable.
@@ -87,10 +91,9 @@ rebuild verifier, hash-check và chạy lại gate trước publish. Chỉ job p
 `contents:write`, dùng environment `production`; không force-push/đổi lịch sử.
 
 - `beta` / `ci-verified`: đủ năm gate và baseline được enroll, chưa xác nhận máy thật.
-- `stable`: thêm báo cáo runtime được pin trong profile và khớp hash Image chính xác.
-  Không suy luận máy thật đã chạy tốt từ QEMU, CRC hay tên profile. Hiện chưa có
-  báo cáo runtime dạng machine-readable đã pin, nên Stable tự động vẫn fail-closed,
-  kể cả profile Ace3V được người dùng chọn làm reference.
+- `stable`: chỉ Ace3V test-05 không đổi ZIP, kèm runtime do chủ máy xác nhận và
+  pin đúng Image. AOSP bị từ chối Stable ngay cả khi có runtime JSON; không
+  suy luận runtime từ QEMU/CRC. Bằng chứng ở docs/multi-gki-rollout/ace3v-test05-runtime.json.
 - Report/hash không thay thế chữ ký độc lập. Ranh giới tin cậy là commit đã review
   và artifact cùng run GitHub Actions; không nhận bundle upload tùy ý để publish.
 
@@ -108,14 +111,17 @@ rebuild verifier, hash-check và chạy lại gate trước publish. Chỉ job p
    **QEMU thật** → package → năm gate. Overlay QEMU cũng phải giữ tương thích
    config/ABI baseline; nếu thêm driver làm drift thì dừng, không nới CRC.
 5. Phát hành thử `ci-verified`/`beta`, xác nhận runtime riêng trên từng máy,
-   ghi báo cáo runtime đúng Image hash rồi review pin đó trước Stable.
+   ghi báo cáo runtime đúng Image hash để review tương thích; AOSP vẫn không
+   được nâng Stable trong chính sách rollout này.
 
-Chưa dispatch kernel build, chưa chạy QEMU trên Image AOSP mới trong phiên này.
-Các boot/header/package fixture chỉ kiểm tra offline, không phải chứng cứ boot máy thật.
+Đã dispatch enrollment và qualification thật: 6.1 compile thất bại, 6.6 source
+gate thất bại; các nhánh còn lại bị readiness chặn với nguồn chứng minh. Chưa có
+QEMU AOSP PASS hay artifact ci-verified. Xem multi-gki-rollout/FINAL_RELEASE_REPORT.md.
+Fixture boot/header/package không phải chứng cứ QEMU hoặc runtime máy thật.
 
 ## 6. Tệp thay đổi và kết quả nghiệm thu cục bộ
 
-- `profiles/oplus/ace3v-6.1.118.yaml`, `profiles/gki/android{12-5.10,13-5.15,14-6.1,15-6.6}.yaml`:
+- `profiles/oplus/ace3v-6.1.118.yaml`, `profiles/gki/android{12-5.10,13-5.15,14-6.1,15-6.6,16-6.12,17-6.18}.yaml`:
   profile/pins/contract; không có binary.
 - `scripts/gki_profiles.py`, `verify_profile.py`, `verify_build_profile.py`,
   `recheck_release.py`: schema, năm gate, hash binding, phân loại Release.
@@ -126,13 +132,17 @@ Các boot/header/package fixture chỉ kiểm tra offline, không phải chứng
   `configs/qemu_arm64.fragment`, `tests/fixtures/qemu_init.c`: job ARM64 QEMU.
 - `.github/workflows/{build-gki,build-oneplus,ci-validate,release-profile}.yml`:
   điều phối build → QEMU → package → release; OnePlus chỉ thêm gate.
-- `tests/test_multi_gki.{py,sh}`, `tests/test_anykernel.sh`: 17 test mới,
+- `tests/test_multi_gki.{py,sh}`, `tests/test_anykernel.sh`: 23 test multi-GKI,
   thêm busybox bắt buộc trong fixture ZIP; giữ nguyên regression cũ.
 - Tài liệu này và `PROGRESS.md`: kiến trúc, tiến độ, lộ trình qualification.
 
 **PASS cục bộ:** Rust fmt/clippy/12 unit tests; sh/bash syntax; ShellCheck;
-actionlint; YAML; toàn bộ12 shell suites, gồm17 test multi-GKI; diff --check.
+actionlint; YAML; toàn bộ12 shell suites, gồm23 test multi-GKI; diff --check.
 Artifact test-05: stock15.615, WLAN3.081, cellular2.642 đều missing/drift0;
 330 protected giữ nguyên. Mọi tệp test-01..05/baseline/debug và kernel/AK3 script
 được đối chiếu hash. Mọi step OnePlus cũ giữ nguyên giá trị YAML và thứ tự.
-Không có run CI/kernel build mới được dispatch trong phiên này.
+CI source eec4ca5: 46219994134 PASS; main stable:46216622147 PASS.
+Pristine make gki_defconfig đã enroll thật cho6.1/6.6; không gọi đó là config
+production Google. Recipe LTO_NONE khác Golden ThinLTO vẫn bị gate chặn, không
+chỉnh baseline theo candidate để tạo PASS. Bảng kết quả thật gồm mọi run lỗi nằm
+trong multi-gki-rollout/QUALIFICATION_RESULTS.json.

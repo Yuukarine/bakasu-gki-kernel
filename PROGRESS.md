@@ -564,3 +564,9 @@ No C/config/AK3/rfkill/TIPC changes to Ace3V. Final local Rust12, multiGKI23,
 12 shell suites, ShellCheck/actionlint/YAML/syntax/diff PASS. Direct preserved
 ZIP/embedded Image config/stock15615/WLAN3081/cellular2642(46) rechecks PASS,
 0 missing/CRCdrift,330 protected,SELinux5/5. Stable main/tag unchanged cd676aa.
+Phase D final: source CI46219994134(eec4ca5) PASS. Main stable cd676aa and tag
+unchanged; GitHub Release asset digest equals preserved ZIP77c823...f0ef.
+No AOSP qualified, so conditional PR/merge not attempted. Six root-cause/CI
+records published in docs/multi-gki-rollout/QUALIFICATION_RESULTS.json and report.
+Temporary files removed except required sim_baseline/sim_debug; local-builds
+hashes unchanged. Four-role copy/patch/rollback probe recorded and reopened.
