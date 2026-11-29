@@ -550,3 +550,17 @@ with Golden Stack logging disabled). Checked pinned and latest6.1 SUSFS upstream
 both lack disabled _RL macro fallbacks. Added host-only pre-integration rejection
 and negative fixture; no C rewrite or enabling logs, preserving strict contract.
 No ABI/QEMU/AK3 success claimed for this failed candidate.
+
+## Multi-GKI rollout qualification dispositions (Phase C complete)
+Priority6.1->6.6->6.12->5.15->5.10->6.18 followed. Exact Google CRC references
+7298/8714/8912/9593/10719/10029 enrolled with immutable provenance.
+6.1 real build46217722232 failed fs/susfs.c missing SUSFS_LOGI_RL with logging off;
+6.6 build46219032542 rejected same unsupported source before compilation.
+6.12/5.15/5.10 exact upstream fs/susfs.c independently rejected same macro defect;
+readiness runs46219595504/46219680910/46219740678 FAIL closed after BLOCKED records.
+6.18 run46219795653 rejected missing matching SUSFS branch and legacy pahole path.
+No AOSP CRC0/QEMU PASS/artifact invented; null means not measured. All six BLOCKED.
+No C/config/AK3/rfkill/TIPC changes to Ace3V. Final local Rust12, multiGKI23,
+12 shell suites, ShellCheck/actionlint/YAML/syntax/diff PASS. Direct preserved
+ZIP/embedded Image config/stock15615/WLAN3081/cellular2642(46) rechecks PASS,
+0 missing/CRCdrift,330 protected,SELinux5/5. Stable main/tag unchanged cd676aa.
