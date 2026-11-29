@@ -109,7 +109,9 @@ printf 'image\n' > "$tmp/Image"
 package_out="$tmp/package-out"
 package_log="$tmp/package.log"
 for family in oneplus gki; do
-scripts/package_anykernel.sh --template "anykernel/$family" --ak3-template-dir "$framework" --image "$tmp/Image" --name "fixture-pass-$family" --output-dir "$package_out" >"$package_log"
+profile_args=()
+[[ $family != gki ]] || profile_args=(--profile profiles/gki/android14-6.1.yaml)
+scripts/package_anykernel.sh "${profile_args[@]}" --template "anykernel/$family" --ak3-template-dir "$framework" --image "$tmp/Image" --name "fixture-pass-$family" --output-dir "$package_out" >"$package_log"
 pass_zip="$package_out/fixture-pass-$family.zip"
 for entry in META-INF/com/google/android/update-binary META-INF/com/google/android/updater-script tools/ak3-core.sh tools/magiskboot anykernel.sh Image; do
   unzip -Z1 "$pass_zip" | sed 's#^\./##' | grep -Fxq "$entry" || { echo "missing package entry: $entry" >&2; exit 1; }
@@ -120,14 +122,19 @@ sha256sum "$pass_zip" | cmp -s - "$pass_zip.sha256" || { echo 'package checksum 
 mkdir -p "$tmp/extracted-$family"
 unzip -q "$pass_zip" -d "$tmp/extracted-$family"
 for entry in META-INF/com/google/android/update-binary tools/ak3-core.sh tools/magiskboot anykernel.sh; do test -x "$tmp/extracted-$family/$entry"; done
-cmp "$root/anykernel/$family/anykernel.sh" "$tmp/extracted-$family/anykernel.sh"
+if [[ $family == gki ]]; then
+  python3 scripts/render_universal_ak3.py --profile profiles/gki/android14-6.1.yaml --output "$tmp/expected-gki.sh"
+  cmp "$tmp/expected-gki.sh" "$tmp/extracted-$family/anykernel.sh"
+else
+  cmp "$root/anykernel/$family/anykernel.sh" "$tmp/extracted-$family/anykernel.sh"
+fi
 printf "ZIP structure/checksum/executable modes: PASS (%s)\n" "$family"
 done
 
 for missing in update-binary ak3-core.sh; do
   bad="$tmp/framework-missing-$missing"; cp -a "$framework" "$bad"
   if [ "$missing" = update-binary ]; then rm -f "$bad/META-INF/com/google/android/update-binary"; else rm -f "$bad/tools/ak3-core.sh"; fi
-  if scripts/package_anykernel.sh --template anykernel/gki --ak3-template-dir "$bad" --image "$tmp/Image" --name "fixture-fail-$missing" --output-dir "$package_out" >"$tmp/fail-$missing.out" 2>"$tmp/fail-$missing.err"; then
+  if scripts/package_anykernel.sh --profile profiles/gki/android14-6.1.yaml --template anykernel/gki --ak3-template-dir "$bad" --image "$tmp/Image" --name "fixture-fail-$missing" --output-dir "$package_out" >"$tmp/fail-$missing.out" 2>"$tmp/fail-$missing.err"; then
     echo "package unexpectedly passed missing $missing" >&2; exit 1
   fi
   grep -Fq "package structure gate failed: missing root entry" "$tmp/fail-$missing.err" || { cat "$tmp/fail-$missing.err" >&2; exit 1; }

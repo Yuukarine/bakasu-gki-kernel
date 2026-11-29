@@ -131,7 +131,7 @@ jobs:
       - name: Release ktool
         run: cargo build --release --locked --manifest-path tools/ktool/Cargo.toml
       - name: Native universal AK3 package (only after successful QEMU)
-        run: scripts/package_anykernel.sh --template anykernel/gki --image artifacts/gki-inputs/Image --name gki-candidate --output-dir artifacts/package
+        run: scripts/package_anykernel.sh --profile "$GKI_PROFILE" --template anykernel/gki --image artifacts/gki-inputs/Image --name gki-candidate --output-dir artifacts/package
       - name: Execute all five gates and bind evidence
         run: |
           python3 scripts/verify_build_profile.py --profile "$GKI_PROFILE" \
@@ -142,6 +142,17 @@ jobs:
             --zip artifacts/package/gki-candidate.zip --output artifacts/release-evidence
           python3 scripts/verify_profile.py "$GKI_PROFILE" --channel ci-verified \
             --report artifacts/release-evidence/report.json --bundle artifacts/release-evidence
+      - name: Guarded multi-format staging (never publish)
+        run: |
+          sudo apt-get install --no-install-recommends -y lz4
+          python3 scripts/stage_gki_bundle.py --profile "$GKI_PROFILE" \
+            --bundle artifacts/release-evidence --output artifacts/staging \
+            --run-id "$GITHUB_RUN_ID"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: staging-bundle
+          path: artifacts/staging/
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: release-evidence

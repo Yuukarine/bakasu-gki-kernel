@@ -100,7 +100,11 @@ def verify(ns):
         require(not any(pathlib.PurePosixPath(n).is_absolute() or '..' in pathlib.PurePosixPath(n).parts
                         or '.git' in pathlib.PurePosixPath(n).parts for n in names), 'unsafe AK3 ZIP path')
         require(z.read('Image') == image.read_bytes(), 'package/Image mismatch')
-        require(z.read('anykernel.sh') == (ROOT / p['packager']['template'] / 'anykernel.sh').read_bytes(), 'wrong AK3 route')
+        expected_installer = (ROOT / p['packager']['template'] / 'anykernel.sh').read_text()
+        if p['route'] == 'aosp':
+            from render_universal_ak3 import render
+            expected_installer = render(expected_installer, p)
+        require(z.read('anykernel.sh') == expected_installer.encode(), 'wrong AK3 route/guard/KMI')
         require(__import__('hashlib').sha256(z.read('tools/ak3-core.sh')).hexdigest() == p['packager']['core_sha256'], 'unpinned AK3 core')
         for name, expected in p['packager']['framework_sha256'].items():
             require(__import__('hashlib').sha256(z.read(name)).hexdigest() == expected,

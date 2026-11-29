@@ -32,6 +32,7 @@ def run(*args, **kwargs):
 
 def profile(path):
     p = json.loads(pathlib.Path(path).read_text())
+    require(not any('samsung' in str(v).casefold() for v in [p.get('id', ''), p.get('devices', []), p.get('source', {}), p.get('route', '')]), 'Samsung profiles are excluded')
     require(p['schema'] == 1 and p['route'] in ('aosp', 'oplus'), 'profile schema/route invalid')
     require(p['kmi'] in KMIS, 'unsupported KMI')
     require('-dirty' not in p['release'] and '+' not in p['release'] and p['kmi'].split('-')[0] in p['release'],

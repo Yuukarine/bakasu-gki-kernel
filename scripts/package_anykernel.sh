@@ -9,17 +9,19 @@ image=''
 dtb=''
 dtbo=''
 stock_boot=''
+profile=''
 name=kernel
 output_dir=artifacts
 manifest=${AK3_MANIFEST:-$repo_root/patches/sources/manifest.tsv}
 
 usage() {
-  printf '%s\n' 'usage: package_anykernel.sh --template DIR [--ak3-template-dir DIR] --image FILE --name NAME --output-dir DIR [--dtb FILE] [--dtbo FILE] [--stock-boot BOOT.IMG]' >&2
+  printf '%s\n' 'usage: package_anykernel.sh --template DIR [--ak3-template-dir DIR] --image FILE --name NAME --output-dir DIR [--dtb FILE] [--dtbo FILE] [--stock-boot BOOT.IMG] [--profile PROFILE]' >&2
 }
 while (($#)); do
   case "$1" in
     --template) [[ $# -ge 2 ]] || { usage; exit 2; }; template=$2; shift 2 ;;
     --ak3-template-dir) [[ $# -ge 2 ]] || { usage; exit 2; }; ak3_template_dir=$2; shift 2 ;;
+    --profile) [[ $# -ge 2 ]] || { usage; exit 2; }; profile=$2; shift 2 ;;
     --stock-boot) [[ $# -ge 2 ]] || { usage; exit 2; }; stock_boot=$2; shift 2 ;;
     --image) [[ $# -ge 2 ]] || { usage; exit 2; }; image=$2; shift 2 ;;
     --dtb) [[ $# -ge 2 ]] || { usage; exit 2; }; dtb=$2; shift 2 ;;
@@ -95,6 +97,13 @@ mkdir -p "$output_dir/package" "$staging"
 cp -a "$ak3_source"/. "$staging/"
 rm -rf "$staging/.git" "$staging/README.md" "$staging/anykernel.sh"
 cp "$template/anykernel.sh" "$staging/anykernel.sh"
+# Golden Oplus scripts remain unchanged; every universal output is guarded.
+if [[ $template == "$repo_root/anykernel/gki" ]]; then
+  [[ -n $profile ]] || { echo 'universal package requires --profile for KMI guard' >&2; exit 1; }
+  python3 "$repo_root/scripts/render_universal_ak3.py" --profile "$(resolve_path "$profile")" --output "$staging/anykernel.sh"
+elif [[ -n $profile ]]; then
+  echo '--profile is supported only for universal AOSP packaging' >&2; exit 1
+fi
 chmod +x "$staging/anykernel.sh"
 
 copy_payload() {

@@ -60,6 +60,43 @@ class MultiGki(unittest.TestCase):
             with self.assertRaises(ValueError):
                 extract(bad)
 
+    def test_generated_guard_before_core_on_all_profiles(self):
+        from render_universal_ak3 import render
+        from verify_staging_guard import verify
+        template = (ROOT / 'anykernel/gki/anykernel.sh').read_text()
+        for path in (ROOT / 'profiles/gki').glob('*.yaml'):
+            p = profile(path)
+            installer = render(template, p)
+            self.assertIn('5 Samsung property negatives', verify(installer, p))
+            self.assertLess(installer.index('Samsung devices'), installer.index('. tools/ak3-core.sh;'))
+            f = self.write('guarded.sh', installer)
+            self.assertEqual(subprocess.run(['sh', '-n', str(f)]).returncode, 0)
+        self.assertEqual(template, (ROOT / 'anykernel/gki/anykernel.sh').read_text())
+
+    def test_samsung_profile_rejected_case_insensitive(self):
+        for value in ('Samsung', 'sAmSuNg Galaxy', 'Vendor SAMSUNG'):
+            p = profile(self.aosp)
+            p['devices'].append(value)
+            with self.assertRaisesRegex(ValueError, 'Samsung'):
+                profile(self.write('bad-profile.yaml', p))
+
+    def test_variant_roundtrips_and_deterministic_gzip(self):
+        from stage_gki_bundle import image_variants
+        raw = bytearray(4096)
+        raw[56:60] = b'ARMd'
+        image = self.d / 'raw'
+        image.write_bytes(raw)
+        image_variants(image, self.d)
+        first = (self.d / 'Image.gz').read_bytes()
+        image_variants(image, self.d)
+        self.assertEqual(first, (self.d / 'Image.gz').read_bytes())
+        self.assertEqual(gzip.decompress(first), raw)
+        self.assertEqual(subprocess.run(['lz4', '-d', '-c', str(self.d / 'Image.lz4')],
+                                        capture_output=True, check=True).stdout, raw)
+        image.write_bytes(b'not ARM64')
+        with self.assertRaisesRegex(ValueError, 'ARM64'):
+            image_variants(image, self.d)
+
     def test_profiles_route_isolation_and_pins(self):
         for path in (ROOT / 'profiles').rglob('*.yaml'):
             p = profile(path)
@@ -404,7 +441,7 @@ class MultiGki(unittest.TestCase):
                 boot = self.d / 'boot.img'
                 boot.write_bytes(self.boot(version, payload))
                 original = sha(boot)
-                result = subprocess.run(['bash', 'scripts/package_anykernel.sh', '--template', 'anykernel/gki',
+                result = subprocess.run(['bash', 'scripts/package_anykernel.sh', '--profile', str(self.aosp), '--template', 'anykernel/gki',
                                          '--ak3-template-dir', str(framework), '--image', str(image),
                                          '--stock-boot', str(boot), '--name', 'fixture', '--output-dir', str(self.d / 'package')],
                                         cwd=ROOT, capture_output=True, text=True)
@@ -413,7 +450,8 @@ class MultiGki(unittest.TestCase):
                 self.assertEqual(original, sha(boot))
                 with zipfile.ZipFile(self.d / 'package/fixture.zip') as z:
                     self.assertEqual(z.read('Image'), raw)
-                    self.assertEqual(z.read('anykernel.sh'), (ROOT / 'anykernel/gki/anykernel.sh').read_bytes())
+                    from render_universal_ak3 import render
+                    self.assertEqual(z.read('anykernel.sh'), render((ROOT / 'anykernel/gki/anykernel.sh').read_text(), profile(self.aosp)).encode())
                 package = self.d / 'package/fixture.zip'
                 self.assertEqual(sha(package), package.with_suffix('.zip.sha256').read_text().split()[0])
 
@@ -445,7 +483,7 @@ class MultiGki(unittest.TestCase):
         image.write_bytes(raw)
         package = self.d / 'fixture.zip'
         with zipfile.ZipFile(package, 'w') as z:
-            for name, data in {'Image': raw, 'anykernel.sh': (ROOT / 'anykernel/gki/anykernel.sh').read_bytes(),
+            for name, data in {'Image': raw, 'anykernel.sh': __import__('render_universal_ak3').render((ROOT / 'anykernel/gki/anykernel.sh').read_text(), profile(self.aosp)).encode(),
                                'tools/ak3-core.sh': core, 'tools/magiskboot': b'fixture', 'tools/busybox': b'fixture',
                                'META-INF/com/google/android/update-binary': b'fixture',
                                'META-INF/com/google/android/updater-script': b'fixture'}.items():

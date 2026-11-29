@@ -6,8 +6,8 @@ original AK3 scripts, test01–05 artifacts and sim_baseline/sim_debug remain im
 
 | Phase | State | Evidence / next action |
 |---|---|---|
-| 1 Device/source audit | RUNNING | Official source inventory, Pixel/Tensor and Oplus isolation |
-| 2 Five AOSP targets | PENDING | Requalify build→Google ABI→active QEMU→guarded multi-format staging |
+| 1 Device/source audit | DONE | Official source inventory, Pixel/Tensor and Oplus isolation |
+| 2 Five AOSP targets | RUNNING | Requalify build→Google ABI→active QEMU→guarded multi-format staging |
 | 3 Oplus expansion | PENDING | Require independently verified ROM consumer/protected baseline |
 | 4 Native 6.18 | PENDING | Investigate pinned native toolchain and compatible SUSFS source |
 | 5 Staging/gates | PENDING | Hash-bound manifests, negative fixtures, full local/CI gates |
@@ -20,3 +20,7 @@ original AK3 scripts, test01–05 artifacts and sim_baseline/sim_debug remain im
 - Existing five successful builds retained as historical evidence only; new guarded packaging
   requires fresh qualification. Never promote physical-device compatibility from QEMU alone.
 - Four transaction roles extended at `artifacts/test05-transaction/`; previous ledger preserved.
+
+Checkpoint Phase1: official boot/GKI/Pixel docs downloaded with hashes; Google 6.18 refs and OnePlusOSS inventory queried. Pixel compatibility explicitly unproven without firmware consumer evidence.
+
+Checkpoint universal staging: 13 Rust tests, 37 multi-GKI tests, all 12 shell suites, fmt/clippy/ShellCheck/actionlint/YAML/diff passed locally. Generated guards tested before core access; golden scripts unchanged. Fresh CI builds will bind new guarded ZIPs to source/ABI/QEMU evidence.
