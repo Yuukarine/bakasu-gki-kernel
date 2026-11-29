@@ -8,7 +8,7 @@
     "RedMagic",
     "Lenovo"
   ],
-  "qualification": "template-not-device-qualified",
+  "qualification": "source-only-config-enrollment-pending",
   "release": "6.12.97-android16-7-g5a9b268fa91d",
   "localversion": "-android16-7-g5a9b268fa91d",
   "source": {
@@ -37,8 +37,8 @@
   },
   "patches": {
     "oplus": false,
-    "qualified": false,
-    "qualification_note": "Branch integration review, Google baseline enrollment and QEMU needed before release",
+    "qualified": true,
+    "qualification_note": "Source-only qualification: exact-SHA target files, git apply --check exit0; compile, CRC and real QEMU still mandatory",
     "bakasu": {
       "url": "https://github.com/Baka-SU/BakaSU.git",
       "commit": "cac1e79355ef451539f5c5ba9dc2bda1c64069de"
@@ -51,12 +51,19 @@
     "patch": "50_add_susfs_in_gki-android16-6.12.patch"
   },
   "abi": {
-    "baseline_url": null,
-    "baseline_sha256": null,
+    "baseline_url": "https://raw.githubusercontent.com/Yuukarine/bakasu-gki-kernel/93ae231c3154ba234345e9eca8f2efbd0e222b0d/configs/abi/gki/android16-6.12/stock.symvers",
+    "baseline_sha256": "4c65c35b9e122a7280cda4872bfa8ec24139b2bb1ffcd7e0da7d44ba94e38b9b",
     "config_url": null,
     "config_sha256": null,
-    "stock_symbols": null,
-    "provenance": "Enroll matching Google GKI vmlinux.symvers and baseline config; never use candidate as reference"
+    "stock_symbols": 10719,
+    "provenance": {
+      "source_commit": "5a9b268fa91d4a7dd6501b35be8cd969e4cff1fd",
+      "url": "https://android.googlesource.com/kernel/common/+/5a9b268fa91d4a7dd6501b35be8cd969e4cff1fd/gki/aarch64/abi.stg?format=TEXT",
+      "stg_sha256": "f26b0c321692eda82e1ec538fa1cf79c02a21140cb47dffd94795082303a2a65",
+      "derived_symvers_sha256": "4c65c35b9e122a7280cda4872bfa8ec24139b2bb1ffcd7e0da7d44ba94e38b9b",
+      "symbols": 10719,
+      "method": "Defined elf_symbol records and their explicit crc fields; no candidate inputs"
+    }
   },
   "safety": {
     "required": {

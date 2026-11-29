@@ -8,7 +8,7 @@
     "RedMagic",
     "Lenovo"
   ],
-  "qualification": "template-not-device-qualified",
+  "qualification": "source-only-config-enrollment-pending",
   "release": "6.6.144-android15-8-g3cd1706664f3",
   "localversion": "-android15-8-g3cd1706664f3",
   "source": {
@@ -37,8 +37,8 @@
   },
   "patches": {
     "oplus": false,
-    "qualified": false,
-    "qualification_note": "Branch integration review, Google baseline enrollment and QEMU needed before release",
+    "qualified": true,
+    "qualification_note": "Source-only qualification: exact-SHA target files, git apply --check exit0; compile, CRC and real QEMU still mandatory",
     "bakasu": {
       "url": "https://github.com/Baka-SU/BakaSU.git",
       "commit": "cac1e79355ef451539f5c5ba9dc2bda1c64069de"
@@ -46,17 +46,24 @@
     "susfs": {
       "url": "https://gitlab.com/simonpunk/susfs4ksu.git",
       "branch": "gki-android15-6.6",
-      "commit": null
+      "commit": "27dd26e169d1ccec7b4d48bb2d157aaa90bb18a5"
     },
     "patch": "50_add_susfs_in_gki-android15-6.6.patch"
   },
   "abi": {
-    "baseline_url": null,
-    "baseline_sha256": null,
+    "baseline_url": "https://raw.githubusercontent.com/Yuukarine/bakasu-gki-kernel/93ae231c3154ba234345e9eca8f2efbd0e222b0d/configs/abi/gki/android15-6.6/stock.symvers",
+    "baseline_sha256": "99c16803f6de06c41f6b5997891f02d432ac12ebb566df9b65080ba4b2a96dbc",
     "config_url": null,
     "config_sha256": null,
-    "stock_symbols": null,
-    "provenance": "Enroll matching Google GKI vmlinux.symvers and baseline config; never use candidate as reference"
+    "stock_symbols": 9593,
+    "provenance": {
+      "source_commit": "3cd1706664f344d49a9e203497481f40873e7b92",
+      "url": "https://android.googlesource.com/kernel/common/+/3cd1706664f344d49a9e203497481f40873e7b92/android/abi_gki_aarch64.stg?format=TEXT",
+      "stg_sha256": "c67238cbf096ceb4eae9e81f9c7a30a0929b31327e1913c9ec462c1225b798c7",
+      "derived_symvers_sha256": "99c16803f6de06c41f6b5997891f02d432ac12ebb566df9b65080ba4b2a96dbc",
+      "symbols": 9593,
+      "method": "Defined elf_symbol records and their explicit crc fields; no candidate inputs"
+    }
   },
   "safety": {
     "required": {

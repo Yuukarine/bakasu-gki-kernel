@@ -1,0 +1,92 @@
+[
+  {
+    "kmi": "android14-6.1",
+    "source_commit": "dd2874e8da554a477f07d28d622ef621f6a3dc6c",
+    "susfs_commit": "f76b81f2a6bf98e4029cc0c823c054edbec29803",
+    "patch_sha256": "adaed18bfa298d83c2d768f0433b7c87f418d157e88df0006d2d962dfb8f3144",
+    "patch_check": {
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "/home/yuukari_ne/My-Project/custom-phone/kernel-build/artifacts/multi-gki-rollout/qualification/android14-6.1.patch"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "method": "exact Google Gitiles files at pinned SHA; partial checkout includes each target path; no application"
+    }
+  },
+  {
+    "kmi": "android16-6.12",
+    "source_commit": "5a9b268fa91d4a7dd6501b35be8cd969e4cff1fd",
+    "susfs_commit": "936738f95f99304812a1a6056ee89a30edefb247",
+    "patch_sha256": "f8814e98eb54fd812986ed31d988c943797ad337b906bd578820deb6b43c7d66",
+    "patch_check": {
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "/home/yuukari_ne/My-Project/custom-phone/kernel-build/artifacts/multi-gki-rollout/qualification/android16-6.12.patch"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "method": "exact Google Gitiles files at pinned SHA; partial checkout includes each target path; no application"
+    }
+  },
+  {
+    "kmi": "android15-6.6",
+    "source_commit": "3cd1706664f344d49a9e203497481f40873e7b92",
+    "susfs_commit": "27dd26e169d1ccec7b4d48bb2d157aaa90bb18a5",
+    "patch_sha256": "d80c5ec2235de5a0ec03df2545479477642e8e95bf3d8c4037c21f8ef61a5bf7",
+    "patch_check": {
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "/home/yuukari_ne/My-Project/custom-phone/kernel-build/artifacts/multi-gki-rollout/qualification/android15-6.6.patch"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "method": "all target files at exact pinned Google SHA, complete fetch verified"
+    }
+  },
+  {
+    "kmi": "android13-5.15",
+    "source_commit": "7f10d301a2991079a8f0cdae012be88fd43f939c",
+    "susfs_commit": "3bd8b4511c580bd4f956e301cc8841a7324202be",
+    "patch_sha256": "98ec456e082fa0c88c712c240e729602f728fa4ec5f001df2a3a7bcbcd24dd5d",
+    "patch_check": {
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "/home/yuukari_ne/My-Project/custom-phone/kernel-build/artifacts/multi-gki-rollout/qualification/android13-5.15.patch"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "method": "all target files at exact pinned Google SHA, complete fetch verified"
+    }
+  },
+  {
+    "kmi": "android12-5.10",
+    "source_commit": "4c7c54d5282535632ad82a459d9a58e130a0452c",
+    "susfs_commit": "6205b1e5c24710b3b07505a2e6984dbba7dcf6a6",
+    "patch_sha256": "bc7b152944cf13384f17238df43fc3c97025c254b61e47afb9864cca1051e041",
+    "patch_check": {
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "/home/yuukari_ne/My-Project/custom-phone/kernel-build/artifacts/multi-gki-rollout/qualification/android12-5.10.patch"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "method": "all target files at exact pinned Google SHA, complete fetch verified"
+    }
+  }
+]

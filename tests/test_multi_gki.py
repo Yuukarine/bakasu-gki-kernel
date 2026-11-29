@@ -95,8 +95,12 @@ class MultiGki(unittest.TestCase):
         for path in (ROOT / 'profiles/gki').glob('*.yaml'):
             r = subprocess.run([sys.executable, 'scripts/verify_profile.py', str(path), '--build-ready'],
                                cwd=ROOT, capture_output=True, text=True)
-            self.assertEqual(r.returncode, 1)
-            self.assertTrue('not yet enrolled' in r.stderr or 'BLOCKED:' in r.stderr, r.stderr)
+            p = profile(path)
+            ready = (p.get('status') != 'blocked' and p['abi']['config_sha256']
+                     and p['abi']['config_url'] and p['patches']['qualified'])
+            self.assertEqual(r.returncode, 0 if ready else 1, r.stderr)
+            if not ready:
+                self.assertTrue('not yet enrolled' in r.stderr or 'not enrolled' in r.stderr or 'BLOCKED:' in r.stderr, r.stderr)
         r = subprocess.run([sys.executable, 'scripts/verify_profile.py', str(self.op), '--channel', 'stable'],
                            cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(r.returncode, 1)
@@ -137,6 +141,7 @@ class MultiGki(unittest.TestCase):
         from gki_profiles import build_ready
         p = profile(self.aosp)
         p['status'] = 'blocked'
+        p['patches']['qualified'] = False
         with self.assertRaisesRegex(ValueError, 'concrete blockers'):
             profile(self.write('blocked.yaml', p))
         p['blockers'] = ['Observed upstream patch does not apply']
