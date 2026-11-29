@@ -60,6 +60,16 @@ class MultiGki(unittest.TestCase):
             with self.assertRaises(ValueError):
                 extract(bad)
 
+    def test_native618_musl_environment_does_not_mix_glibc_libraries(self):
+        from research_gki_618 import native_environment
+        p = profile(ROOT / 'profiles/gki/android17-6.18.yaml')
+        env = native_environment(self.d, p, dict(PATH='/usr/bin', LD_LIBRARY_PATH='/unrelated/glibc'))
+        self.assertEqual(env['LD_LIBRARY_PATH'], '')
+        self.assertIn('/tools/linux_musl-x86/bin/pahole', env['PAHOLE'])
+        self.assertIn('/rust/1.91.1.p4/bin', env['PATH'])
+        self.assertTrue(env['LIBCLANG_PATH'].endswith('/clang/clang-r596125/lib'))
+        self.assertEqual(env['KBUILD_GENDWARFKSYMS_STABLE'], '1')
+
     def test_device_discovery_cannot_be_promoted_or_build(self):
         from verify_device_candidate import candidate
         descriptors = list((ROOT / 'profiles/pixel').glob('*.json')) + list((ROOT / 'profiles/oplus/discovery').glob('*.json'))

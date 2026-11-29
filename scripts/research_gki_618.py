@@ -8,6 +8,25 @@ from gki_profiles import ROOT, profile, run, require, sha
 from prepare_profile_sources import fetch
 
 
+def native_environment(base, p, inherited=None):
+    # Never put glibc Rust libc++ ahead of native musl tools' own RUNPATH.
+    # Each pinned tool carries its own loader/libs; bindgen uses LIBCLANG_PATH.
+    inherited = dict(os.environ if inherited is None else inherited)
+    clang = base / 'clang/clang-r596125'
+    tools = base / 'tools/linux_musl-x86'
+    rust = base / 'rust/1.91.1.p4'
+    bindgen = base / 'bindgen/linux-x86/bin'
+    env = dict(inherited, PATH=f"{rust / 'bin'}:{bindgen}:{clang / 'bin'}:{tools / 'bin'}:" + inherited['PATH'],
+               LD_LIBRARY_PATH='',
+               ARCH='arm64', LLVM='1', LLVM_IAS='1', CC='clang', LD='ld.lld', HOSTCC='clang', HOSTCXX='clang++',
+               PAHOLE=str(tools / 'bin/pahole'), RUSTC=str(rust / 'bin/rustc'), HOSTRUSTC=str(rust / 'bin/rustc'),
+               LIBCLANG_PATH=str(clang / 'lib'), CROSS_COMPILE='aarch64-linux-gnu-',
+               CROSS_COMPILE_COMPAT='arm-linux-gnueabi-', KBUILD_GENDWARFKSYMS_STABLE='1',
+               KCFLAGS='-D__ANDROID_COMMON_KERNEL__', KBUILD_BUILD_USER='build-user', KBUILD_BUILD_HOST='build-host',
+               KBUILD_BUILD_VERSION='1', KBUILD_BUILD_TIMESTAMP=p['source']['timestamp'])
+    return env
+
+
 def main():
     p = profile(ROOT / 'profiles/gki/android17-6.18.yaml')
     base = ROOT / '.tmp/research618-ci'
@@ -19,18 +38,10 @@ def main():
     for key, spec in specs.items():
         subtree = dict(clang='clang-r596125', tools='linux_musl-x86', rust='1.91.1.p4', bindgen='linux-x86').get(key)
         fetch(spec, base / key, subtree)
+    env = native_environment(base, p)
     clang = base / 'clang/clang-r596125'
     tools = base / 'tools/linux_musl-x86'
     rust = base / 'rust/1.91.1.p4'
-    bindgen = base / 'bindgen/linux-x86/bin'
-    env = dict(os.environ, PATH=f"{rust / 'bin'}:{bindgen}:{clang / 'bin'}:{tools / 'bin'}:" + os.environ['PATH'],
-               LD_LIBRARY_PATH=f"{clang / 'lib'}:{rust / 'lib'}:{rust / 'lib64'}:{tools / 'lib64'}",
-               ARCH='arm64', LLVM='1', LLVM_IAS='1', CC='clang', LD='ld.lld', HOSTCC='clang', HOSTCXX='clang++',
-               PAHOLE=str(tools / 'bin/pahole'), RUSTC=str(rust / 'bin/rustc'), HOSTRUSTC=str(rust / 'bin/rustc'),
-               LIBCLANG_PATH=str(clang / 'lib'), CROSS_COMPILE='aarch64-linux-gnu-',
-               CROSS_COMPILE_COMPAT='arm-linux-gnueabi-', KBUILD_GENDWARFKSYMS_STABLE='1',
-               KCFLAGS='-D__ANDROID_COMMON_KERNEL__', KBUILD_BUILD_USER='build-user', KBUILD_BUILD_HOST='build-host',
-               KBUILD_BUILD_VERSION='1', KBUILD_BUILD_TIMESTAMP=p['source']['timestamp'])
     out = ROOT / 'out-research618'
     out.mkdir(exist_ok=True)
     for binary, args, expected in [(clang / 'bin/clang', ['--version'], 'clang version 22.0.2'),
