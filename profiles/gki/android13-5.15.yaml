@@ -53,7 +53,7 @@
   "abi": {
     "baseline_url": "https://raw.githubusercontent.com/Yuukarine/bakasu-gki-kernel/93ae231c3154ba234345e9eca8f2efbd0e222b0d/configs/abi/gki/android13-5.15/stock.symvers",
     "baseline_sha256": "6e6e965f98b301371bbdf541b6537a2e3bd54c42efbb6d96225533ad59465f06",
-    "config_url": "https://raw.githubusercontent.com/Yuukarine/bakasu-gki-kernel/7a18bfdedead36ee0f3a7612de8301006b5ed541/configs/abi/gki/android13-5.15/stock.config",
+    "config_url": "https://raw.githubusercontent.com/Yuukarine/bakasu-gki-kernel/465c7ba5b7e78e2f5dbc08f4d8cf0d774adc932f/configs/abi/gki/android13-5.15/stock.config",
     "config_sha256": "c89a49443feff6e5057fbc957c525009082d83c55430a0bf733a457124b0f513",
     "stock_symbols": 8714,
     "provenance": {
