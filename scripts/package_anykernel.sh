@@ -50,6 +50,8 @@ resolve_path() {
   if [[ $value = /* ]]; then printf '%s\n' "$value"; else printf '%s/%s\n' "$repo_root" "$value"; fi
 }
 template=$(resolve_path "$template")
+# Canonicalize aliases/trailing slashes before selecting the mandatory guard.
+template=$(cd -- "$template" && pwd -P)
 output_dir=$(resolve_path "$output_dir")
 [[ -n $ak3_template_dir ]] && ak3_template_dir=$(resolve_path "$ak3_template_dir")
 [[ -n $image ]] && image=$(resolve_path "$image")

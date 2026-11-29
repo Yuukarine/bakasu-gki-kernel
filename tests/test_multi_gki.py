@@ -478,7 +478,7 @@ class MultiGki(unittest.TestCase):
                 boot = self.d / 'boot.img'
                 boot.write_bytes(self.boot(version, payload))
                 original = sha(boot)
-                result = subprocess.run(['bash', 'scripts/package_anykernel.sh', '--profile', str(self.aosp), '--template', 'anykernel/gki',
+                result = subprocess.run(['bash', 'scripts/package_anykernel.sh', '--profile', str(self.aosp), '--template', 'anykernel/../anykernel/gki/',
                                          '--ak3-template-dir', str(framework), '--image', str(image),
                                          '--stock-boot', str(boot), '--name', 'fixture', '--output-dir', str(self.d / 'package')],
                                         cwd=ROOT, capture_output=True, text=True)
