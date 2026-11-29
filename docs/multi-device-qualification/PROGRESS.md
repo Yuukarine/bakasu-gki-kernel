@@ -95,7 +95,7 @@ hashes. Local recheck of exact parent build46263541526 passed all5 gates; fresh
 QEMU init+Active SUSFS PASS. Pixel7 34555imports/591modules and Pixel8
 20027imports/331active4K modules:0missing/0CRC, nine Samsung/KMI guard cases PASS.
 Pixel8 additionally inventories320alternate16K modules, explicitly not qualified.
-Added pinned firmware-qualified descriptors and8 hostile/positive consumer tests.
+Added pinned firmware-qualified descriptors and12 hostile/positive consumer tests.
 Independent CI workflow pending; no claim of Tensor hardware runtime.
 
 Checkpoint6.18 DOCUMENTED_PARTIAL: exact apply trial exit1/eight rejected paths;

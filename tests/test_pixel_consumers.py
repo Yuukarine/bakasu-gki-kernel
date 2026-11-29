@@ -5,7 +5,7 @@ import pathlib
 import sys
 import unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'scripts'))
-from verify_pixel_consumers import crc_closure
+from verify_pixel_consumers import crc_closure, descriptor_policy
 
 
 class PixelConsumers(unittest.TestCase):
@@ -47,6 +47,32 @@ class PixelConsumers(unittest.TestCase):
     def test_duplicate_import_rejected(self):
         with self.assertRaises(ValueError):
             crc_closure(self.modules, self.imports + copy.deepcopy(self.imports[:1]), self.exports, {'kernel':'0x1'})
+
+    def policy(self):
+        root = pathlib.Path(__file__).resolve().parents[1]
+        import json
+        return json.loads((root / 'profiles/pixel/qualified/panther-cp1a-4k.json').read_text())
+
+    def test_bound_parent_policy(self):
+        descriptor_policy(self.policy())
+
+    def test_samsung_policy_rejected(self):
+        p = self.policy()
+        p['device'] = 'SaMsUnG'
+        with self.assertRaisesRegex(ValueError, 'Samsung'):
+            descriptor_policy(p)
+
+    def test_wrong_kmi_policy_rejected(self):
+        p = self.policy()
+        p['kmi'] = 'android15-6.6'
+        with self.assertRaises(ValueError):
+            descriptor_policy(p)
+
+    def test_16k_policy_rejected(self):
+        p = self.policy()
+        p['page_size'] = 16384
+        with self.assertRaises(ValueError):
+            descriptor_policy(p)
 
 
 if __name__ == '__main__':

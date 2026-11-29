@@ -54,10 +54,18 @@ def crc_closure(modules, imports, exports, kernel):
                 missing=0, changed_crc=0, alternate_modules_excluded=sum(not m['active_4k_variant'] for m in modules))
 
 
+def descriptor_policy(d):
+    require(d['schema'] == 'pixel-consumer-qualification-1' and d['page_size'] == 4096, 'unsupported Pixel qualification')
+    require(d['device'] in ('panther', 'shiba') and d['id'] == 'pixel/' + d['device'] + '-cp1a-4k',
+            'unqualified device or Samsung target rejected')
+    require(d['kmi'] == 'android14-6.1' and d['parent_profile'] == 'profiles/gki/android14-6.1.yaml'
+            and d['parent_build_run_id'] == '46263541526', 'unqualified parent KMI/build')
+    require(d['runtime_verified'] is False and 'Samsung' in d['exclusions'], 'invalid hardware/exclusion claim')
+
+
 def qualify(descriptor, bundle, qemu_log):
     d = json.loads(pathlib.Path(descriptor).read_text())
-    require(d['schema'] == 'pixel-consumer-qualification-1' and d['page_size'] == 4096, 'unsupported Pixel qualification')
-    require(d['runtime_verified'] is False and 'Samsung' in d['exclusions'], 'invalid hardware/exclusion claim')
+    descriptor_policy(d)
     inventory = ROOT / d['inventory']
     for name, digest in d['inventory_hashes'].items():
         require(pathlib.Path(name).name == name and sha(inventory / name) == digest, 'inventory hash mismatch: ' + name)
@@ -83,6 +91,7 @@ def qualify(descriptor, bundle, qemu_log):
                          rows(inventory / 'imports.tsv', 4), rows(inventory / 'exports.tsv', 3), kernel)
     require(result['modules'] == d['expected_modules'] and result['imports'] == d['expected_imports'], 'inventory count mismatch')
     p = profile(ROOT / d['parent_profile'])
+    require(d['linux_release'] == p['release'], 'candidate release/profile mismatch')
     expected = render((ROOT / p['packager']['template'] / 'anykernel.sh').read_text(), p)
     with zipfile.ZipFile(b / 'kernel.zip') as z:
         require(z.testzip() is None and z.read('anykernel.sh').decode() == expected, 'AK3 installer mismatch')
