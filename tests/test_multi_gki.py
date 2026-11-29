@@ -60,6 +60,19 @@ class MultiGki(unittest.TestCase):
             with self.assertRaises(ValueError):
                 extract(bad)
 
+    def test_incremental_staging_index_retains_targets_and_rejects_changed_files(self):
+        from stage_qualified_runs import staging_index
+        for name in ('first', 'second'):
+            d = self.d / name
+            d.mkdir()
+            payload = d / 'payload'
+            payload.write_text(name)
+            (d / 'manifest.json').write_text(json.dumps(dict(target=name, files={'payload': {'sha256': sha(payload)}})))
+        self.assertEqual(set(staging_index(self.d)), {'first', 'second'})
+        (self.d / 'first/payload').write_text('tampered')
+        with self.assertRaisesRegex(ValueError, 'changed'):
+            staging_index(self.d)
+
     def test_native618_musl_environment_does_not_mix_glibc_libraries(self):
         from research_gki_618 import native_environment
         p = profile(ROOT / 'profiles/gki/android17-6.18.yaml')

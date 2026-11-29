@@ -4,7 +4,17 @@ import argparse
 import json
 import pathlib
 import subprocess
-from gki_profiles import require, sha
+from gki_profiles import require, sha, local_path
+
+
+def staging_index(out):
+    index = {}
+    for path in sorted(pathlib.Path(out).glob('*/manifest.json')):
+        record = json.loads(path.read_text())
+        for name, entry in record['files'].items():
+            require(sha(local_path(path.parent, name)) == entry['sha256'], 'existing staging artifact changed: ' + name)
+        index[path.parent.name] = record
+    return index
 
 
 def main():
@@ -32,12 +42,7 @@ def main():
         (inputs / 'ci-provenance.json').write_text(json.dumps(provenance, indent=2) + '\n')
         subprocess.run(['python3', 'scripts/stage_gki_bundle.py', '--profile', 'profiles/gki/' + kmi + '.yaml',
                         '--bundle', str(inputs), '--output', str(target), '--run-id', run_id], check=True)
-    index = {}
-    for path in sorted(out.glob('*/manifest.json')):
-        record = json.loads(path.read_text())
-        for name, entry in record['files'].items():
-            require(sha(path.parent / name) == entry['sha256'], 'existing staging artifact changed: ' + name)
-        index[path.parent.name] = record
+    index = staging_index(out)
     (out / 'index.json').write_text(json.dumps(index, indent=2) + '\n')
     print('STAGING COMPLETE; no tag/release/main operation performed: ' + str(out))
 
