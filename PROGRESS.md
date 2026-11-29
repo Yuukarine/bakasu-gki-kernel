@@ -602,3 +602,13 @@ hashes unchanged. Four-role copy/patch/rollback probe recorded and reopened.
 - Native roles reused: BASELINE exit1 `LTO_REPLAY: FAIL (shared normalizer absent)`; MODIFIED exit0 `LTO_REPLAY: PASS (baseline=candidate=thin; LTO/BPF mutations rejected; LLVM_IAS=1; arm64 target)`; ROLLBACK exit1 matching pristine baseline, restored hashes/modes equal. Copies only; feature workspace stays changed. Prior roles preserved.
 - Remote main cd676aa and annotated tag e02fe2a1 unchanged;55/55 protected-file hashes preserved; no OnePlus workflow/build/config/AnyKernel diff and all6 official CRC tables unchanged.
 - LTO_FIX_COMPLETE; ORDERED_QUALIFICATION_ATTEMPTS_COMPLETE_WITH_BLOCKERS; AOSP_CI_VERIFIED_PENDING. Follow-ups: genuine no-log SUSFS runtime verifier, legacy5.15 banner fixture,6.12 pristine ABI isolation,5.10 host-pahole evidence schema. No gate lowered.
+
+## Runtime qualification unlock — 3e952c9 baseline
+- b481618: active read-only SUSFS reboot UAPI (3 queries, sentinel errors, exact v2.4.0/GKI/features), missing-SUSFS negative tests, exact legacy %s template handling.
+- 4788081: native 5.10 Kconfig capability; actual pahole ELF SHA256/version captured precompile and hash-bound at release; modern PAHOLE_VERSION gates unchanged.
+- Local gates PASS: 13 Rust + 32 multi-GKI + 12 shell suites, ShellCheck/actionlint/YAML/syntax/diff.
+- 6.1 real run 46240052661 in progress; 6.6/5.15 dispatch only after prior run success.
+- 6.12 diagnostic: scalar-only LZ4 replay reproduces Google dwarf CRC 7aa9b8bf and old candidate genksyms c7c1107a. Exact SHA native gki_defconfig requests GENDWARFKSYMS/RUST, incompatible with forced ThinLTO. Bounded native recipe prototype is isolated on a copy, not yet applied to branch.
+
+- 6.1 run46240052661 PASS all five gates and offline replay; ZIP ba7c264374db8e21f3b702c4be6eb2d3034e740010057e961d68d2316117931f.
+- 6.6 run46242211904 attempt1 failed before compile: APT EC2 HTTP mirrors returned503/connection failures (exit100). Attempt2 retry pending. Canonical Ubuntu HTTPS mirror lists/retries added only to AOSP host dependency provisioning; all signed packages and verification gates remain mandatory.

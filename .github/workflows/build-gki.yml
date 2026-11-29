@@ -29,8 +29,16 @@ jobs:
         run: cargo build --release --locked --manifest-path tools/ktool/Cargo.toml
       - name: Build dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y bc bison flex libelf-dev libssl-dev cpio rsync lz4 gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi
+          # Runner mirror+file lists can select unavailable EC2 HTTP mirrors.
+          # Use canonical Ubuntu HTTPS endpoints; APT signatures stay mandatory.
+          if [[ -f /etc/apt/apt-mirrors.txt ]]; then
+            printf '%s\n' https://archive.ubuntu.com/ubuntu | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
+          fi
+          if [[ -f /etc/apt/apt-mirrors-security.txt ]]; then
+            printf '%s\n' https://security.ubuntu.com/ubuntu | sudo tee /etc/apt/apt-mirrors-security.txt >/dev/null
+          fi
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::https::Timeout=30 update
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::https::Timeout=30 install -y bc bison flex libelf-dev libssl-dev cpio rsync lz4 gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi
       - uses: actions/cache@v4
         with:
           path: |
@@ -75,8 +83,16 @@ jobs:
         with: {name: gki-inputs, path: artifacts/gki-inputs}
       - name: QEMU host dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y qemu-system-arm gcc-aarch64-linux-gnu cpio
+          # Runner mirror+file lists can select unavailable EC2 HTTP mirrors.
+          # Use canonical Ubuntu HTTPS endpoints; APT signatures stay mandatory.
+          if [[ -f /etc/apt/apt-mirrors.txt ]]; then
+            printf '%s\n' https://archive.ubuntu.com/ubuntu | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
+          fi
+          if [[ -f /etc/apt/apt-mirrors-security.txt ]]; then
+            printf '%s\n' https://security.ubuntu.com/ubuntu | sudo tee /etc/apt/apt-mirrors-security.txt >/dev/null
+          fi
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::https::Timeout=30 update
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::https::Timeout=30 install -y qemu-system-arm gcc-aarch64-linux-gnu cpio
       - name: Static minimal ARM64 initramfs
         run: scripts/make_qemu_initramfs.sh artifacts/initramfs.cpio.gz
       - name: Real ARM64 boot and KSU/SUSFS initialization (no timeout PASS)
@@ -126,8 +142,16 @@ jobs:
         run: python3 scripts/verify_profile.py "$GKI_PROFILE"
       - name: Configure dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y bc bison flex libelf-dev libssl-dev gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi
+          # Runner mirror+file lists can select unavailable EC2 HTTP mirrors.
+          # Use canonical Ubuntu HTTPS endpoints; APT signatures stay mandatory.
+          if [[ -f /etc/apt/apt-mirrors.txt ]]; then
+            printf '%s\n' https://archive.ubuntu.com/ubuntu | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
+          fi
+          if [[ -f /etc/apt/apt-mirrors-security.txt ]]; then
+            printf '%s\n' https://security.ubuntu.com/ubuntu | sudo tee /etc/apt/apt-mirrors-security.txt >/dev/null
+          fi
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::https::Timeout=30 update
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::https::Timeout=30 install -y bc bison flex libelf-dev libssl-dev gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi
       - name: Prepare exact source and Android tools
         run: python3 scripts/prepare_profile_sources.py "$GKI_PROFILE" --env-file "$GITHUB_ENV" --enroll-pristine
       - name: Generate pristine unpatched Google gki_defconfig
