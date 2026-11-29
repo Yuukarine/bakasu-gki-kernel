@@ -69,7 +69,7 @@ Exact6.12 `5a9b268fa91d4a7dd6501b35be8cd969e4cff1fd`: Rust+MODVERSIONS
 phụ thuộc GENDWARFKSYMS, còn GENDWARFKSYMS phụ thuộc **!LTO**. ThinLTO trước đó
 đã cho 20 missing /10.699 CRC drift; recipe native no-LTO cho 10.719 reference
 symbols0/0 trên run46258512776. Chọn duy nhất **LTO=none**, không bypass Kconfig
-hay đổi Rust binder để ép ThinLTO. Run mới sẽ kiểm lại nguyên recipe này.
+hay đổi Rust binder để ép ThinLTO. Run mới46263547252 đã kiểm lại:10.719 refs,0 missing/0 CRC drift; QEMU init+ActiveSUSFS PASS.
 
 ## Kết luận hiện hành
 

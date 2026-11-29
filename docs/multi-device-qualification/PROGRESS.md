@@ -7,10 +7,10 @@ original AK3 scripts, test01–05 artifacts and sim_baseline/sim_debug remain im
 | Phase | State | Evidence / next action |
 |---|---|---|
 | 1 Device/source audit | DONE | Official source inventory, Pixel/Tensor and Oplus isolation |
-| 2 Five AOSP targets | DONE | Requalify build→Google ABI→active QEMU→guarded multi-format staging |
+| 2 AOSP + Pixel | PARTIAL | Five AOSP DONE; Pixel-specific firmware/consumer qualification BLOCKED |
 | 3 Oplus expansion | BLOCKED | Require independently verified ROM consumer/protected baseline |
 | 4 Native 6.18 | RUNNING | Investigate pinned native toolchain and compatible SUSFS source |
-| 5 Staging/gates | RUNNING | Hash-bound manifests, negative fixtures, full local/CI gates |
+| 5 Staging/gates | PARTIAL | Five hash-bound bundles + local/CI PASS; unqualified targets excluded |
 | 6 Preservation/report | PENDING | Ref/tag/release inventory, immutable hashes, cleanup |
 
 ## Integration discovery
@@ -50,3 +50,17 @@ Google reference ABI0/0, actual QEMU init + active SUSFS UAPI, new guarded ZIP,
 and multi-format staging export. Local downloads re-executed all five gates;
 fresh local QEMU also PASS for all five. Staging index contains all five targets.
 This does not unblock Tensor/Oplus firmware-specific qualification or6.18 SUSFS.
+
+Checkpoint staging inventory: five new real CI runs all PASS; each ZIP and Image/raw/gz/lz4
+hash verified, all five local QEMU reboots PASS. Machine-readable STAGING_MANIFEST.json
+contains 5 ci-verified bundles, 1 immutable hardware-verified legacy reference, and
+13 BLOCKED discovery descriptors. No fake Pixel/Oplus hardware claims. Final local
+rerun: 13 Rust /40 multi-GKI /12 shell suites, fmt/clippy/ShellCheck/actionlint/YAML
+all PASS (exit0). Preservation recheck:64 files byte-identical; local/remote main,
+annotated tag object, all remote tags and release inventory unchanged.
+
+Checkpoint report: FINAL_STAGING_REPORT.md records real build IDs, Linux releases,
+Google reference counts, all20 payload hashes, golden ABI/protected/SELinux results,
+and remaining Pixel/Oplus/6.18 requirements. Full Phase2 remains PARTIAL because
+Pixel-specific qualification is not satisfied by generic QEMU. Native6.18 diagnostic
+retry46265263820 is still running; no SUSFS port qualification or readiness granted.

@@ -1,0 +1,124 @@
+# Báo cáo staging đa thiết bị — CHƯA RELEASE
+
+## Kết quả đã quan sát
+Đã qualification thật 5/5 nhánh AOSP và tạo bundle staging. Chiến dịch tổng thể **chưa hoàn tất**: Pixel/Tensor, các Oplus mới và SUSFS 6.18 chưa vượt đầy đủ gate. Không ghi DONE hoặc token hoàn tất cho các hạng mục chưa có bằng chứng.
+
+Nhánh công việc: `feat/multi-gki-architecture`; nền `9b7ddedb696480f6a8c7dde55426946f4fb53bc1`. Năm build qualification chạy tại `ca13629e50898d78dbc246eb5b8f3caea57fb10d`; các commit sau bổ sung discovery, diagnostic và kiểm thử host. Không coi kiểm thử host là build lại Image.
+
+## Ma trận build thật
+| Target | Linux release | Clang / LLD / pahole | Google symbols | missing / CRC | Build CI | QEMU + Active SUSFS | Staging |
+|---|---|---|---:|---|---|---|---|
+| android14-6.1 | `6.1.182-android14-11-gdd2874e8da55` | 17.0.2 / 17.0.2 / v1.23 | 8912 | 0 / 0 | [46263541526](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46263541526) PASS | init + UAPI PASS | release-ready (ci-verified) |
+| android15-6.6 | `6.6.144-android15-8-g3cd1706664f3` | 18.0.0 / 18.0.0 / v1.25 | 9593 | 0 / 0 | [46263544142](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46263544142) PASS | init + UAPI PASS | release-ready (ci-verified) |
+| android16-6.12 | `6.12.97-android16-7-g5a9b268fa91d` | 19.0.1 / 19.0.1 / v1.25 | 10719 | 0 / 0 | [46263547252](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46263547252) PASS | init + UAPI PASS | release-ready (ci-verified) |
+| android13-5.15 | `5.15.223-android13-8-g7f10d301a299` | 14.0.7 / 14.0.7 / v1.23 | 8714 | 0 / 0 | [46263550127](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46263550127) PASS | init + UAPI PASS | release-ready (ci-verified) |
+| android12-5.10 | `5.10.272-android12-9-g4c7c54d52825` | 12.0.5 / 12.0.5 / v1.19 | 7298 | 0 / 0 | [46263553581](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46263553581) PASS | init + UAPI PASS | release-ready (ci-verified) |
+
+Mỗi Image được boot lại bằng QEMU ARM64 tại host; literal logs/exit nằm trong `artifacts/multi-device-qualification/qemu-local-exact.json`. UAPI probe yêu cầu phản hồi thật cho 3 query (`SUSFS_RUNTIME_PASS status=0 queries=3`); banner/printk không đủ. Negative test với kernel không SUSFS được giữ.
+
+### Artifact / SHA256
+Tất cả đường dẫn dưới đây là bundle local thật, không phải boot.img. Mỗi target có `SHA256SUMS.txt` và manifest chứa nguồn, toolchain, CI, ABI, QEMU và guard.
+
+#### android16-6.12
+Nguồn `5a9b268fa91d4a7dd6501b35be8cd969e4cff1fd`; Google baseline SHA256 `4c65c35b9e122a7280cda4872bfa8ec24139b2bb1ffcd7e0da7d44ba94e38b9b`.
+| File tuyệt đối | SHA256 |
+|---|---|
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android16-6.12/Image` | `59708062978aea4ae69f3c9dad099d784cd43265d51eca7b8ca1421d74a9d2e2` |
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android16-6.12/Image.gz` | `a0b6645305d9f864c0f8cf4baf6eb1fdb5d56c1d1413737f472f7442ff8c159e` |
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android16-6.12/Image.lz4` | `e1dc874a05152863b530de745554a98211d4c1f086fd7d772d56c036d4b2f43e` |
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android16-6.12/android16-6.12-AnyKernel3.zip` | `5e74ecb7123d57f449aef49f1adf515a13c29fc9493a391b0487ed743927f511` |
+
+#### android13-5.15
+Nguồn `7f10d301a2991079a8f0cdae012be88fd43f939c`; Google baseline SHA256 `6e6e965f98b301371bbdf541b6537a2e3bd54c42efbb6d96225533ad59465f06`.
+| File tuyệt đối | SHA256 |
+|---|---|
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android13-5.15/Image` | `ac68e22adcb3bba42146548137e70692215e030ae3e4c0a5a34a22a80b9d3b1c` |
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android13-5.15/Image.gz` | `7226e77fd7eb7510d8d63ad5f73eaec9d7ab2b88df73c28c91c75379f586acf9` |
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android13-5.15/Image.lz4` | `1728258a1989022bd4bd9a4e92e93b284dc7692f4940b6ff85c4ee1ed0364e45` |
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android13-5.15/android13-5.15-AnyKernel3.zip` | `00b273fa699414093ae430a67c99628b32e10ada95caef2299e7ad0454933375` |
+
+#### android12-5.10
+Nguồn `4c7c54d5282535632ad82a459d9a58e130a0452c`; Google baseline SHA256 `340368dd2e6d0091f33727e097934d094c8b434c217188e7171f042193cbe3c0`.
+| File tuyệt đối | SHA256 |
+|---|---|
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android12-5.10/Image` | `a67ccfa8c55075bf9d97a1cad88a155aca887a491bf747696e90480e0f381e65` |
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android12-5.10/Image.gz` | `319d1fcb88db03c049930e77a84571d04cd30aabb34122b0f49a529ff105fef4` |
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android12-5.10/Image.lz4` | `022e3fe5c5a0cce9b0e0d292e7ae8c4738c0fe294e1370fbd66d9f31fc8b6768` |
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android12-5.10/android12-5.10-AnyKernel3.zip` | `dafb075d582dadcebbb46c0e2e3f3db6b58d94151494ba1149af1ffa03af6653` |
+
+#### android14-6.1
+Nguồn `dd2874e8da554a477f07d28d622ef621f6a3dc6c`; Google baseline SHA256 `b8390723c365e634f8d95ed30286cc6c0b4fd9e57d8b4ea27973715f19c4d18b`.
+| File tuyệt đối | SHA256 |
+|---|---|
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android14-6.1/Image` | `bf30027212b46ac3dada917c06e4f52aeb927af937dbecc4d422b8e33ce0f2e7` |
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android14-6.1/Image.gz` | `b0b6175ca6de67210af99c27f9d9f55e81a6588bf884d00ac1267063f2de3979` |
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android14-6.1/Image.lz4` | `61cf9310d0a9e1a2ce73307b37f166c5d3dc9601cac18ab91fe5c8c5649220e8` |
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android14-6.1/android14-6.1-AnyKernel3.zip` | `22939401653be42786b49e6d81229854e2354c1ca22ea2aaacb080e40eb43911` |
+
+#### android15-6.6
+Nguồn `3cd1706664f344d49a9e203497481f40873e7b92`; Google baseline SHA256 `99c16803f6de06c41f6b5997891f02d432ac12ebb566df9b65080ba4b2a96dbc`.
+| File tuyệt đối | SHA256 |
+|---|---|
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android15-6.6/Image` | `7e718eaf9e3891af19d27e57b8a35557f55b19c1aff1817e236af9ebb3616348` |
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android15-6.6/Image.gz` | `7c35bc3c8f84208afd9216c85877b55ecb8953feace55a3004b0e9cd965ffc90` |
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android15-6.6/Image.lz4` | `568c3899f9004cabe2ab81004be0cbed9484de43f188d185c104e765c9b250b2` |
+| `/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android15-6.6/android15-6.6-AnyKernel3.zip` | `2efa4cb99e49d3b4838e23ce83acacffcd1c196985bcab43797414ff6f0a7321` |
+
+## Tính tương thích và Samsung guard
+Các fixture phủ Xiaomi/RedMagic/Lenovo/Pixel/Nothing/Motorola/Sony/ASUS/Vivo/iQOO với boot v3/v4, raw/gzip/lz4/lz4-legacy, ramdisk-less và init_boot giữ nguyên. Đây là kiểm thử định dạng/installer, không phải chứng nhận mọi SKU. Manifest profile hiện khai báo Xiaomi/RedMagic/Lenovo; các họ còn lại chỉ là ứng viên GKI chuẩn cần kiểm tra KMI/module/firmware tương ứng.
+Generated universal installer kiểm tra 5 property Samsung không phân biệt hoa/thường **trước source AK3 core**, vì core có setup tìm phân vùng. 9 ca host/profile gồm 5 Samsung property negatives, sai KMI, thiếu identity và positive. Sai nhánh major.minor/androidXX bị abort. Alias/trailing-slash template được canonicalize để không bỏ guard. Validator từ chối Samsung. Không có profile hay patch đặc thù Samsung.
+
+## Ace 3V vàng — hardware-verified mốc cũ
+`test-05` được giữ byte-for-byte; runtime 4G/gọi thoại/Wi-Fi là nghiệm thu lịch sử của người dùng, không phải lần chạy ADB mới. Không chạy adb/fastboot.
+15.615 stock exports + 3.081 WLAN imports + 2.642 cellular imports/46 module: recheck thực tế missing_provider=0, missing_symbol=0, changed_crc=0. Protected còn330, rfkill15, TIPC4, SELinux manual5/5. Clang17r487747c/pahole1.23; profile/build/Kconfig và hai anykernel.sh gốc giữ nguyên.
+ZIP `/home/yuukari_ne/My-Project/custom-phone/kernel-build/local-builds/test-05/ace3v-ak3-test-05.zip` SHA256 `77c823cffaec54f47da3a18240ac2c7a2fc2376660122d204bf53679da62f0ef`.
+**ZIP vàng không có Samsung guard mới**: không sửa artifact đã nghiệm thu để tạo bằng chứng guard giả. Chỉ các universal bundle mới có guard. Metadata tham chiếu ở `staging-release/legacy/ace3v-test05/manifest.json`.
+
+## Pixel và Oplus mới — BLOCKED, không được gắn readiness
+| Descriptor | Nguồn exact SHA | Kernel quan sát | Trạng thái |
+|---|---|---|---|
+| pixel/tegu-android16 | `893fbfd2192bc1c4a921f5daf23ea8543c09670d` | xem manifest Google/Tensor | BLOCKED |
+| pixel/pixel10-g5 | `chưa xác minh` | xem manifest Google/Tensor | BLOCKED |
+| pixel/shusky-android16 | `e33231175e227ee733489d45e3aae3fb9cf159aa` | xem manifest Google/Tensor | BLOCKED |
+| pixel/raviole-android16 | `bd0c2456a40bf8c3fc6e2a20354a7b8f4b651261` | xem manifest Google/Tensor | BLOCKED |
+| pixel/pantah-android16 | `d37eecb0e22718929ee648af19a8efe251ab7d50` | xem manifest Google/Tensor | BLOCKED |
+| pixel/akita-android16 | `03613e807e230b3f5ed5d41f12cc70109fe8b197` | xem manifest Google/Tensor | BLOCKED |
+| pixel/lynx-android16 | `69c38396056b88c896e680b3bc4d0c471c1d281d` | xem manifest Google/Tensor | BLOCKED |
+| pixel/caimito-android16 | `cdef6011c8645d62360c08c557291cf54d930596` | xem manifest Google/Tensor | BLOCKED |
+| pixel/bluejay-android16 | `3ca355a6f41854fae172d47e1234d46035f1127b` | xem manifest Google/Tensor | BLOCKED |
+| oplus/sm8550 | `22b8ad7a37dedc4783a1f83a366ff6a53511d8cc` | 5.15.167 | BLOCKED |
+| oplus/sm8750 | `e1b346b6b4f4096eb342ae3684838a942fd6f6c4` | 6.6.118 | BLOCKED |
+| oplus/sm8650 | `d4ebeebda66f400ef47524375c42ac61b27e66ba` | 6.1.118 | BLOCKED |
+| oplus/sm8475 | `a1171b1a497884528b73098e9dd578d2cad45572` | 5.10.226 | BLOCKED |
+
+Pixel: 8 manifest chính chủ đã ghim; bảng Google Android16 ánh xạ Pixel6–9 sang android14-6.1, không suy từ launch kernel. Pixel-specific vendor_dlkm/firmware ABI chưa có bằng chứng tương ứng nên không tuyên bố AOSP GKI phổ thông đã chạy Tensor modem/sensor/camera. Akita có unresolved common ref; Pixel10 community source6.6.82 chỉ là lead, không giả mạo official SHA. Xem `01-device-compatibility-matrix.md` và `pixel-manifest-pins.json`.
+Oplus: 4 nguồn official SM8475/8550/8650/8750 đã ghim và kiểm Makefile/build.config. Chưa enroll bộ stock Module.symvers + ROM consumers/protected policy riêng đủ kiểm chứng; descriptor từ chối build-ready. Không copy allowlist/rfkill/TIPC/SELinux của Ace3V sang SoC khác. Xem `02-oneplus-oplus-matrix.md`. Không có Image/CI/CRC/QEMU nào được bịa cho13 descriptor này.
+
+## 6.18 — kết quả nghiên cứu riêng
+Google common `531718cea1e32dd7cc6c91731f0f6a07c8aae153`, release mục tiêu `6.18.39-android17-6-g531718cea1e3`; **Google baseline thật có10.029 exports**, không còn lý do “chưa có baseline”. Clang/LLD22.0.2r596125, Rust1.91.1.p4, pahole1.27 native musl đã xác minh.
+SUSFS6.12 `936738f95f99304812a1a6056ee89a30edefb247` không apply sạch ở8path; mount-ID XArray/ownership, hlist/lifetime, namei/readdir/readlink/statx/GUP thay API. Partial trial không được adopt. Chưa có port BakaSU inline+SUSFS6.18 đã qualification. KSUN LKM hoặc fork skipSUSFS không thay thế stack.
+Native diagnostic run46264123513 lỗi pha host do trộn glibc Rust libc++ vào musl pahole qua LD_LIBRARY_PATH. Sửa môi trường loader riêng, không hạ toolchain; test regression mới PASS. Retry46265263820 là **pristine diagnostic, không KSU/SUSFS**, không được cấp ci-verified dù build/ABI pristine thành công.
+Trạng thái retry tại checkpoint: `in_progress` / ``. Kết quả terminal bổ sung bên dưới khi có evidence.
+Xem `03-kernel-6.18-research.md` và actual logs trong `artifacts/multi-device-qualification/`.
+
+## LTO6.12
+Giữ native LTO=none: Rust+MODVERSIONS yêu cầu GENDWARFKSYMS và GENDWARFKSYMS phụ thuộc !LTO. ThinLTO trial cũ20missing/10.699drift; build mới noLTO10.719refs0/0. Không dùng thay đổi Kconfig để né struct/KMI gate.
+
+## Kiểm thử và giao dịch rollback
+Local gates: Rust13 tests + multi-GKI40 tests +12 shell suites PASS, fmt/clippy-Dwarnings/test--locked, ShellCheck/actionlint/YAML/bash syntax/diff-check PASS. Exact command/stdout/stderr/exit trong `artifacts/multi-device-qualification/final-local-gates-exact.json`.
+Changed branch: universal AOSP generated Samsung/KMI pre-core guards; host staging/discovery/diagnostic. Cùng input manufacturer=SaMsUnG/release6.1: BASELINE stdout `CORE_TOUCHED\nFLASH\n`, stderr rỗng,exit0; MODIFIED stdout rỗng,stderr `ABORT: Samsung devices are not supported\n`,exit1; ROLLBACK khôi phục stdout/exit0 và hash/mode pristine. Bốn role thật ở `artifacts/test05-transaction/`, verification chứa command/input nguyên văn.
+
+## Điều kiện hoàn thành còn thiếu
+1. Pixel: enroll exact firmware consumers/protected/boot datasets và qualify source Tensor theo từng manifest; QEMU virt không thay physical firmware proof.
+2. Oplus mới: enroll stock+consumer/protected riêng, resolve toolchain đầy đủ/pahole, qualify minimal allowlist, build và đóng gói từng SKU. Chưa có consumer data thì giữ BLOCKED.
+3. 6.18: port toàn bộ API/lifetime theo source native, review không đổi core struct, buildGoogleCRC0/0, QEMUinit+ActiveSUSFS PASS trước khi staging qualified. Native pristine negative không đáp ứng điều kiện này.
+
+## Chỉ khi có GO phát hành riêng
+Không lệnh phát hành nào đã chạy. Các lệnh tương lai trong `DRAFT_RELEASE_NOTES.md` chỉ dành cho5 bundle đã qualified; không đưa discovery/6.18 vào nhãn ci-verified.
+```bash
+python3 scripts/stage_qualified_runs.py --runs docs/multi-device-qualification/QUALIFIED_RUNS.json --output staging-next
+for d in staging-next/android*; do (cd "$d" && sha256sum -c SHA256SUMS.txt) || exit 1; done
+# Sau GO riêng mới dùng APPROVED_TAG / QUALIFIED_FEATURE_SHA và notes đã duyệt.
+```
+
+Không ghi `ALL_MULTI_DEVICE_AND_618_COMPLETE` khi Pixel/Oplus/SUSFS6.18 chưa có toàn bộ kết quả yêu cầu.
