@@ -570,3 +570,9 @@ No AOSP qualified, so conditional PR/merge not attempted. Six root-cause/CI
 records published in docs/multi-gki-rollout/QUALIFICATION_RESULTS.json and report.
 Temporary files removed except required sim_baseline/sim_debug; local-builds
 hashes unchanged. Four-role copy/patch/rollback probe recorded and reopened.
+
+## SUSFS no-log fallback retry (from 1056e4b)
+- Audited all five pinned SUSFS fs/susfs.c: enabled LOGI/LOGE/LOGI_RL/LOGE_RL but only two empty disabled definitions; unguarded LOGI_RL calls at lines 78/155.
+- AOSP integration now repairs only copied fs/susfs.c with signature-matched do {} while (0) fallbacks; upstream cache, enabled code and Oplus remain untouched. Unknown disabled behavior/signature rejects rather than replacing code.
+- Regression: all four macros off/on, no evaluation of disabled arguments, statement/else safety, missing/signature/unknown-contract rejection, idempotence. Five actual pinned macro blocks compile with -Wall -Wextra -Wunused -Werror.
+- No logs enabled, no KMI gate relaxed. Five profiles source-ready only; actual ABI/QEMU/AK3 evidence pending. 6.18 unchanged BLOCKED.

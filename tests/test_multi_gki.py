@@ -196,15 +196,62 @@ class MultiGki(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'escaped'):
             release_gate(p, r, self.d, 'beta')
 
-    def test_upstream_missing_nolog_macro_rejected_without_rewrite(self):
-        from integrate_gki_stack import verify_nolog_compat
-        bad = ('#ifdef CONFIG_KSU_SUSFS_ENABLE_LOG\n#define SUSFS_LOGI_RL(x) log(x)\n'
-               '#else\n#define SUSFS_LOGI(x)\n#endif\nvoid f(void) { SUSFS_LOGI_RL(1); }\n')
+    def log_fixture(self):
+        names = ('SUSFS_LOGI', 'SUSFS_LOGE', 'SUSFS_LOGI_RL', 'SUSFS_LOGE_RL')
+        return ('#ifdef CONFIG_KSU_SUSFS_ENABLE_LOG\n'
+                + ''.join(f'#define {name}(fmt, ...) probe(fmt, ##__VA_ARGS__)\n' for name in names)
+                + '#else\n#define SUSFS_LOGI(fmt, ...) \n#define SUSFS_LOGE(fmt, ...) \n#endif\n')
+
+    def test_upstream_missing_nolog_macro_rejected_then_repaired(self):
+        from integrate_gki_stack import verify_nolog_compat, repair_nolog_fallbacks
+        bad = self.log_fixture() + 'void f(void) { SUSFS_LOGI_RL("x"); }\n'
         before = bad
         with self.assertRaisesRegex(ValueError, 'SUSFS_LOGI_RL'):
             verify_nolog_compat(bad)
+        fixed = repair_nolog_fallbacks(bad)
         self.assertEqual(before, bad)
-        verify_nolog_compat(bad.replace('#else\n', '#else\n#define SUSFS_LOGI_RL(x)\n'))
+        verify_nolog_compat(fixed)
+        self.assertEqual(fixed, repair_nolog_fallbacks(fixed))
+        self.assertEqual(before.split('#else')[0], fixed.split('#else')[0])
+        self.assertEqual(before.split('#endif')[1], fixed.split('#endif')[1])
+
+    def test_nolog_every_enabled_macro_compiles_and_does_not_evaluate_arguments(self):
+        from integrate_gki_stack import repair_nolog_fallbacks
+        names = ('SUSFS_LOGI', 'SUSFS_LOGE', 'SUSFS_LOGI_RL', 'SUSFS_LOGE_RL')
+        calls = ''.join(f'if (1) {name}("%d", undefined_argument); else return 2;\n'
+                        f'{name}("no arguments");\n' for name in names)
+        source = self.write('nolog.c', repair_nolog_fallbacks(self.log_fixture())
+                            + 'int main(void) {\n' + calls + 'return 0; }\n')
+        binary = self.d / 'nolog'
+        result = subprocess.run(['cc', '-std=gnu11', '-Wall', '-Wextra', '-Wunused', '-Werror',
+                                 str(source), '-o', str(binary)], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(subprocess.run([str(binary)]).returncode, 0)
+
+    def test_nolog_enabled_branch_and_unknown_contract_fail_closed(self):
+        from integrate_gki_stack import repair_nolog_fallbacks, verify_nolog_compat
+        fixed = repair_nolog_fallbacks(self.log_fixture())
+        for mutation in [fixed.replace('SUSFS_LOGE_RL(fmt, ...) do {}', 'SUSFS_LOGE_RL(x) do {}'),
+                         fixed.replace('#define SUSFS_LOGE_RL(fmt, ...) do {} while (0)\n', '')]:
+            with self.assertRaises(ValueError):
+                verify_nolog_compat(mutation)
+        for mutation in [self.log_fixture().replace('#else\n', '#else\nunknown_code();\n'),
+                         self.log_fixture() + 'void f(void) { SUSFS_LOG_UNKNOWN("x"); }\n',
+                         self.log_fixture().replace('#else', '#if OTHER\n#else'),
+                         self.log_fixture() * 2,
+                         self.log_fixture().replace('#define SUSFS_LOGI(fmt, ...) \n',
+                                                     '#define SUSFS_LOGI(fmt, ...) side_effect()\n')]:
+            with self.assertRaises(ValueError):
+                repair_nolog_fallbacks(mutation)
+        source = self.write('log-on.c', '#define CONFIG_KSU_SUSFS_ENABLE_LOG\n'
+                            'static int count;\n#define probe(...) (++count)\n' + fixed
+                            + 'int main(void) { SUSFS_LOGI("x"); SUSFS_LOGE("x"); '
+                            'SUSFS_LOGI_RL("x"); SUSFS_LOGE_RL("x"); return count != 4; }\n')
+        binary = self.d / 'log-on'
+        result = subprocess.run(['cc', '-Wall', '-Wextra', '-Werror', str(source), '-o', str(binary)],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(subprocess.run([str(binary)]).returncode, 0)
 
     def test_precompile_config_gate_preserves_exact_baseline(self):
         from gki_profiles import config_baseline_gate
