@@ -1,5 +1,9 @@
 name: research-gki-618-native
-on: {workflow_dispatch: {}}
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/multi-gki-architecture]
+    paths: [.github/workflows/research-gki-618.yml, scripts/research_gki_618.py]
 permissions: {contents: read}
 jobs:
   pristine-native-diagnostic:
