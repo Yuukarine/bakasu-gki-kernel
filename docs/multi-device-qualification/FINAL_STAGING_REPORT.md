@@ -69,7 +69,7 @@ Các fixture phủ Xiaomi/RedMagic/Lenovo/Pixel/Nothing/Motorola/Sony/ASUS/Vivo/
 Generated universal installer kiểm tra 5 property Samsung không phân biệt hoa/thường **trước source AK3 core**, vì core có setup tìm phân vùng. 9 ca host/profile gồm 5 Samsung property negatives, sai KMI, thiếu identity và positive. Sai nhánh major.minor/androidXX bị abort. Alias/trailing-slash template được canonicalize để không bỏ guard. Validator từ chối Samsung. Không có profile hay patch đặc thù Samsung.
 
 ## Ace 3V vàng — hardware-verified mốc cũ
-`test-05` được giữ byte-for-byte; runtime 4G/gọi thoại/Wi-Fi là nghiệm thu lịch sử của người dùng, không phải lần chạy ADB mới. Không chạy adb/fastboot.
+Build tham chiếu Ace3V run `46146512176`. `test-05` được giữ byte-for-byte; runtime 4G/gọi thoại/Wi-Fi là nghiệm thu lịch sử của người dùng, không phải lần chạy ADB mới. Không chạy adb/fastboot.
 15.615 stock exports + 3.081 WLAN imports + 2.642 cellular imports/46 module: recheck thực tế missing_provider=0, missing_symbol=0, changed_crc=0. Protected còn330, rfkill15, TIPC4, SELinux manual5/5. Clang17r487747c/pahole1.23; profile/build/Kconfig và hai anykernel.sh gốc giữ nguyên.
 ZIP `/home/yuukari_ne/My-Project/custom-phone/kernel-build/local-builds/test-05/ace3v-ak3-test-05.zip` SHA256 `77c823cffaec54f47da3a18240ac2c7a2fc2376660122d204bf53679da62f0ef`.
 **ZIP vàng không có Samsung guard mới**: không sửa artifact đã nghiệm thu để tạo bằng chứng guard giả. Chỉ các universal bundle mới có guard. Metadata tham chiếu ở `staging-release/legacy/ace3v-test05/manifest.json`.
@@ -98,7 +98,7 @@ Oplus: 4 nguồn official SM8475/8550/8650/8750 đã ghim và kiểm Makefile/bu
 Google common `531718cea1e32dd7cc6c91731f0f6a07c8aae153`, release mục tiêu `6.18.39-android17-6-g531718cea1e3`; **Google baseline thật có10.029 exports**, không còn lý do “chưa có baseline”. Clang/LLD22.0.2r596125, Rust1.91.1.p4, pahole1.27 native musl đã xác minh.
 SUSFS6.12 `936738f95f99304812a1a6056ee89a30edefb247` không apply sạch ở8path; mount-ID XArray/ownership, hlist/lifetime, namei/readdir/readlink/statx/GUP thay API. Partial trial không được adopt. Chưa có port BakaSU inline+SUSFS6.18 đã qualification. KSUN LKM hoặc fork skipSUSFS không thay thế stack.
 Native diagnostic run46264123513 lỗi pha host do trộn glibc Rust libc++ vào musl pahole qua LD_LIBRARY_PATH. Sửa môi trường loader riêng, không hạ toolchain; test regression mới PASS. Retry46265263820 là **pristine diagnostic, không KSU/SUSFS**, không được cấp ci-verified dù build/ABI pristine thành công.
-Trạng thái retry tại checkpoint: `in_progress` / ``. Kết quả terminal bổ sung bên dưới khi có evidence.
+Trạng thái retry tại checkpoint: `completed` / `success`. Terminal evidence: build pristine PASS, Google10.029refs missing=0/CRC=0; Image SHA256 `23577b87a418ba5df2146891b105f3da5620cbefbe82a8ef00c3218bcfbf8570`. QEMU negative lên `/init`, probe trả `SUSFS_RUNTIME_FAIL: absent/uninitialized/invalid UAPI reply`; init exit1 dẫn đến panic dự kiến. Một control init riêng đã boot và poweroff sạch tại host (exit0, không panic/oops/warning), **không có KSU/SUSFS**. Đây không phải clean ActiveSUSFS qualification. Exact logs: `618-native-terminal.json`, `native618-control-exact.json` và CI build log trong evidence directory.
 Xem `03-kernel-6.18-research.md` và actual logs trong `artifacts/multi-device-qualification/`.
 
 ## LTO6.12
@@ -122,3 +122,11 @@ for d in staging-next/android*; do (cd "$d" && sha256sum -c SHA256SUMS.txt) || e
 ```
 
 Không ghi `ALL_MULTI_DEVICE_AND_618_COMPLETE` khi Pixel/Oplus/SUSFS6.18 chưa có toàn bộ kết quả yêu cầu.
+
+## Trạng thái bảo toàn và checkpoint cuối
+
+- Host validation run `46266721025` PASS tại commit `cefedb45eb3659a7d7652b78c1f775bd06b77450`; lần validation docs tiếp theo được ghi riêng trong verification ledger.
+- Main local/remote `cd676aa08150c627de84796104ed4baa6aed00b6`; annotated tag object `e02fe2a1eeb50d9a74523a4f60e630d4c8b7c78f`; release/tag inventory không thay đổi.
+- `preserved-final.json` đối chiếu64file; không commit `.ko`/ZIP/Image binary, không thay mã C/Kconfig/profile/build Ace3V.
+- Cleanup chỉ loại thư mục tạm do chiến dịch tạo; giữ `.tmp/sim_baseline/`, `.tmp/sim_debug/`, tất cả `local-builds/` và staging artifacts.
+- Các Phase có yêu cầu chưa thỏa mãn vẫn PARTIAL/BLOCKED; không ghi hoàn tất giả.

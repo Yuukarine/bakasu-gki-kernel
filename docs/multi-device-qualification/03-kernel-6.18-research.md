@@ -77,3 +77,21 @@ hay đổi Rust binder để ép ThinLTO. Run mới46263547252 đã kiểm lại
 Không gắn `6.18-experimental (QEMU+SUSFS PASS)` khi chưa có probe thành công.
 Nguồn/hashes: `SOURCE_PROVENANCE.json`; full refs, bản tải, patch-check và tool logs
 nằm ở evidence local `artifacts/multi-device-qualification/`.
+
+## Kết quả native terminal đã quan sát
+
+Retry `46265263820` **PASS** tại `1740957d6ee80fd3800a2c57c01a1c9d40f41c1d`:
+pristine Image ARM64 thật, Google10.029ref `missing_stock=0 changed_crc=0`
+(8.731 export ngoài reference, không dùng để thay reference). Image SHA256
+`23577b87a418ba5df2146891b105f3da5620cbefbe82a8ef00c3218bcfbf8570`.
+Release thật `6.18.39-android17-6-g531718cea1e3`, build-user@build-host,
+timestamp `Fri Nov 27 14:49:58 UTC 2026`.
+
+QEMU thật lên `/init`; active UAPI trả
+`SUSFS_RUNTIME_FAIL: absent/uninitialized/invalid UAPI reply` đúng vì chưa
+integrate SUSFS. PID1 exit1 gây panic dự kiến trong negative test, không được gọi
+là clean qualification. Control init tách biệt boot/poweroff sạch tại host
+(exit0; không panic/oops/warning), không có KSU/SUSFS. Native toolchain và pristine
+CRC đã mở khóa; **port SUSFS native và full Golden Stack vẫn BLOCKED**.
+Evidence literal: `artifacts/multi-device-qualification/618-native-terminal.json`,
+`native618-control-exact.json`, `research618-retry-build.log`, QEMUnegative log.

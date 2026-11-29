@@ -9,9 +9,9 @@ original AK3 scripts, test01–05 artifacts and sim_baseline/sim_debug remain im
 | 1 Device/source audit | DONE | Official source inventory, Pixel/Tensor and Oplus isolation |
 | 2 AOSP + Pixel | PARTIAL | Five AOSP DONE; Pixel-specific firmware/consumer qualification BLOCKED |
 | 3 Oplus expansion | BLOCKED | Require independently verified ROM consumer/protected baseline |
-| 4 Native 6.18 | RUNNING | Investigate pinned native toolchain and compatible SUSFS source |
+| 4 Native 6.18 | PARTIAL / BLOCKED | Native pristine build+Google CRC0/0 DONE; no qualified SUSFS port |
 | 5 Staging/gates | PARTIAL | Five hash-bound bundles + local/CI PASS; unqualified targets excluded |
-| 6 Preservation/report | PENDING | Ref/tag/release inventory, immutable hashes, cleanup |
+| 6 Preservation/report | DONE (audit only) | 64files/refs preserved, temporary sources cleaned, final report written; does not complete blocked qualification |
 
 ## Integration discovery
 - Loaded project BakaSU/GKI skill and installed `find-skills` skill.
@@ -64,3 +64,16 @@ Google reference counts, all20 payload hashes, golden ABI/protected/SELinux resu
 and remaining Pixel/Oplus/6.18 requirements. Full Phase2 remains PARTIAL because
 Pixel-specific qualification is not satisfied by generic QEMU. Native6.18 diagnostic
 retry46265263820 is still running; no SUSFS port qualification or readiness granted.
+
+Checkpoint6.18 terminal:46265263820 PASS pristine native build;10.029 Google
+references0missing/0CRC. Downloaded actual Image/config/symvers/logs and reran CRC
+locally. QEMUnegative `/init` rejects absent SUSFS, expected PID1 exit/panic; a
+separate control init boots/powers off cleanly (exit0), no KSU/SUSFS. This resolves
+native toolchain/pristine build blocker but NOT GoldenStack qualification. No
+6.18 experimental-QEMU+SUSFS label or ci-verified artifact issued.
+
+Checkpoint Phase6 audit DONE: temporary research sources removed, only sim_baseline
+and sim_debug retained under.tmp. All64 preserved files and remote tag/release/main
+inventory rechecked unchanged. Final report and staging manifests reopened.
+Campaign remains PARTIAL: Phase2 Pixel, Phase3 Oplus and Phase4 SUSFS6.18 require
+qualification evidence; no completion sentinel appended.
