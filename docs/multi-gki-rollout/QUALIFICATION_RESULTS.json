@@ -1,177 +1,192 @@
 {
-  "note": "SUSFS no-log retry from 1056e4b. null counters = NOT MEASURED, never 0. 6.18 retained BLOCKED unchanged; enrollment is not candidate qualification.",
-  "macro_fix_commit": "95ec5d917b4c97be63fa3f18def20fc9ee6378b2",
+  "note": "LTO synchronization retry from ebd3b85. Real terminal pipeline outcomes; null means not measured. No ci-verified AK3 produced. 6.18 retained unchanged.",
+  "lto_fix_commits": [
+    "6561293a9c1ea533475152d4a1628e462a45681a",
+    "dddb8d19b06637133f3bbe15985e0b986a85e512"
+  ],
+  "qualification_head": "4df009d4b0c154ef1d68bc06d75dc42cfc94891f",
   "results": [
     {
       "kmi": "android14-6.1",
       "source_commit": "dd2874e8da554a477f07d28d622ef621f6a3dc6c",
+      "expected_release": "6.1.182-android14-11-gdd2874e8da55",
       "state": "BLOCKED",
+      "lto_mode": "thin",
+      "lto_after_olddefconfig": "PASS",
+      "linux_version": "Linux version 6.1.182-android14-11-gdd2874e8da55 (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.2) #1 SMP PREEMPT Thu Nov 26 04:07:12 UTC 2026",
+      "image_inspection_exit": 0,
+      "image_sha256": "08deb8be4918121d45ab8995514ecc8ecce9c2d7018eca20aea58b3f4cddd687",
       "artifact_sha256": null,
-      "linux_version": null,
       "abi_symbols": 8912,
-      "missing": null,
-      "changed_crc": null,
-      "qemu": "NOT_RUN",
-      "build_run": 46221628477,
-      "build_head": "95ec5d917b4c97be63fa3f18def20fc9ee6378b2",
-      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46221628477",
-      "log_sha256": "0ce87bd5da2ee5917559f0c1870623250bcc720268cf651dcc4012424df8cc0e",
+      "missing": 0,
+      "changed_crc": 0,
+      "qemu": "INIT_AND_POWEROFF_OBSERVED__SUSFS_INIT_UNVERIFIED",
+      "build_run": 46228739098,
+      "build_head": "4df009d4b0c154ef1d68bc06d75dc42cfc94891f",
+      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46228739098",
+      "log_sha256": "6d0011d54c1fc3aa7ee9ae91b704c0064fd372d6167084e16fab5b379d925755",
       "conclusion": "failure",
+      "enrollment_run": 46227799683,
+      "enrollment_config_sha256": "0e5b45440a32ac4e118f3e5ead8a5f31721694e5b6f2f238556777afd43c4c43",
       "failed_steps": [
         {
-          "job": "build",
-          "step": "Build GKI"
-        }
-      ],
-      "qemu_jobs": [
-        {
-          "name": "qemu-arm64",
-          "conclusion": "skipped"
+          "job": "qemu-arm64",
+          "step": "Real ARM64 boot and KSU/SUSFS initialization (no timeout PASS)"
         }
       ],
       "log_excerpts": [
-        "build\tBuild GKI\t2026-11-29T03:47:06.1093697Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN",
-        "build\tBuild GKI\t2026-11-29T03:47:06.1209765Z ##[error]Process completed with exit code 1."
+        "build\tBuild GKI\t2026-11-29T05:25:22.2118899Z AOSP LTO: PASS (mode=thin, config=out/.config)",
+        "build\tBuild GKI\t2026-11-29T05:25:23.2625706Z AOSP LTO: PASS (mode=thin, config=out/.config)",
+        "build\tBuild GKI\t2026-11-29T05:25:23.2996705Z PRECOMPILE KCONFIG/KMI: PASS",
+        "build\tFull stock ABI gate before QEMU\t2026-11-29T05:38:17.8451892Z CRC CHECK: PASS (8912 reference symbols, zero CRC drift; missing_stock=0 changed_crc=0 added=7209 non-reference exports; bore=0)",
+        "qemu-arm64\tReal ARM64 boot and KSU/SUSFS initialization (no timeout PASS)\t2026-11-29T05:39:06.8763960Z QEMU ARM64 CHECK: FAIL: KSU/SUSFS initialization not demonstrated: susfs.*?(init|version|initialized)"
       ],
-      "reason": "Real qualification pipeline failed at [{'job': 'build', 'step': 'Build GKI'}]. build\tBuild GKI\t2026-11-29T03:47:06.1093697Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN | build\tBuild GKI\t2026-11-29T03:47:06.1209765Z ##[error]Process completed with exit code 1."
+      "reason": "Real QEMU reached /init and clean poweroff; KernelSU init observed, but no SUSFS initialization evidence with CONFIG_KSU_SUSFS_ENABLE_LOG=n. Strict runtime gate failed; no log enabling or acceptance bypass."
     },
     {
       "kmi": "android15-6.6",
       "source_commit": "3cd1706664f344d49a9e203497481f40873e7b92",
+      "expected_release": "6.6.144-android15-8-g3cd1706664f3",
       "state": "BLOCKED",
+      "lto_mode": "thin",
+      "lto_after_olddefconfig": "PASS",
+      "linux_version": "Linux version 6.6.144-android15-8-g3cd1706664f3 (build-user@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Thu Nov 26 12:18:06 UTC 2026",
+      "image_inspection_exit": 0,
+      "image_sha256": "351dce839f89ddb54f848c5d7ab2aa5cd14c0223697fe9a66bb4bfd79aed5767",
       "artifact_sha256": null,
-      "linux_version": null,
       "abi_symbols": 9593,
-      "missing": null,
-      "changed_crc": null,
-      "qemu": "NOT_RUN",
-      "build_run": 46221954617,
-      "build_head": "95ec5d917b4c97be63fa3f18def20fc9ee6378b2",
-      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46221954617",
-      "log_sha256": "4e95af5678003b3a50b3b3c9f0b4549b40d992069cfe03cf200d1eb8f51308ff",
+      "missing": 0,
+      "changed_crc": 0,
+      "qemu": "INIT_AND_POWEROFF_OBSERVED__SUSFS_INIT_UNVERIFIED",
+      "build_run": 46230427626,
+      "build_head": "4df009d4b0c154ef1d68bc06d75dc42cfc94891f",
+      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46230427626",
+      "log_sha256": "827f9394f40967346c45d27dd54ad7f3986e14a7c66dbe6bc866faf77b3bb505",
       "conclusion": "failure",
+      "enrollment_run": 46227802471,
+      "enrollment_config_sha256": "406525e0dccd67359a5dbae3adda0aba47f9d1c03008806cbfc74bee09f9e525",
       "failed_steps": [
         {
-          "job": "build",
-          "step": "Build GKI"
-        }
-      ],
-      "qemu_jobs": [
-        {
-          "name": "qemu-arm64",
-          "conclusion": "skipped"
+          "job": "qemu-arm64",
+          "step": "Real ARM64 boot and KSU/SUSFS initialization (no timeout PASS)"
         }
       ],
       "log_excerpts": [
-        "build\tBuild GKI\t2026-11-29T03:53:09.5686008Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN",
-        "build\tBuild GKI\t2026-11-29T03:53:09.5747328Z ##[error]Process completed with exit code 1."
+        "build\tBuild GKI\t2026-11-29T05:50:20.5790429Z AOSP LTO: PASS (mode=thin, config=out/.config)",
+        "build\tBuild GKI\t2026-11-29T05:50:21.9771668Z AOSP LTO: PASS (mode=thin, config=out/.config)",
+        "build\tBuild GKI\t2026-11-29T05:50:22.0187572Z PRECOMPILE KCONFIG/KMI: PASS",
+        "build\tFull stock ABI gate before QEMU\t2026-11-29T06:06:41.0042003Z CRC CHECK: PASS (9593 reference symbols, zero CRC drift; missing_stock=0 changed_crc=0 added=7709 non-reference exports; bore=0)",
+        "qemu-arm64\tReal ARM64 boot and KSU/SUSFS initialization (no timeout PASS)\t2026-11-29T06:07:49.8997879Z QEMU ARM64 CHECK: FAIL: KSU/SUSFS initialization not demonstrated: susfs.*?(init|version|initialized)"
       ],
-      "reason": "Real qualification pipeline failed at [{'job': 'build', 'step': 'Build GKI'}]. build\tBuild GKI\t2026-11-29T03:53:09.5686008Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN | build\tBuild GKI\t2026-11-29T03:53:09.5747328Z ##[error]Process completed with exit code 1."
+      "reason": "Real QEMU reached /init and clean poweroff; KernelSU init observed, but no SUSFS initialization evidence with CONFIG_KSU_SUSFS_ENABLE_LOG=n. Strict runtime gate failed; no log enabling or acceptance bypass."
     },
     {
       "kmi": "android16-6.12",
       "source_commit": "5a9b268fa91d4a7dd6501b35be8cd969e4cff1fd",
+      "expected_release": "6.12.97-android16-7-g5a9b268fa91d",
       "state": "BLOCKED",
-      "artifact_sha256": null,
+      "lto_mode": "thin",
+      "lto_after_olddefconfig": "PASS",
       "linux_version": null,
+      "image_inspection_exit": null,
+      "image_sha256": null,
+      "artifact_sha256": null,
       "abi_symbols": 10719,
-      "missing": null,
-      "changed_crc": null,
+      "missing": 20,
+      "changed_crc": 10699,
       "qemu": "NOT_RUN",
-      "enrollment_run": 46221960719,
-      "enrollment_head": "95ec5d917b4c97be63fa3f18def20fc9ee6378b2",
-      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46222578603",
-      "log_sha256": "c6a215542620bfc819ff5edea39e1a9cbc09fee8846438d2ae1d5c4cf9a565fb",
+      "build_run": 46232244117,
+      "build_head": "4df009d4b0c154ef1d68bc06d75dc42cfc94891f",
+      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46232244117",
+      "log_sha256": "52596a5e6f09b533cc7a30b384e2858b049e8102cc1f5ddb5ca5ccd7800b44ef",
       "conclusion": "failure",
+      "enrollment_run": 46227804782,
+      "enrollment_config_sha256": "3d0bcb997e8266996ce4b9ade858aa6eed1156dcca56f64ad1d4605c1f3ad91a",
       "failed_steps": [
         {
           "job": "build",
-          "step": "Build GKI"
-        }
-      ],
-      "qemu_jobs": [
-        {
-          "name": "qemu-arm64",
-          "conclusion": "skipped"
+          "step": "Full stock ABI gate before QEMU"
         }
       ],
       "log_excerpts": [
-        "build\tBuild GKI\t2026-11-29T04:05:23.3950428Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN",
-        "build\tBuild GKI\t2026-11-29T04:05:23.4033862Z ##[error]Process completed with exit code 1."
+        "build\tBuild GKI\t2026-11-29T06:19:17.5994304Z AOSP LTO: PASS (mode=thin, config=out/.config)",
+        "build\tBuild GKI\t2026-11-29T06:19:19.2551021Z AOSP LTO: PASS (mode=thin, config=out/.config)",
+        "build\tBuild GKI\t2026-11-29T06:19:19.2969442Z PRECOMPILE KCONFIG/KMI: PASS",
+        "build\tFull stock ABI gate before QEMU\t2026-11-29T06:38:59.7801716Z CRC CHECK: FAIL (10719 drift; changed_crc=10699 missing_stock=20 added=7446; reference_symbols=10719; bore=0)"
       ],
-      "build_run": 46222578603,
-      "build_head": "0053da2c06533882979fce0c516e3998ef289009",
-      "reason": "Real qualification pipeline failed at [{'job': 'build', 'step': 'Build GKI'}]. build\tBuild GKI\t2026-11-29T04:05:23.3950428Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN | build\tBuild GKI\t2026-11-29T04:05:23.4033862Z ##[error]Process completed with exit code 1."
+      "reason": "Actual Google ABI gate: reference=10719 missing_stock=20 changed_crc=10699 added=7446. QEMU/package skipped. CRC baseline unchanged; underlying ABI-generation/source/patch cause remains unisolated."
     },
     {
       "kmi": "android13-5.15",
       "source_commit": "7f10d301a2991079a8f0cdae012be88fd43f939c",
+      "expected_release": "5.15.223-android13-8-g7f10d301a299",
       "state": "BLOCKED",
+      "lto_mode": "thin",
+      "lto_after_olddefconfig": "PASS",
+      "linux_version": "Linux version 5.15.223-android13-8-g7f10d301a299 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Thu Nov 26 04:08:57 UTC 2026",
+      "image_inspection_exit": 2,
+      "image_sha256": "841883d441ce1eda834523aef6241774563e115cfd3d95a62edd316173218bfa",
       "artifact_sha256": null,
-      "linux_version": null,
       "abi_symbols": 8714,
-      "missing": null,
-      "changed_crc": null,
-      "qemu": "NOT_RUN",
-      "enrollment_run": 46223293198,
-      "enrollment_head": "0053da2c06533882979fce0c516e3998ef289009",
-      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46223546882",
-      "log_sha256": "b17362993ab22b310790e817eb763a060703e88d9314a3f3a1f819e0f8eab930",
+      "missing": 0,
+      "changed_crc": 0,
+      "qemu": "INIT_AND_POWEROFF_OBSERVED__SUSFS_INIT_UNVERIFIED",
+      "build_run": 46234878550,
+      "build_head": "4df009d4b0c154ef1d68bc06d75dc42cfc94891f",
+      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46234878550",
+      "log_sha256": "d6659676537cc4d58bbb232d42e9c207e1da4c063112a69b0b0e07e41885a39b",
       "conclusion": "failure",
+      "enrollment_run": 46227806978,
+      "enrollment_config_sha256": "c89a49443feff6e5057fbc957c525009082d83c55430a0bf733a457124b0f513",
       "failed_steps": [
         {
-          "job": "build",
-          "step": "Build GKI"
-        }
-      ],
-      "qemu_jobs": [
-        {
-          "name": "qemu-arm64",
-          "conclusion": "skipped"
+          "job": "qemu-arm64",
+          "step": "Real ARM64 boot and KSU/SUSFS initialization (no timeout PASS)"
         }
       ],
       "log_excerpts": [
-        "build\tBuild GKI\t2026-11-29T04:12:01.9466790Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN",
-        "build\tBuild GKI\t2026-11-29T04:12:01.9516981Z ##[error]Process completed with exit code 1."
+        "build\tBuild GKI\t2026-11-29T06:52:54.6209740Z AOSP LTO: PASS (mode=thin, config=out/.config)",
+        "build\tBuild GKI\t2026-11-29T06:52:55.3607127Z AOSP LTO: PASS (mode=thin, config=out/.config)",
+        "build\tBuild GKI\t2026-11-29T06:52:55.3975865Z PRECOMPILE KCONFIG/KMI: PASS",
+        "build\tFull stock ABI gate before QEMU\t2026-11-29T07:04:48.2611589Z CRC CHECK: PASS (8714 reference symbols, zero CRC drift; missing_stock=0 changed_crc=0 added=6913 non-reference exports; bore=0)",
+        "qemu-arm64\tReal ARM64 boot and KSU/SUSFS initialization (no timeout PASS)\t2026-11-29T07:06:00.6855546Z QEMU ARM64 CHECK: FAIL: KSU/SUSFS initialization not demonstrated: susfs.*?(init|version|initialized)"
       ],
-      "build_run": 46223546882,
-      "build_head": "19df4b90399087fc7d9cfd4426d26af621f797b6",
-      "reason": "Real qualification pipeline failed at [{'job': 'build', 'step': 'Build GKI'}]. build\tBuild GKI\t2026-11-29T04:12:01.9466790Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN | build\tBuild GKI\t2026-11-29T04:12:01.9516981Z ##[error]Process completed with exit code 1."
+      "reason": "Real QEMU reached /init and clean poweroff; KernelSU init observed, but no SUSFS initialization evidence with CONFIG_KSU_SUSFS_ENABLE_LOG=n. Strict runtime gate failed; no log enabling or acceptance bypass. Offline inspect-image also fails on legacy Linux version %s placeholder; actual complete banner independently read from Image and matched to QEMU log, not accepted by ktool."
     },
     {
       "kmi": "android12-5.10",
       "source_commit": "4c7c54d5282535632ad82a459d9a58e130a0452c",
+      "expected_release": "5.10.272-android12-9-g4c7c54d52825",
       "state": "BLOCKED",
-      "artifact_sha256": null,
+      "lto_mode": "thin",
+      "lto_after_olddefconfig": "PASS",
       "linux_version": null,
+      "image_inspection_exit": null,
+      "image_sha256": null,
+      "artifact_sha256": null,
       "abi_symbols": 7298,
       "missing": null,
       "changed_crc": null,
       "qemu": "NOT_RUN",
-      "enrollment_run": 46223802605,
-      "enrollment_head": "19df4b90399087fc7d9cfd4426d26af621f797b6",
-      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46224064057",
-      "log_sha256": "35e14fd16ff2a27a5dd771fd4b5615f3ef9662914d2d9f23c01b4d31f899efec",
+      "build_run": 46236819169,
+      "build_head": "4df009d4b0c154ef1d68bc06d75dc42cfc94891f",
+      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46236819169",
+      "log_sha256": "53786b539893f91e1f0f7054a82e1a4164c01ddae2cabc0dd1ebde029280fc50",
       "conclusion": "failure",
+      "enrollment_run": 46227504944,
+      "enrollment_config_sha256": "c41d97c6ff2941ab6884632f11d3426e53ad2fadedea7de244ec566ce9941d59",
       "failed_steps": [
         {
           "job": "build",
           "step": "Build GKI"
         }
       ],
-      "qemu_jobs": [
-        {
-          "name": "qemu-arm64",
-          "conclusion": "skipped"
-        }
-      ],
       "log_excerpts": [
-        "build\tBuild GKI\t2026-11-29T04:19:34.5451166Z PRECOMPILE KCONFIG/KMI: FAIL: CONFIG_LTO_CLANG_THIN: expected=y actual=None",
-        "build\tBuild GKI\t2026-11-29T04:19:34.5508566Z ##[error]Process completed with exit code 1."
+        "build\tBuild GKI\t2026-11-29T07:14:52.0884038Z AOSP LTO: PASS (mode=thin, config=out/.config)",
+        "build\tBuild GKI\t2026-11-29T07:14:52.7683925Z AOSP LTO: PASS (mode=thin, config=out/.config)",
+        "build\tBuild GKI\t2026-11-29T07:14:52.7992742Z PRECOMPILE KCONFIG/KMI: FAIL: toolchain mismatch: CONFIG_PAHOLE_VERSION expected 119"
       ],
-      "build_run": 46224064057,
-      "build_head": "94d9d5935203d096397fa9d65e69651b4cf28b04",
-      "reason": "Real qualification pipeline failed at [{'job': 'build', 'step': 'Build GKI'}]. build\tBuild GKI\t2026-11-29T04:19:34.5451166Z PRECOMPILE KCONFIG/KMI: FAIL: CONFIG_LTO_CLANG_THIN: expected=y actual=None | build\tBuild GKI\t2026-11-29T04:19:34.5508566Z ##[error]Process completed with exit code 1."
+      "reason": "ThinLTO survived real olddefconfig. Precompile gate failed: toolchain mismatch: CONFIG_PAHOLE_VERSION expected 119. Native 5.10 Kconfig lacks this field, despite actual pinned pahole v1.19 host check. No synthetic field or bypass; build/ABI/QEMU not reached."
     },
     {
       "kmi": "android17-6.18",

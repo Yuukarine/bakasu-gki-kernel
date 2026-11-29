@@ -8,7 +8,7 @@
     "RedMagic",
     "Lenovo"
   ],
-  "qualification": "real-qualification",
+  "qualification": "blocked-real-qualification",
   "release": "6.12.97-android16-7-g5a9b268fa91d",
   "localversion": "-android16-7-g5a9b268fa91d",
   "source": {
@@ -37,8 +37,8 @@
   },
   "patches": {
     "oplus": false,
-    "qualified": true,
-    "qualification_note": "Pristine Google config enrolled with explicit AOSP lto_mode=thin, LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld and AArch64 cross target; end-to-end Build/ABI/QEMU/AK3 qualification required.",
+    "qualified": false,
+    "qualification_note": "No-log fallbacks and synchronized AOSP ThinLTO passed; new end-to-end blocker is recorded below. No ci-verified release.",
     "bakasu": {
       "url": "https://github.com/Baka-SU/BakaSU.git",
       "commit": "cac1e79355ef451539f5c5ba9dc2bda1c64069de"
@@ -113,10 +113,13 @@
     "susfs_url": "https://gitlab.com/api/v4/projects/simonpunk%2Fsusfs4ksu/repository/files/kernel_patches%2Ffs%2Fsusfs.c/raw?ref=936738f95f99304812a1a6056ee89a30edefb247",
     "susfs_sha256": "f1b98afa02dea7f512ee947307d7d514d894775762361ae4aaed817a2d554dbf",
     "source_url": "https://android.googlesource.com/kernel/common/+/5a9b268fa91d4a7dd6501b35be8cd969e4cff1fd",
-    "run": 46222578603,
-    "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46222578603",
-    "log_sha256": "c6a215542620bfc819ff5edea39e1a9cbc09fee8846438d2ae1d5c4cf9a565fb"
+    "run": 46232244117,
+    "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46232244117",
+    "log_sha256": "52596a5e6f09b533cc7a30b384e2858b049e8102cc1f5ddb5ca5ccd7800b44ef"
   },
-  "status": "ready",
-  "lto_mode": "thin"
+  "status": "blocked",
+  "lto_mode": "thin",
+  "blockers": [
+    "Actual Google ABI gate: reference=10719 missing_stock=20 changed_crc=10699 added=7446. QEMU/package skipped. CRC baseline unchanged; underlying ABI-generation/source/patch cause remains unisolated."
+  ]
 }

@@ -8,7 +8,7 @@
     "RedMagic",
     "Lenovo"
   ],
-  "qualification": "real-qualification",
+  "qualification": "blocked-real-qualification",
   "release": "5.10.272-android12-9-g4c7c54d52825",
   "localversion": "-android12-9-g4c7c54d52825",
   "source": {
@@ -37,8 +37,8 @@
   },
   "patches": {
     "oplus": false,
-    "qualified": true,
-    "qualification_note": "Pristine Google config enrolled with explicit AOSP lto_mode=thin, LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld and AArch64 cross target; end-to-end Build/ABI/QEMU/AK3 qualification required.",
+    "qualified": false,
+    "qualification_note": "No-log fallbacks and synchronized AOSP ThinLTO passed; new end-to-end blocker is recorded below. No ci-verified release.",
     "bakasu": {
       "url": "https://github.com/Baka-SU/BakaSU.git",
       "commit": "cac1e79355ef451539f5c5ba9dc2bda1c64069de"
@@ -109,14 +109,17 @@
     }
   },
   "runtime_evidence": null,
-  "status": "ready",
+  "status": "blocked",
   "provenance": {
     "susfs_url": "https://gitlab.com/api/v4/projects/simonpunk%2Fsusfs4ksu/repository/files/kernel_patches%2Ffs%2Fsusfs.c/raw?ref=6205b1e5c24710b3b07505a2e6984dbba7dcf6a6",
     "susfs_sha256": "f1b98afa02dea7f512ee947307d7d514d894775762361ae4aaed817a2d554dbf",
     "source_url": "https://android.googlesource.com/kernel/common/+/4c7c54d5282535632ad82a459d9a58e130a0452c",
-    "run": 46224064057,
-    "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46224064057",
-    "log_sha256": "35e14fd16ff2a27a5dd771fd4b5615f3ef9662914d2d9f23c01b4d31f899efec"
+    "run": 46236819169,
+    "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46236819169",
+    "log_sha256": "53786b539893f91e1f0f7054a82e1a4164c01ddae2cabc0dd1ebde029280fc50"
   },
-  "lto_mode": "thin"
+  "lto_mode": "thin",
+  "blockers": [
+    "ThinLTO survived real olddefconfig. Precompile gate failed: toolchain mismatch: CONFIG_PAHOLE_VERSION expected 119. Native 5.10 Kconfig lacks this field, despite actual pinned pahole v1.19 host check. No synthetic field or bypass; build/ABI/QEMU not reached."
+  ]
 }

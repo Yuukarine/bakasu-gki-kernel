@@ -586,3 +586,19 @@ hashes unchanged. Four-role copy/patch/rollback probe recorded and reopened.
 - android13-5.15: BLOCKED run=46223546882; ABI/QEMU/package not passed; see docs/multi-gki-rollout/FINAL_RELEASE_REPORT.md for literal failure.
 - android12-5.10: BLOCKED run=46224064057; ABI/QEMU/package not passed; see docs/multi-gki-rollout/FINAL_RELEASE_REPORT.md for literal failure.
 - Ace3V unchanged: stock15615/WLAN3081/radio2642 missing_provider=0 missing_symbol=0 changed_crc=0; SELinux5/5 protected330/rfkill15/TIPC4; ZIP77c823cf…f0ef. main/tag unchanged.
+
+## AOSP LTO synchronization retry from ebd3b85 (2026-11-29)
+- Scope: feature branch only; main/tag/Ace test01..05/sim baselines immutable.
+- Root cause: flat gki_defconfig is not an explicit AOSP lto=thin build-mode recipe. Legacy 5.10 additionally needs LLVM_IAS=1 and CROSS_COMPILE=aarch64-linux-gnu- for ARM64 capability probes; without target, KASAN_HW_TAGS=n and HAS_LTO_CLANG=n. Forcing the LTO choice alone was experimentally insufficient.
+- Shared AOSP-only normalizer applies thin to pristine enrollment and candidate, with post-olddefconfig checks. All LTO_* and struct/KMI baseline equality remain strict, including BPF_STREAM_PARSER.
+- Exact-source pristine ThinLTO enrollment PASS: 6.1=46227799683;6.6=46227802471;6.12=46227804782;5.15=46227806978;5.10=46227504944. Google CRC baseline tables unchanged.
+- Real candidate qualification order honored: 46228739098 ->46230427626 ->46232244117 ->46234878550 ->46236819169; all terminal failure, with new blockers rather than LTO errors.
+- Observed Google ABI: 6.1 8912/0/0;6.6 9593/0/0;5.15 8714/0/0 (reference/missing/CRC). QEMU reaches init and powers off but SUSFS no-log init is not demonstrated, so release remains BLOCKED. 6.12 ABI:10719 refs,20 missing,10699 changed CRC; no QEMU. 5.10 post-olddefconfig ThinLTO PASS, precompile PAHOLE_VERSION field gate fails (legacy source has no field); ABI/QEMU not measured.
+- Local Rust12, multi-GKI29,12 shell suites, ShellCheck0.11.0,actionlint1.7.12,YAML,syntax,diff check PASS (artifacts/lto-qualification-retry/local-gates.log).
+- Ace actual offline regression rerun PASS: stock15615,WLAN3081,cellular2642/46 all0 missing/CRC; protected330/rfkill15/TIPC4/SELinux5/5;55 preserved hashes verified.
+- Reports/final feature CI/four-role transaction: IN_PROGRESS. No AOSP ci-verified ZIP issued.
+- Terminal LTO retry checkpoint: all5 LTO postconditions observed PASS; all5 candidate runs terminal with new gate blockers. FINAL_RELEASE_REPORT.md and QUALIFICATION_RESULTS.json now contain actual7-target matrix/full observed banners/counters; no ci-verified package produced.5.15 offline Image inspector additionally rejects a legacy `Linux version %s` placeholder, recorded without bypass.
+- Final local gates rerun PASS (Rust12/multi-GKI29/12 shell suites,ShellCheck/actionlint/YAML/syntax/diff). Code CI1f45f96 run46237481512 PASS. Report-commit CI/cleanup/clean-status evidence is extended in artifacts/lto-qualification-retry/final-ci.json and VERIFICATION.txt.
+- Native roles reused: BASELINE exit1 `LTO_REPLAY: FAIL (shared normalizer absent)`; MODIFIED exit0 `LTO_REPLAY: PASS (baseline=candidate=thin; LTO/BPF mutations rejected; LLVM_IAS=1; arm64 target)`; ROLLBACK exit1 matching pristine baseline, restored hashes/modes equal. Copies only; feature workspace stays changed. Prior roles preserved.
+- Remote main cd676aa and annotated tag e02fe2a1 unchanged;55/55 protected-file hashes preserved; no OnePlus workflow/build/config/AnyKernel diff and all6 official CRC tables unchanged.
+- LTO_FIX_COMPLETE; ORDERED_QUALIFICATION_ATTEMPTS_COMPLETE_WITH_BLOCKERS; AOSP_CI_VERIFIED_PENDING. Follow-ups: genuine no-log SUSFS runtime verifier, legacy5.15 banner fixture,6.12 pristine ABI isolation,5.10 host-pahole evidence schema. No gate lowered.
