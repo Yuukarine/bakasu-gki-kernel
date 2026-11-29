@@ -612,3 +612,5 @@ hashes unchanged. Four-role copy/patch/rollback probe recorded and reopened.
 
 - 6.1 run46240052661 PASS all five gates and offline replay; ZIP ba7c264374db8e21f3b702c4be6eb2d3034e740010057e961d68d2316117931f.
 - 6.6 run46242211904 attempt1 failed before compile: APT EC2 HTTP mirrors returned503/connection failures (exit100). Attempt2 retry pending. Canonical Ubuntu HTTPS mirror lists/retries added only to AOSP host dependency provisioning; all signed packages and verification gates remain mandatory.
+
+- 6.6 retry46242211904 attempt2 still failed signed Ubuntu HTTP downloads before compile. New139349e run46244231777 hung24min at HTTPS APT (EAGAIN/select plus per-package timeouts); canceled only the stalled infrastructure run to retain logs. Switch AOSP-only provisioning to Ubuntu Azure HTTPS mirror, IPv4, bounded signed index/install deadlines; fail on stale metadata/update errors. Kernel/toolchain/ABI gates unchanged.
