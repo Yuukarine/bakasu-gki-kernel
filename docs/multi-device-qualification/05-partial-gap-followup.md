@@ -12,7 +12,7 @@ SUSFS `936738f95f99304812a1a6056ee89a30edefb247`, BakaSU
 `cac1e79355ef451539f5c5ba9dc2bda1c64069de`. Chạy thực tế
 `git apply --reject 50_add_susfs_in_gki-android16-6.12.patch` trên bản sao:
 **exit1**, 8 đường dẫn có reject, lưu nguyên hunk trong
-`evidence/partial-gaps/618-port-rejections.txt`, log trong `618-apply-trial.log`.
+`evidence/partial-gaps/618-port-rejections.json`, log trong `618-apply-trial.json`.
 Không đưa các hunk đã apply rời rạc vào pipeline production.
 
 Các điểm phải port trước khi được build/ABI/QEMU qualification:

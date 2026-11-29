@@ -1,0 +1,849 @@
+{
+  "publication": "STAGING ONLY; no tag/release/main changes",
+  "golden_reference": {
+    "target": "oplus/ace3v-6.1.118",
+    "state": "release-ready (hardware-verified)",
+    "legacy_reference": true,
+    "compatibility": "PJF110 ColorOS16 only; immutable previously accepted test05",
+    "linux_release": "6.1.118-android14-11-o-gac2e718ebee6",
+    "source_commit": "65c3035422d899d95bfde4e30dc426712ffe52f2",
+    "toolchain": {
+      "clang": 170002,
+      "lld": 170002,
+      "pahole": 123,
+      "clang_text": "17.0.2",
+      "lld_text": "17.0.2",
+      "pahole_text": "v1.23"
+    },
+    "build_run_id": 46146512176,
+    "runtime": {
+      "profile": "oplus/ace3v-6.1.118",
+      "image_sha256": "5bebda1d3c46d3fa2533b6aca0d7a2a05cfae865c27d9f2cc2472c1554e768d2",
+      "result": "PASS",
+      "evidence_type": "owner-confirmed runtime acceptance",
+      "runtime": [
+        "4G",
+        "voice calls",
+        "Wi-Fi"
+      ],
+      "device": "PJF110",
+      "rom": "ColorOS 16",
+      "build_run": 46146512176,
+      "zip_sha256": "77c823cffaec54f47da3a18240ac2c7a2fc2376660122d204bf53679da62f0ef",
+      "provenance": "User rollout instruction Phase A explicitly confirms successful runtime; no new ADB test"
+    },
+    "abi": {
+      "symbols": 15615,
+      "missing": 0,
+      "changed_crc": 0,
+      "wlan_imports": 3081,
+      "cellular_imports": 2642,
+      "cellular_modules": 46
+    },
+    "qemu": "Not Tensor/emulated proof; owner-confirmed physical runtime reference",
+    "samsung_guard": "NOT RETROFITTED: immutable golden ZIP; not a newly generated universal artifact",
+    "protected_remaining": 330,
+    "selinux_hunks": "5/5",
+    "allowlist": {
+      "rfkill": 15,
+      "tipc": 4
+    },
+    "files": {
+      "ace3v-ak3-test-05.zip": {
+        "path": "/home/yuukari_ne/My-Project/custom-phone/kernel-build/local-builds/test-05/ace3v-ak3-test-05.zip",
+        "sha256": "77c823cffaec54f47da3a18240ac2c7a2fc2376660122d204bf53679da62f0ef"
+      }
+    }
+  },
+  "qualified_aosp": {
+    "android16-6.12": {
+      "schema": 1,
+      "target": "gki/android16-6.12",
+      "state": "release-ready (ci-verified)",
+      "supported_families": [
+        "Xiaomi",
+        "RedMagic",
+        "Lenovo"
+      ],
+      "excluded_manufacturers": [
+        "Samsung"
+      ],
+      "compatibility": "matching KMI only; no physical device runtime claimed",
+      "linux_release": "6.12.97-android16-7-g5a9b268fa91d",
+      "source_commit": "5a9b268fa91d4a7dd6501b35be8cd969e4cff1fd",
+      "profile_sha256": "8eb1ee5f0c165d4a49e68512e8765588514b700b8b6fcaa6be9dd5572c75d611",
+      "toolchain": {
+        "clang": 190001,
+        "lld": 190001,
+        "clang_text": "19.0.1",
+        "lld_text": "19.0.1",
+        "pahole": 125,
+        "pahole_text": "v1.25"
+      },
+      "ci_run_id": "46263547252",
+      "ci_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46263547252",
+      "abi": {
+        "symbols": 10719,
+        "missing": 0,
+        "changed_crc": 0,
+        "baseline_sha256": "4c65c35b9e122a7280cda4872bfa8ec24139b2bb1ffcd7e0da7d44ba94e38b9b"
+      },
+      "qemu": "init + active SUSFS UAPI + clean poweroff PASS",
+      "samsung_guard": "PASS: 9 executed host cases; 5 Samsung property negatives before core setup; wrong KMI rejected",
+      "evidence_report_sha256": "baf2f4f05e3c8b9929b45c867ddc591543172b74ee5422f8ed78a02fb89fea2b",
+      "files": {
+        "Image.lz4": {
+          "path": "Image.lz4",
+          "sha256": "e1dc874a05152863b530de745554a98211d4c1f086fd7d772d56c036d4b2f43e"
+        },
+        "android16-6.12-AnyKernel3.zip": {
+          "path": "android16-6.12-AnyKernel3.zip",
+          "sha256": "5e74ecb7123d57f449aef49f1adf515a13c29fc9493a391b0487ed743927f511"
+        },
+        "Image.gz": {
+          "path": "Image.gz",
+          "sha256": "a0b6645305d9f864c0f8cf4baf6eb1fdb5d56c1d1413737f472f7442ff8c159e"
+        },
+        "Image": {
+          "path": "Image",
+          "sha256": "59708062978aea4ae69f3c9dad099d784cd43265d51eca7b8ca1421d74a9d2e2"
+        }
+      },
+      "publication": "STAGING ONLY; no release/tag created"
+    },
+    "android13-5.15": {
+      "schema": 1,
+      "target": "gki/android13-5.15",
+      "state": "release-ready (ci-verified)",
+      "supported_families": [
+        "Xiaomi",
+        "RedMagic",
+        "Lenovo"
+      ],
+      "excluded_manufacturers": [
+        "Samsung"
+      ],
+      "compatibility": "matching KMI only; no physical device runtime claimed",
+      "linux_release": "5.15.223-android13-8-g7f10d301a299",
+      "source_commit": "7f10d301a2991079a8f0cdae012be88fd43f939c",
+      "profile_sha256": "179df217c7d1b3fc6425285ee7e22a88165cf317fbcc114e9991e813245adfec",
+      "toolchain": {
+        "clang": 140007,
+        "lld": 140007,
+        "pahole": 123,
+        "clang_text": "14.0.7",
+        "lld_text": "14.0.7",
+        "pahole_text": "v1.23"
+      },
+      "ci_run_id": "46263550127",
+      "ci_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46263550127",
+      "abi": {
+        "symbols": 8714,
+        "missing": 0,
+        "changed_crc": 0,
+        "baseline_sha256": "6e6e965f98b301371bbdf541b6537a2e3bd54c42efbb6d96225533ad59465f06"
+      },
+      "qemu": "init + active SUSFS UAPI + clean poweroff PASS",
+      "samsung_guard": "PASS: 9 executed host cases; 5 Samsung property negatives before core setup; wrong KMI rejected",
+      "evidence_report_sha256": "cdef4f211b1e7164ff4fb95be95364dd0e7599f4e286c219386a3011390c6e4b",
+      "files": {
+        "Image.lz4": {
+          "path": "Image.lz4",
+          "sha256": "1728258a1989022bd4bd9a4e92e93b284dc7692f4940b6ff85c4ee1ed0364e45"
+        },
+        "Image.gz": {
+          "path": "Image.gz",
+          "sha256": "7226e77fd7eb7510d8d63ad5f73eaec9d7ab2b88df73c28c91c75379f586acf9"
+        },
+        "Image": {
+          "path": "Image",
+          "sha256": "ac68e22adcb3bba42146548137e70692215e030ae3e4c0a5a34a22a80b9d3b1c"
+        },
+        "android13-5.15-AnyKernel3.zip": {
+          "path": "android13-5.15-AnyKernel3.zip",
+          "sha256": "00b273fa699414093ae430a67c99628b32e10ada95caef2299e7ad0454933375"
+        }
+      },
+      "publication": "STAGING ONLY; no release/tag created"
+    },
+    "android12-5.10": {
+      "schema": 1,
+      "target": "gki/android12-5.10",
+      "state": "release-ready (ci-verified)",
+      "supported_families": [
+        "Xiaomi",
+        "RedMagic",
+        "Lenovo"
+      ],
+      "excluded_manufacturers": [
+        "Samsung"
+      ],
+      "compatibility": "matching KMI only; no physical device runtime claimed",
+      "linux_release": "5.10.272-android12-9-g4c7c54d52825",
+      "source_commit": "4c7c54d5282535632ad82a459d9a58e130a0452c",
+      "profile_sha256": "32853ede3ceeda55320551c4b92ef6d409dbf3ac60b7ccdcfe87232ede34847c",
+      "toolchain": {
+        "clang": 120005,
+        "lld": 120005,
+        "pahole": 119,
+        "clang_text": "12.0.5",
+        "lld_text": "12.0.5",
+        "pahole_text": "v1.19",
+        "pahole_sha256": "582dd3fad0e1b3d90c2b44eca7eccdd794cafa71e870b6bfa2438eaf71df19df",
+        "native_kconfig_sha256": "858d532ce782f009c912ff585bc7ea7d2a2851c4c1ec500eb921ccc70706f3cb"
+      },
+      "ci_run_id": "46263553581",
+      "ci_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46263553581",
+      "abi": {
+        "symbols": 7298,
+        "missing": 0,
+        "changed_crc": 0,
+        "baseline_sha256": "340368dd2e6d0091f33727e097934d094c8b434c217188e7171f042193cbe3c0"
+      },
+      "qemu": "init + active SUSFS UAPI + clean poweroff PASS",
+      "samsung_guard": "PASS: 9 executed host cases; 5 Samsung property negatives before core setup; wrong KMI rejected",
+      "evidence_report_sha256": "588ba241d41e6223e5de21dc836dd84e310bbd2fb48b1517e0b15a7b666f3cea",
+      "files": {
+        "android12-5.10-AnyKernel3.zip": {
+          "path": "android12-5.10-AnyKernel3.zip",
+          "sha256": "dafb075d582dadcebbb46c0e2e3f3db6b58d94151494ba1149af1ffa03af6653"
+        },
+        "Image.lz4": {
+          "path": "Image.lz4",
+          "sha256": "022e3fe5c5a0cce9b0e0d292e7ae8c4738c0fe294e1370fbd66d9f31fc8b6768"
+        },
+        "Image.gz": {
+          "path": "Image.gz",
+          "sha256": "319d1fcb88db03c049930e77a84571d04cd30aabb34122b0f49a529ff105fef4"
+        },
+        "Image": {
+          "path": "Image",
+          "sha256": "a67ccfa8c55075bf9d97a1cad88a155aca887a491bf747696e90480e0f381e65"
+        }
+      },
+      "publication": "STAGING ONLY; no release/tag created"
+    },
+    "android14-6.1": {
+      "schema": 1,
+      "target": "gki/android14-6.1",
+      "state": "release-ready (ci-verified)",
+      "supported_families": [
+        "Xiaomi",
+        "RedMagic",
+        "Lenovo"
+      ],
+      "excluded_manufacturers": [
+        "Samsung"
+      ],
+      "compatibility": "matching KMI only; no physical device runtime claimed",
+      "linux_release": "6.1.182-android14-11-gdd2874e8da55",
+      "source_commit": "dd2874e8da554a477f07d28d622ef621f6a3dc6c",
+      "profile_sha256": "b75d2d291c16bdda42b76abe1c2878c1c5f6dba55ee11814012ae84895f2151a",
+      "toolchain": {
+        "clang": 170002,
+        "lld": 170002,
+        "pahole": 123,
+        "clang_text": "17.0.2",
+        "lld_text": "17.0.2",
+        "pahole_text": "v1.23"
+      },
+      "ci_run_id": "46263541526",
+      "ci_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46263541526",
+      "abi": {
+        "symbols": 8912,
+        "missing": 0,
+        "changed_crc": 0,
+        "baseline_sha256": "b8390723c365e634f8d95ed30286cc6c0b4fd9e57d8b4ea27973715f19c4d18b"
+      },
+      "qemu": "init + active SUSFS UAPI + clean poweroff PASS",
+      "samsung_guard": "PASS: 9 executed host cases; 5 Samsung property negatives before core setup; wrong KMI rejected",
+      "evidence_report_sha256": "0bbd65a398c6d3532c026eaf0361785270ddf4852b33fec0dfbeea0b00ffb91c",
+      "files": {
+        "Image.lz4": {
+          "path": "Image.lz4",
+          "sha256": "61cf9310d0a9e1a2ce73307b37f166c5d3dc9601cac18ab91fe5c8c5649220e8"
+        },
+        "android14-6.1-AnyKernel3.zip": {
+          "path": "android14-6.1-AnyKernel3.zip",
+          "sha256": "22939401653be42786b49e6d81229854e2354c1ca22ea2aaacb080e40eb43911"
+        },
+        "Image.gz": {
+          "path": "Image.gz",
+          "sha256": "b0b6175ca6de67210af99c27f9d9f55e81a6588bf884d00ac1267063f2de3979"
+        },
+        "Image": {
+          "path": "Image",
+          "sha256": "bf30027212b46ac3dada917c06e4f52aeb927af937dbecc4d422b8e33ce0f2e7"
+        }
+      },
+      "publication": "STAGING ONLY; no release/tag created"
+    },
+    "android15-6.6": {
+      "schema": 1,
+      "target": "gki/android15-6.6",
+      "state": "release-ready (ci-verified)",
+      "supported_families": [
+        "Xiaomi",
+        "RedMagic",
+        "Lenovo"
+      ],
+      "excluded_manufacturers": [
+        "Samsung"
+      ],
+      "compatibility": "matching KMI only; no physical device runtime claimed",
+      "linux_release": "6.6.144-android15-8-g3cd1706664f3",
+      "source_commit": "3cd1706664f344d49a9e203497481f40873e7b92",
+      "profile_sha256": "590596f303fc6ee97fe8b8819eb353551692785f4ba665c5be8f24e2bbada2e1",
+      "toolchain": {
+        "clang": 180000,
+        "lld": 180000,
+        "pahole": 125,
+        "clang_text": "18.0.0",
+        "lld_text": "18.0.0",
+        "pahole_text": "v1.25"
+      },
+      "ci_run_id": "46263544142",
+      "ci_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46263544142",
+      "abi": {
+        "symbols": 9593,
+        "missing": 0,
+        "changed_crc": 0,
+        "baseline_sha256": "99c16803f6de06c41f6b5997891f02d432ac12ebb566df9b65080ba4b2a96dbc"
+      },
+      "qemu": "init + active SUSFS UAPI + clean poweroff PASS",
+      "samsung_guard": "PASS: 9 executed host cases; 5 Samsung property negatives before core setup; wrong KMI rejected",
+      "evidence_report_sha256": "b64437a73e1a01710ab00425bdff496d49ebfcd959ee73f354abbc2e39ad0a67",
+      "files": {
+        "Image.lz4": {
+          "path": "Image.lz4",
+          "sha256": "568c3899f9004cabe2ab81004be0cbed9484de43f188d185c104e765c9b250b2"
+        },
+        "android15-6.6-AnyKernel3.zip": {
+          "path": "android15-6.6-AnyKernel3.zip",
+          "sha256": "2efa4cb99e49d3b4838e23ce83acacffcd1c196985bcab43797414ff6f0a7321"
+        },
+        "Image.gz": {
+          "path": "Image.gz",
+          "sha256": "7c35bc3c8f84208afd9216c85877b55ecb8953feace55a3004b0e9cd965ffc90"
+        },
+        "Image": {
+          "path": "Image",
+          "sha256": "7e718eaf9e3891af19d27e57b8a35557f55b19c1aff1817e236af9ebb3616348"
+        }
+      },
+      "publication": "STAGING ONLY; no release/tag created"
+    }
+  },
+  "blocked_device_discovery": [
+    {
+      "schema": "device-discovery-1",
+      "id": "pixel/tegu-android16",
+      "route": "pixel",
+      "devices": [
+        "tegu"
+      ],
+      "state": "BLOCKED",
+      "source": {
+        "url": "https://android.googlesource.com/kernel/manifest",
+        "commit": "893fbfd2192bc1c4a921f5daf23ea8543c09670d",
+        "branch": "android-gs-tegu-6.1-android16"
+      },
+      "kmi": "android14-6.1",
+      "consumer_baseline_required": true,
+      "baseline_protected_required": true,
+      "toolchain": null,
+      "blockers": [
+        "Exact Tensor firmware consumer module CRC/imports not enrolled",
+        "Device module/toolchain immutable resolution and Google+Tensor consumer baseline qualification still required",
+        "No physical device runtime evidence; QEMU virt cannot emulate Tensor peripherals"
+      ],
+      "common_source": {
+        "url": "https://android.googlesource.com/kernel/common",
+        "commit": "a4662a84a15f38b99cf597354edccf75988852de"
+      }
+    },
+    {
+      "schema": "device-discovery-1",
+      "id": "pixel/pixel10-g5",
+      "route": "pixel",
+      "devices": [
+        "Pixel 10 series"
+      ],
+      "state": "BLOCKED",
+      "source": null,
+      "consumer_baseline_required": true,
+      "baseline_protected_required": true,
+      "toolchain": null,
+      "blockers": [
+        "No Pixel10/G5 row in fetched official supported build-combinations table",
+        "Exact released device manifest and consumer ABI evidence must precede target enrollment"
+      ],
+      "community_leads": [
+        {
+          "url": "https://github.com/azagramac/pixel10-kernel-aosp",
+          "tree_commit": "6f689be7fa23ce6c6a30a5895e290c3892706486",
+          "observed_aosp_makefile": "6.6.82",
+          "status": "community tarball mirror; official manifest/firmware provenance not verified"
+        },
+        {
+          "url": "https://github.com/hworr93/Pixel10-Laguna-GKI6.6-Builder",
+          "status": "KSUN/BBRv3 recipes, not compatible with BakaSU-only ABI-preserving contract; not imported"
+        }
+      ]
+    },
+    {
+      "schema": "device-discovery-1",
+      "id": "pixel/shusky-android16",
+      "route": "pixel",
+      "devices": [
+        "shusky"
+      ],
+      "state": "BLOCKED",
+      "source": {
+        "url": "https://android.googlesource.com/kernel/manifest",
+        "commit": "e33231175e227ee733489d45e3aae3fb9cf159aa",
+        "branch": "android-gs-shusky-6.1-android16"
+      },
+      "kmi": "android14-6.1",
+      "consumer_baseline_required": true,
+      "baseline_protected_required": true,
+      "toolchain": null,
+      "blockers": [
+        "Exact Tensor firmware consumer module CRC/imports not enrolled",
+        "Device module/toolchain immutable resolution and Google+Tensor consumer baseline qualification still required",
+        "No physical device runtime evidence; QEMU virt cannot emulate Tensor peripherals"
+      ],
+      "common_source": {
+        "url": "https://android.googlesource.com/kernel/common",
+        "commit": "8769cc47188c3bdca2a34d39ba0f39a945b85465"
+      }
+    },
+    {
+      "schema": "device-discovery-1",
+      "id": "pixel/raviole-android16",
+      "route": "pixel",
+      "devices": [
+        "raviole"
+      ],
+      "state": "BLOCKED",
+      "source": {
+        "url": "https://android.googlesource.com/kernel/manifest",
+        "commit": "bd0c2456a40bf8c3fc6e2a20354a7b8f4b651261",
+        "branch": "android-gs-raviole-6.1-android16"
+      },
+      "kmi": "android14-6.1",
+      "consumer_baseline_required": true,
+      "baseline_protected_required": true,
+      "toolchain": null,
+      "blockers": [
+        "Exact Tensor firmware consumer module CRC/imports not enrolled",
+        "Device module/toolchain immutable resolution and Google+Tensor consumer baseline qualification still required",
+        "No physical device runtime evidence; QEMU virt cannot emulate Tensor peripherals"
+      ],
+      "common_source": {
+        "url": "https://android.googlesource.com/kernel/common",
+        "commit": "a4662a84a15f38b99cf597354edccf75988852de"
+      }
+    },
+    {
+      "schema": "device-discovery-1",
+      "id": "pixel/pantah-android16",
+      "route": "pixel",
+      "devices": [
+        "pantah"
+      ],
+      "state": "BLOCKED",
+      "source": {
+        "url": "https://android.googlesource.com/kernel/manifest",
+        "commit": "d37eecb0e22718929ee648af19a8efe251ab7d50",
+        "branch": "android-gs-pantah-6.1-android16"
+      },
+      "kmi": "android14-6.1",
+      "consumer_baseline_required": true,
+      "baseline_protected_required": true,
+      "toolchain": null,
+      "blockers": [
+        "Exact Tensor firmware consumer module CRC/imports not enrolled",
+        "Device module/toolchain immutable resolution and Google+Tensor consumer baseline qualification still required",
+        "No physical device runtime evidence; QEMU virt cannot emulate Tensor peripherals"
+      ],
+      "common_source": {
+        "url": "https://android.googlesource.com/kernel/common",
+        "commit": "8769cc47188c3bdca2a34d39ba0f39a945b85465"
+      }
+    },
+    {
+      "schema": "device-discovery-1",
+      "id": "pixel/akita-android16",
+      "route": "pixel",
+      "devices": [
+        "akita"
+      ],
+      "state": "BLOCKED",
+      "source": {
+        "url": "https://android.googlesource.com/kernel/manifest",
+        "commit": "03613e807e230b3f5ed5d41f12cc70109fe8b197",
+        "branch": "android-gs-akita-6.1-android16"
+      },
+      "kmi": "android14-6.1",
+      "consumer_baseline_required": true,
+      "baseline_protected_required": true,
+      "toolchain": null,
+      "blockers": [
+        "Exact Tensor firmware consumer module CRC/imports not enrolled",
+        "Official manifest default common revision not resolved in observed common branch inventory; no alias guessed",
+        "No physical device runtime evidence; QEMU virt cannot emulate Tensor peripherals"
+      ],
+      "common_source": null
+    },
+    {
+      "schema": "device-discovery-1",
+      "id": "pixel/lynx-android16",
+      "route": "pixel",
+      "devices": [
+        "lynx"
+      ],
+      "state": "BLOCKED",
+      "source": {
+        "url": "https://android.googlesource.com/kernel/manifest",
+        "commit": "69c38396056b88c896e680b3bc4d0c471c1d281d",
+        "branch": "android-gs-lynx-6.1-android16"
+      },
+      "kmi": "android14-6.1",
+      "consumer_baseline_required": true,
+      "baseline_protected_required": true,
+      "toolchain": null,
+      "blockers": [
+        "Exact Tensor firmware consumer module CRC/imports not enrolled",
+        "Device module/toolchain immutable resolution and Google+Tensor consumer baseline qualification still required",
+        "No physical device runtime evidence; QEMU virt cannot emulate Tensor peripherals"
+      ],
+      "common_source": {
+        "url": "https://android.googlesource.com/kernel/common",
+        "commit": "8769cc47188c3bdca2a34d39ba0f39a945b85465"
+      }
+    },
+    {
+      "schema": "device-discovery-1",
+      "id": "pixel/caimito-android16",
+      "route": "pixel",
+      "devices": [
+        "caimito"
+      ],
+      "state": "BLOCKED",
+      "source": {
+        "url": "https://android.googlesource.com/kernel/manifest",
+        "commit": "cdef6011c8645d62360c08c557291cf54d930596",
+        "branch": "android-gs-caimito-6.1-android16"
+      },
+      "kmi": "android14-6.1",
+      "consumer_baseline_required": true,
+      "baseline_protected_required": true,
+      "toolchain": null,
+      "blockers": [
+        "Exact Tensor firmware consumer module CRC/imports not enrolled",
+        "Device module/toolchain immutable resolution and Google+Tensor consumer baseline qualification still required",
+        "No physical device runtime evidence; QEMU virt cannot emulate Tensor peripherals"
+      ],
+      "common_source": {
+        "url": "https://android.googlesource.com/kernel/common",
+        "commit": "a633402dff841f99c42cb35809d5ee0e7a713c4e"
+      }
+    },
+    {
+      "schema": "device-discovery-1",
+      "id": "pixel/bluejay-android16",
+      "route": "pixel",
+      "devices": [
+        "bluejay"
+      ],
+      "state": "BLOCKED",
+      "source": {
+        "url": "https://android.googlesource.com/kernel/manifest",
+        "commit": "3ca355a6f41854fae172d47e1234d46035f1127b",
+        "branch": "android-gs-bluejay-6.1-android16"
+      },
+      "kmi": "android14-6.1",
+      "consumer_baseline_required": true,
+      "baseline_protected_required": true,
+      "toolchain": null,
+      "blockers": [
+        "Exact Tensor firmware consumer module CRC/imports not enrolled",
+        "Device module/toolchain immutable resolution and Google+Tensor consumer baseline qualification still required",
+        "No physical device runtime evidence; QEMU virt cannot emulate Tensor peripherals"
+      ],
+      "common_source": {
+        "url": "https://android.googlesource.com/kernel/common",
+        "commit": "a4662a84a15f38b99cf597354edccf75988852de"
+      }
+    },
+    {
+      "schema": "device-discovery-1",
+      "id": "oplus/sm8550",
+      "route": "oplus",
+      "devices": [
+        "OnePlus 11",
+        "Ace 3",
+        "OnePlus 12R"
+      ],
+      "state": "BLOCKED",
+      "source": {
+        "url": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8550",
+        "commit": "22b8ad7a37dedc4783a1f83a366ff6a53511d8cc",
+        "branch": "oneplus/sm8550_v_15.0.0_oneplus11"
+      },
+      "observed_kernel": "5.15.167",
+      "consumer_baseline_required": true,
+      "baseline_protected_required": true,
+      "toolchain": null,
+      "blockers": [
+        "Firmware-specific stock Module.symvers and ROM consumer .ko/import CRC evidence missing",
+        "Pristine protected export list hash and minimal reviewed allowlist not enrolled",
+        "Do not inherit Ace3V Clang/pahole/SELinux/rfkill/TIPC policy without device-source qualification"
+      ]
+    },
+    {
+      "schema": "device-discovery-1",
+      "id": "oplus/sm8750",
+      "route": "oplus",
+      "devices": [
+        "OnePlus 13",
+        "Ace 5 Pro"
+      ],
+      "state": "BLOCKED",
+      "source": {
+        "url": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8750",
+        "commit": "e1b346b6b4f4096eb342ae3684838a942fd6f6c4",
+        "branch": "oneplus/sm8750_b_16.0.0_oneplus_13"
+      },
+      "observed_kernel": "6.6.118",
+      "consumer_baseline_required": true,
+      "baseline_protected_required": true,
+      "toolchain": null,
+      "blockers": [
+        "Firmware-specific stock Module.symvers and ROM consumer .ko/import CRC evidence missing",
+        "Pristine protected export list hash and minimal reviewed allowlist not enrolled",
+        "Do not inherit Ace3V Clang/pahole/SELinux/rfkill/TIPC policy without device-source qualification"
+      ]
+    },
+    {
+      "schema": "device-discovery-1",
+      "id": "oplus/sm8650",
+      "route": "oplus",
+      "devices": [
+        "OnePlus 12",
+        "Ace 3 Pro"
+      ],
+      "state": "BLOCKED",
+      "source": {
+        "url": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8650",
+        "commit": "d4ebeebda66f400ef47524375c42ac61b27e66ba",
+        "branch": "oneplus/sm8650_v_15.0.0_oneplus12"
+      },
+      "observed_kernel": "6.1.118",
+      "consumer_baseline_required": true,
+      "baseline_protected_required": true,
+      "toolchain": null,
+      "blockers": [
+        "Firmware-specific stock Module.symvers and ROM consumer .ko/import CRC evidence missing",
+        "Pristine protected export list hash and minimal reviewed allowlist not enrolled",
+        "Do not inherit Ace3V Clang/pahole/SELinux/rfkill/TIPC policy without device-source qualification"
+      ]
+    },
+    {
+      "schema": "device-discovery-1",
+      "id": "oplus/sm8475",
+      "route": "oplus",
+      "devices": [
+        "OnePlus 11R",
+        "Ace 2"
+      ],
+      "state": "BLOCKED",
+      "source": {
+        "url": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8475",
+        "commit": "a1171b1a497884528b73098e9dd578d2cad45572",
+        "branch": "oneplus/sm8475_v_15.0.0_oneplus_11r"
+      },
+      "observed_kernel": "5.10.226",
+      "consumer_baseline_required": true,
+      "baseline_protected_required": true,
+      "toolchain": null,
+      "blockers": [
+        "Firmware-specific stock Module.symvers and ROM consumer .ko/import CRC evidence missing",
+        "Pristine protected export list hash and minimal reviewed allowlist not enrolled",
+        "Do not inherit Ace3V Clang/pahole/SELinux/rfkill/TIPC policy without device-source qualification"
+      ]
+    }
+  ],
+  "android17_618": {
+    "state": "PARTIAL; pristine native ABI/control PASS, BakaSU+SUSFS port incomplete",
+    "research_native_build": {
+      "conclusion": "success",
+      "databaseId": 46265263820,
+      "headSha": "1740957d6ee80fd3800a2c57c01a1c9d40f41c1d",
+      "status": "completed",
+      "url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46265263820"
+    },
+    "google_reference_symbols": 10029,
+    "google_baseline_exists": true,
+    "pristine_diagnostic": {
+      "abi": {
+        "symbols": 10029,
+        "missing": 0,
+        "changed_crc": 0
+      },
+      "image_sha256": "23577b87a418ba5df2146891b105f3da5620cbefbe82a8ef00c3218bcfbf8570",
+      "banners": [
+        "Linux version 6.18.39-android17-6-g531718cea1e3 (build-user@build-host) (Android (15682573, +pgo, +bolt, +lto, +mlgo, based on r596125) clang version 22.0.2 (https://android.googlesource.com/toolchain/llvm-project de03d430485c884861198b25459851f429cbdbad), LLD 22.0.2 (/mnt/disks/build-disk/src/googleplex-android/llvm-r596125-release/out/llvm-project/llvm de03d430485c884861198b25459851f429cbdbad)) #1 SMP PREEMPT Fri Nov 27 14:49:58 UTC 2026\n"
+      ],
+      "qemu_init_control": "PASS init + clean poweroff (no KSU/SUSFS)",
+      "active_susfs": "EXPECTED FAIL; no integration, not qualified",
+      "qualification": false
+    },
+    "port_trial": {
+      "source_commit": "531718cea1e32dd7cc6c91731f0f6a07c8aae153",
+      "susfs_commit": "936738f95f99304812a1a6056ee89a30edefb247",
+      "git_apply_exit": 1,
+      "rejected_paths": [
+        "fs/Makefile",
+        "fs/namei.c",
+        "fs/namespace.c",
+        "fs/open.c",
+        "fs/readdir.c",
+        "fs/stat.c",
+        "mm/memory.c",
+        "security/selinux/hooks.c"
+      ],
+      "evidence": "docs/multi-device-qualification/evidence/partial-gaps/618-api-audit.json",
+      "integrated_build_run_id": null,
+      "integrated_abi": null,
+      "active_susfs": "NOT QUALIFIED",
+      "zip_sha256": null,
+      "reason": "Native API/lifetime port unresolved; no proof that a correct zero-drift port is impossible"
+    }
+  },
+  "qualified_pixel": {
+    "pixel/panther-cp1a-4k": {
+      "target": "pixel/panther-cp1a-4k",
+      "state": "ci-verified",
+      "hardware_verified": false,
+      "compatibility": "Exact firmware 4K module consumer CRC closure only; QEMU virt does not validate Tensor hardware or guaranteed device boot",
+      "parent_build_run_id": "46263541526",
+      "linux_release": "6.1.182-android14-11-gdd2874e8da55",
+      "consumer_abi": {
+        "modules": 591,
+        "imports": 34555,
+        "missing": 0,
+        "changed_crc": 0,
+        "alternate_modules_excluded": 0
+      },
+      "qemu": "fresh init + Active SUSFS UAPI + clean poweroff PASS (virt, not Tensor)",
+      "samsung_kmi_guard": "PASS: 9 executed host cases; 5 Samsung property negatives before core setup; wrong KMI rejected",
+      "zip_sha256": "22939401653be42786b49e6d81229854e2354c1ca22ea2aaacb080e40eb43911",
+      "image_sha256": "bf30027212b46ac3dada917c06e4f52aeb927af937dbecc4d422b8e33ce0f2e7",
+      "descriptor_sha256": "f591f37cb960b69de806eeb968057bf8a3d2aa83a1938ac9ef2897901e2d1468",
+      "firmware": {
+        "device": "panther",
+        "url": "https://dl.google.com/dl/android/aosp/panther-ota-cp1a.260405.005-fb128c07.zip",
+        "published_sha256": "fb128c070f6a901eacbd8b753179897195e29e11d6fd9d0678f3c25db9bd1742",
+        "version": "16.0.0 (CP1A.260405.005, Apr 2026)",
+        "source": "https://developers.google.com/android/ota"
+      },
+      "publication": "STAGING ONLY",
+      "qualification_ci_run_id": "46270685948",
+      "qualification_ci_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46270685948",
+      "qualification_source_commit": "1084f12ccb2ee3a123484e9e0f136df34a278db2",
+      "parent_bundle": "staging-release/android14-6.1",
+      "files": {
+        "Image.lz4": {
+          "path": "staging-release/android14-6.1/Image.lz4",
+          "sha256": "61cf9310d0a9e1a2ce73307b37f166c5d3dc9601cac18ab91fe5c8c5649220e8"
+        },
+        "android14-6.1-AnyKernel3.zip": {
+          "path": "staging-release/android14-6.1/android14-6.1-AnyKernel3.zip",
+          "sha256": "22939401653be42786b49e6d81229854e2354c1ca22ea2aaacb080e40eb43911"
+        },
+        "Image.gz": {
+          "path": "staging-release/android14-6.1/Image.gz",
+          "sha256": "b0b6175ca6de67210af99c27f9d9f55e81a6588bf884d00ac1267063f2de3979"
+        },
+        "Image": {
+          "path": "staging-release/android14-6.1/Image",
+          "sha256": "bf30027212b46ac3dada917c06e4f52aeb927af937dbecc4d422b8e33ce0f2e7"
+        }
+      }
+    },
+    "pixel/shiba-cp1a-4k": {
+      "target": "pixel/shiba-cp1a-4k",
+      "state": "ci-verified",
+      "hardware_verified": false,
+      "compatibility": "Exact firmware 4K module consumer CRC closure only; QEMU virt does not validate Tensor hardware or guaranteed device boot",
+      "parent_build_run_id": "46263541526",
+      "linux_release": "6.1.182-android14-11-gdd2874e8da55",
+      "consumer_abi": {
+        "modules": 331,
+        "imports": 20027,
+        "missing": 0,
+        "changed_crc": 0,
+        "alternate_modules_excluded": 320
+      },
+      "qemu": "fresh init + Active SUSFS UAPI + clean poweroff PASS (virt, not Tensor)",
+      "samsung_kmi_guard": "PASS: 9 executed host cases; 5 Samsung property negatives before core setup; wrong KMI rejected",
+      "zip_sha256": "22939401653be42786b49e6d81229854e2354c1ca22ea2aaacb080e40eb43911",
+      "image_sha256": "bf30027212b46ac3dada917c06e4f52aeb927af937dbecc4d422b8e33ce0f2e7",
+      "descriptor_sha256": "51b5e8ba984a5b9d82abca9d0ed80590a26bd339f6d48bd7d0e5a55e2e7aa518",
+      "firmware": {
+        "device": "shiba",
+        "url": "https://dl.google.com/dl/android/aosp/shiba-ota-cp1a.260505.005-a604326e.zip",
+        "published_sha256": "a604326e921f4c2614625f3b6d8fd509da2b464f91e7aa4fd5fe99de00515277",
+        "version": "16.0.0 (CP1A.260505.005, May 2026)",
+        "source": "https://developers.google.com/android/ota"
+      },
+      "publication": "STAGING ONLY",
+      "qualification_ci_run_id": "46270685948",
+      "qualification_ci_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46270685948",
+      "qualification_source_commit": "1084f12ccb2ee3a123484e9e0f136df34a278db2",
+      "parent_bundle": "staging-release/android14-6.1",
+      "files": {
+        "Image.lz4": {
+          "path": "staging-release/android14-6.1/Image.lz4",
+          "sha256": "61cf9310d0a9e1a2ce73307b37f166c5d3dc9601cac18ab91fe5c8c5649220e8"
+        },
+        "android14-6.1-AnyKernel3.zip": {
+          "path": "staging-release/android14-6.1/android14-6.1-AnyKernel3.zip",
+          "sha256": "22939401653be42786b49e6d81229854e2354c1ca22ea2aaacb080e40eb43911"
+        },
+        "Image.gz": {
+          "path": "staging-release/android14-6.1/Image.gz",
+          "sha256": "b0b6175ca6de67210af99c27f9d9f55e81a6588bf884d00ac1267063f2de3979"
+        },
+        "Image": {
+          "path": "staging-release/android14-6.1/Image",
+          "sha256": "bf30027212b46ac3dada917c06e4f52aeb927af937dbecc4d422b8e33ce0f2e7"
+        }
+      }
+    }
+  },
+  "new_oplus_ota_attempts": [
+    {
+      "device": "OnePlus12EU CPH2581",
+      "platform": "SM8650",
+      "state": "BLOCKED",
+      "consumer_modules_enrolled": 0,
+      "consumer_abi": null,
+      "build_run_id": null,
+      "reason": "OxygenUpdaterv2.10 methods/recent403; official repair DNS/service timeout; no valid public firmware enrolled"
+    },
+    {
+      "device": "OnePlus12REU CPH2609",
+      "platform": "SM8550",
+      "state": "BLOCKED",
+      "consumer_modules_enrolled": 0,
+      "consumer_abi": null,
+      "build_run_id": null,
+      "reason": "OxygenUpdater403 after522; public Oplus CDN link returned responseCode2306/body:null, not OTA"
+    }
+  ],
+  "continuation_report": "docs/multi-device-qualification/05-partial-gap-followup.md",
+  "completion_scope": "Three avenues investigated; Pixel firmware4K CI-qualified, native6.18 port PARTIAL and new Oplus BLOCKED concretely documented, not implementation-complete"
+}

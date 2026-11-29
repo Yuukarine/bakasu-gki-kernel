@@ -1,0 +1,28 @@
+{
+  "target": "pixel/shiba-cp1a-4k",
+  "state": "ci-verified",
+  "hardware_verified": false,
+  "compatibility": "Exact firmware 4K module consumer CRC closure only; QEMU virt does not validate Tensor hardware or guaranteed device boot",
+  "parent_build_run_id": "46263541526",
+  "linux_release": "6.1.182-android14-11-gdd2874e8da55",
+  "consumer_abi": {
+    "modules": 331,
+    "imports": 20027,
+    "missing": 0,
+    "changed_crc": 0,
+    "alternate_modules_excluded": 320
+  },
+  "qemu": "fresh init + Active SUSFS UAPI + clean poweroff PASS (virt, not Tensor)",
+  "samsung_kmi_guard": "PASS: 9 executed host cases; 5 Samsung property negatives before core setup; wrong KMI rejected",
+  "zip_sha256": "22939401653be42786b49e6d81229854e2354c1ca22ea2aaacb080e40eb43911",
+  "image_sha256": "bf30027212b46ac3dada917c06e4f52aeb927af937dbecc4d422b8e33ce0f2e7",
+  "descriptor_sha256": "51b5e8ba984a5b9d82abca9d0ed80590a26bd339f6d48bd7d0e5a55e2e7aa518",
+  "firmware": {
+    "device": "shiba",
+    "url": "https://dl.google.com/dl/android/aosp/shiba-ota-cp1a.260505.005-a604326e.zip",
+    "published_sha256": "a604326e921f4c2614625f3b6d8fd509da2b464f91e7aa4fd5fe99de00515277",
+    "version": "16.0.0 (CP1A.260505.005, May 2026)",
+    "source": "https://developers.google.com/android/ota"
+  },
+  "publication": "STAGING ONLY"
+}

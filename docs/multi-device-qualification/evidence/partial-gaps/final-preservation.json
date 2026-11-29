@@ -1,0 +1,29 @@
+{
+  "protected_count": 64,
+  "protected_changed": [],
+  "prior_staging_immutable_count": 78,
+  "prior_staging_changed": [],
+  "allowed_updated_staging_index": "staging-release/STAGING_MANIFEST.json",
+  "refs": {
+    "main": "cd676aa08150c627de84796104ed4baa6aed00b6",
+    "v1.0.0-ace3v-6.1.118": "e02fe2a1eeb50d9a74523a4f60e630d4c8b7c78f"
+  },
+  "remote_main": "cd676aa08150c627de84796104ed4baa6aed00b6",
+  "remote_tags_unchanged": true,
+  "release_inventory_unchanged": true,
+  "temporary_removed": [
+    "kconfig-fixtures",
+    "abi-fixtures",
+    "oplus-fw",
+    "partial618",
+    "pixel-qual",
+    "multi-gki-rollout",
+    "retained-five-check",
+    "pixel-fw"
+  ],
+  "temporary_remaining": [
+    "sim_baseline",
+    "sim_debug"
+  ],
+  "golden_zip_sha256": "77c823cffaec54f47da3a18240ac2c7a2fc2376660122d204bf53679da62f0ef"
+}

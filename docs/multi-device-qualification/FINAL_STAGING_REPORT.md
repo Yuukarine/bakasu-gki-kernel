@@ -1,7 +1,7 @@
 # Báo cáo staging đa thiết bị — CHƯA RELEASE
 
 ## Kết quả đã quan sát
-Đã qualification thật 5/5 nhánh AOSP và tạo bundle staging. Chiến dịch tổng thể **chưa hoàn tất**: Pixel/Tensor, các Oplus mới và SUSFS 6.18 chưa vượt đầy đủ gate. Không ghi DONE hoặc token hoàn tất cho các hạng mục chưa có bằng chứng.
+Đã qualification thật 5/5 nhánh AOSP. Tiếp nối từ af6be6a: **Pixel7/panther và Pixel8/shiba firmware4K đạt ci-verified**, tái sử dụng đúng parent Image đã build; không có chứng nhận runtime Tensor. **6.18 BakaSU+SUSFS vẫn PARTIAL; OnePlus12/12R mới vẫn BLOCKED**, đã ghi bằng chứng cụ thể, không coi là hoàn tất triển khai. Xem mục tiếp nối ở cuối và 05-partial-gap-followup.md.
 
 Nhánh công việc: `feat/multi-gki-architecture`; nền `9b7ddedb696480f6a8c7dde55426946f4fb53bc1`. Năm build qualification chạy tại `ca13629e50898d78dbc246eb5b8f3caea57fb10d`; các commit sau bổ sung discovery, diagnostic và kiểm thử host. Không coi kiểm thử host là build lại Image.
 
@@ -74,7 +74,7 @@ Build tham chiếu Ace3V run `46146512176`. `test-05` được giữ byte-for-by
 ZIP `/home/yuukari_ne/My-Project/custom-phone/kernel-build/local-builds/test-05/ace3v-ak3-test-05.zip` SHA256 `77c823cffaec54f47da3a18240ac2c7a2fc2376660122d204bf53679da62f0ef`.
 **ZIP vàng không có Samsung guard mới**: không sửa artifact đã nghiệm thu để tạo bằng chứng guard giả. Chỉ các universal bundle mới có guard. Metadata tham chiếu ở `staging-release/legacy/ace3v-test05/manifest.json`.
 
-## Pixel và Oplus mới — BLOCKED, không được gắn readiness
+## Discovery Pixel/android-gs và Oplus — phạm vi chưa được qualification
 | Descriptor | Nguồn exact SHA | Kernel quan sát | Trạng thái |
 |---|---|---|---|
 | pixel/tegu-android16 | `893fbfd2192bc1c4a921f5daf23ea8543c09670d` | xem manifest Google/Tensor | BLOCKED |
@@ -91,7 +91,7 @@ ZIP `/home/yuukari_ne/My-Project/custom-phone/kernel-build/local-builds/test-05/
 | oplus/sm8650 | `d4ebeebda66f400ef47524375c42ac61b27e66ba` | 6.1.118 | BLOCKED |
 | oplus/sm8475 | `a1171b1a497884528b73098e9dd578d2cad45572` | 5.10.226 | BLOCKED |
 
-Pixel: 8 manifest chính chủ đã ghim; bảng Google Android16 ánh xạ Pixel6–9 sang android14-6.1, không suy từ launch kernel. Pixel-specific vendor_dlkm/firmware ABI chưa có bằng chứng tương ứng nên không tuyên bố AOSP GKI phổ thông đã chạy Tensor modem/sensor/camera. Akita có unresolved common ref; Pixel10 community source6.6.82 chỉ là lead, không giả mạo official SHA. Xem `01-device-compatibility-matrix.md` và `pixel-manifest-pins.json`.
+Pixel: 8 manifest chính chủ đã ghim; bảng Google Android16 ánh xạ Pixel6–9 sang android14-6.1, không suy từ launch kernel. Discovery này không bao trùm profile firmware4K mới ở profiles/pixel/qualified/. Consumer ABI cho hai firmware cụ thể đã được bổ sung ở đợt tiếp nối; vẫn không tuyên bố QEMU đã chạy Tensor modem/sensor/camera. Akita có unresolved common ref; Pixel10 community source6.6.82 chỉ là lead, không giả mạo official SHA. Xem `01-device-compatibility-matrix.md` và `pixel-manifest-pins.json`.
 Oplus: 4 nguồn official SM8475/8550/8650/8750 đã ghim và kiểm Makefile/build.config. Chưa enroll bộ stock Module.symvers + ROM consumers/protected policy riêng đủ kiểm chứng; descriptor từ chối build-ready. Không copy allowlist/rfkill/TIPC/SELinux của Ace3V sang SoC khác. Xem `02-oneplus-oplus-matrix.md`. Không có Image/CI/CRC/QEMU nào được bịa cho13 descriptor này.
 
 ## 6.18 — kết quả nghiên cứu riêng
@@ -130,3 +130,64 @@ Không ghi `ALL_MULTI_DEVICE_AND_618_COMPLETE` khi Pixel/Oplus/SUSFS6.18 chưa c
 - `preserved-final.json` đối chiếu64file; không commit `.ko`/ZIP/Image binary, không thay mã C/Kconfig/profile/build Ace3V.
 - Cleanup chỉ loại thư mục tạm do chiến dịch tạo; giữ `.tmp/sim_baseline/`, `.tmp/sim_debug/`, tất cả `local-builds/` và staging artifacts.
 - Các Phase có yêu cầu chưa thỏa mãn vẫn PARTIAL/BLOCKED; không ghi hoàn tất giả.
+
+
+## Tiếp nối af6be6a — kết quả đã kiểm chứng
+
+Commit triển khai consumer gate/metadata: `0e7dcae4d73cf09957c77487da593658ae9235c9`;
+commit siết policy và12 regression fixtures: `1084f12ccb2ee3a123484e9e0f136df34a278db2`.
+Validation code **46270685974 PASS**. Pixel consumer qualification **46270685948 PASS**:
+workflow tải lại release-evidence từ build thật46263541526, chạy lại5 gate, Google8912
+symbols0/0, QEMU mới init + **Active SUSFS UAPI PASS**, guarded AK3 PASS. Đây không phải
+build kernel mới; mọi Image/bundle AOSP cũ được giữ nguyên byte.
+
+| Target | OTA Google | Consumer imports / modules (4K) | missing / CRC | CI | Trạng thái |
+|---|---|---:|---|---|---|
+| Pixel7 panther | CP1A.260405.005 | 34555 /591 | 0 /0 |46270685948| ci-verified, không hardware-verified |
+| Pixel8 shiba | CP1A.260505.005 | 20027 /331 | 0 /0 |46270685948| ci-verified **4K only**,320module16K chưa qualified |
+| native6.18 | pristine common531718cea1e3 | Google10029; chưa có integrated consumer/stack build | pristine0/0, integrated N/A |46265263820 pristine| **PARTIAL**, không ZIP KSU/SUSFS |
+| OnePlus12EU CPH2581 | chưa enroll được OTA hợp lệ |0 enrolled, ABI chưa chạy|N/A|không có build mới|**BLOCKED** |
+| OnePlus12REU CPH2609 | link Oplus trả2306/body:null |0 enrolled, ABI chưa chạy|N/A|không có build mới|**BLOCKED** |
+
+Pixel Linux release candidate: `6.1.182-android14-11-gdd2874e8da55`;
+stock firmware `6.1.145-android14-11-gfa1d6308d1fe-ab14691759`.
+Cả hai bootv4/ramdisk0/lz4-legacy; giữ stock init_boot/vendor_boot.
+Hai archive Google đã stream toàn bộ và khớp checksum công bố; mọi partition/operation
+cũng được hash kiểm chứng. Metadata, vermagic, imports/exports và provenance được commit;
+không commit `.img`, `.ko` hoặc ZIP firmware.
+
+Hai target Pixel dùng chung bundle bất biến ở
+`/home/yuukari_ne/My-Project/custom-phone/kernel-build/staging-release/android14-6.1/`:
+- AK3 `android14-6.1-AnyKernel3.zip`: `22939401653be42786b49e6d81229854e2354c1ca22ea2aaacb080e40eb43911`
+- Image: `bf30027212b46ac3dada917c06e4f52aeb927af937dbecc4d422b8e33ce0f2e7`
+- Image.gz: `b0b6175ca6de67210af99c27f9d9f55e81a6588bf884d00ac1267063f2de3979`
+- Image.lz4: `61cf9310d0a9e1a2ce73307b37f166c5d3dc9601cac18ab91fe5c8c5649220e8`
+Không chuyển kết quả consumerCRC0/0 thành cam kết boot/phần cứng Tensor; QEMU là virt.
+
+6.18 đã có exact reject log/8path và native line/hash audit trong
+`docs/multi-device-qualification/evidence/partial-gaps/`. Các lỗi allocator XArray/IDA,
+counteru64/atomic64, mount hlist/lifetime, namei/readdir/statx/GUP chưa được port hoàn chỉnh.
+Không có integrated build nên không bịa CRC/symbol drift; pristine10029/0/0 không được
+đánh tráo thành GoldenStackPASS. Giữ nguyên Google CRC table và protected6.18 profile.
+OnePlus đã thử API mới chính thức ứng dụng, repair API, public Telegram/CDN:403/522,
+DNS/timeout và responseCode2306 là giới hạn truy cập thực tế, không kết luận mọi OTA
+OnePlus trên Internet đều không khả dụng. Không copy allowlist Ace hay hạ baseline_protected.
+
+Local: **13 Rust +40 multi-GKI +12 Pixel fixtures,12 shell suites**; fmt/clippy-Dwarnings/
+test--locked/ShellCheck/actionlint/YAML/diff PASS. Năm bundle AOSP đã kiểm lại **đầy đủ5gate
+và boot QEMU mới**, đều exit0. Ace recheck stock15615 +WLAN3081 +cellular2642/46module0/0;
+protected330, rfkill15/TIPC4, SELinux5/5. Chi tiết exact command/stdout/stderr/exit ở
+`artifacts/partial-gaps/five-recheck.json`, `local-gates-final.log`, `ace-recheck.log`.
+
+Ba mũi việc đã **resolved hoặc documented**, không phải mọi target đã triển khai PASS.
+CHƯA RELEASE; ZERO-SAMSUNG; không tag/release/main merge/adb/fastboot.
+
+### Kiểm tra bảo toàn và dọn tạm cuối
+64/64 tệp được bảo vệ hash-identical;78/78 tệp bundle/evidence cũ giữ nguyên.
+Chỉ index staging tổng hợp được mở rộng theo yêu cầu. Đã xóa `.tmp/pixel-fw/`,
+`.tmp/oplus-fw/`, `.tmp/partial618/` và các thư mục làm việc phiên này; chỉ giữ
+`sim_baseline` và `sim_debug`. Local/remote main `cd676aa08150c627de84796104ed4baa6aed00b6`,
+tag object `e02fe2a1eeb50d9a74523a4f60e630d4c8b7c78f`, toàn bộ tag/release inventory
+đều giữ nguyên. Chứng cứ machine-readable: `evidence/partial-gaps/final-preservation.json`.
+Mọi thay đổi commit chỉ nằm trên `feat/multi-gki-architecture`; không tạo release/tag mới.
+CI validation cuối của commit báo cáo được theo dõi riêng, Run ID bàn giao cùng commit SHA.

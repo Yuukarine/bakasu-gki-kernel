@@ -1,0 +1,28 @@
+{
+  "target": "pixel/panther-cp1a-4k",
+  "state": "ci-verified",
+  "hardware_verified": false,
+  "compatibility": "Exact firmware 4K module consumer CRC closure only; QEMU virt does not validate Tensor hardware or guaranteed device boot",
+  "parent_build_run_id": "46263541526",
+  "linux_release": "6.1.182-android14-11-gdd2874e8da55",
+  "consumer_abi": {
+    "modules": 591,
+    "imports": 34555,
+    "missing": 0,
+    "changed_crc": 0,
+    "alternate_modules_excluded": 0
+  },
+  "qemu": "fresh init + Active SUSFS UAPI + clean poweroff PASS (virt, not Tensor)",
+  "samsung_kmi_guard": "PASS: 9 executed host cases; 5 Samsung property negatives before core setup; wrong KMI rejected",
+  "zip_sha256": "22939401653be42786b49e6d81229854e2354c1ca22ea2aaacb080e40eb43911",
+  "image_sha256": "bf30027212b46ac3dada917c06e4f52aeb927af937dbecc4d422b8e33ce0f2e7",
+  "descriptor_sha256": "f591f37cb960b69de806eeb968057bf8a3d2aa83a1938ac9ef2897901e2d1468",
+  "firmware": {
+    "device": "panther",
+    "url": "https://dl.google.com/dl/android/aosp/panther-ota-cp1a.260405.005-fb128c07.zip",
+    "published_sha256": "fb128c070f6a901eacbd8b753179897195e29e11d6fd9d0678f3c25db9bd1742",
+    "version": "16.0.0 (CP1A.260405.005, Apr 2026)",
+    "source": "https://developers.google.com/android/ota"
+  },
+  "publication": "STAGING ONLY"
+}

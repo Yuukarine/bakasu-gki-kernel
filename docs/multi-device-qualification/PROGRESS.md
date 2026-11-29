@@ -110,3 +110,27 @@ candidates checked. OxygenUpdaterv2.10 inventory200 but methods/recent403
 (after131522retry), OnePlus repair API DNS failure; public Telegram Oplus-CDN
 link HTTP200 returns responseCode2306/body:null, not a valid OTA. No invented
 baseline/build/consumer count and no Ace allowlist copied to new SoCs.
+
+Checkpoint Pixel DONE (firmware4K CI scope): qualification46270685948 PASS at
+1084f12; downloaded real CI artifact confirms Google8912/0/0, fresh QEMU init+
+Active SUSFS UAPI, Pixel7 34555/591 and Pixel8 20027/331 consumers0/0, AK3/
+Samsung/KMI guard PASS. Parent build46263541526 reused byte-identically. Two
+firmware profiles enrolled in STAGING_MANIFEST.json; no Tensor hardware claim.
+
+Checkpoint final gates: ci-validate46270685974 PASS. Local13Rust/40multi-GKI/
+12Pixel tests/12shell suites+fmt/clippy/ShellCheck/actionlint/YAML/diff PASS;
+all5 retained AOSP Images rechecked through5gates and fresh QEMU:10commands exit0.
+Ace real offline recheck stock15615/WLAN3081/cellular2642(46modules)0/0,
+protected330/rfkill15/TIPC4/SELinux5/5 and original ZIP SHA unchanged.
+
+Checkpoint cleanup DONE: removed pixel-fw/oplus-fw/partial618 and all newly
+created.tmp working trees; only sim_baseline/sim_debug remain.64protected files
+and78 immutable prior staging/evidence files hash-identical (only consolidated
+STAGING_MANIFEST.json intentionally extended). Local/remote main cd676aa and
+annotated tag object unchanged; remote tag/release inventory unchanged.
+
+Outcome: Mũi1 DOCUMENTED_PARTIAL (port incomplete, no qualified6.18 ZIP);
+Mũi2 DONE for2exact4K firmware profiles; Mũi3 DOCUMENTED_BLOCKED for2Oplus
+candidates. Completion token means resolved OR evidenced/documented, **not**
+all devices ci-verified or all requested kernel porting complete. CHƯA RELEASE.
+ALL_PARTIAL_GAPS_RESOLVED_OR_DOCUMENTED
