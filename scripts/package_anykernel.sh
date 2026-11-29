@@ -8,17 +8,19 @@ ak3_template_dir=${AK3_TEMPLATE_DIR:-}
 image=''
 dtb=''
 dtbo=''
+stock_boot=''
 name=kernel
 output_dir=artifacts
 manifest=${AK3_MANIFEST:-$repo_root/patches/sources/manifest.tsv}
 
 usage() {
-  printf '%s\n' 'usage: package_anykernel.sh --template DIR [--ak3-template-dir DIR] --image FILE --name NAME --output-dir DIR [--dtb FILE] [--dtbo FILE]' >&2
+  printf '%s\n' 'usage: package_anykernel.sh --template DIR [--ak3-template-dir DIR] --image FILE --name NAME --output-dir DIR [--dtb FILE] [--dtbo FILE] [--stock-boot BOOT.IMG]' >&2
 }
 while (($#)); do
   case "$1" in
     --template) [[ $# -ge 2 ]] || { usage; exit 2; }; template=$2; shift 2 ;;
     --ak3-template-dir) [[ $# -ge 2 ]] || { usage; exit 2; }; ak3_template_dir=$2; shift 2 ;;
+    --stock-boot) [[ $# -ge 2 ]] || { usage; exit 2; }; stock_boot=$2; shift 2 ;;
     --image) [[ $# -ge 2 ]] || { usage; exit 2; }; image=$2; shift 2 ;;
     --dtb) [[ $# -ge 2 ]] || { usage; exit 2; }; dtb=$2; shift 2 ;;
     --dtbo) [[ $# -ge 2 ]] || { usage; exit 2; }; dtbo=$2; shift 2 ;;
@@ -52,6 +54,13 @@ output_dir=$(resolve_path "$output_dir")
 [[ -n $dtb ]] && dtb=$(resolve_path "$dtb")
 [[ -n $dtbo ]] && dtbo=$(resolve_path "$dtbo")
 
+# Inspection never repacks on host; native AK3/magiskboot preserves the original
+# kernel compression/header at flash time. Host boot-v3/v4 fixtures validate it.
+if [[ -n $stock_boot ]]; then
+  stock_boot=$(resolve_path "$stock_boot")
+  python3 "$repo_root/scripts/inspect_boot_payload.py" "$stock_boot"
+fi
+mkdir -p "$repo_root/.tmp"
 tmp_root=$(mktemp -d "$repo_root/.tmp/anykernel-package.XXXXXX")
 staging=$tmp_root/staging
 cleanup() { rm -rf "$tmp_root"; }
@@ -63,7 +72,11 @@ if [[ -n $ak3_template_dir ]]; then
   resolver_source=local
 else
   ak3_source=$tmp_root/upstream
-  git clone --depth 1 --branch "$source_ref" "$source_url" "$ak3_source" >/dev/null
+  mkdir -p "$ak3_source"
+  git -C "$ak3_source" init -q
+  git -C "$ak3_source" remote add origin "$source_url"
+  git -C "$ak3_source" fetch --depth 1 origin "${source_sha:-$source_ref}" >/dev/null
+  git -C "$ak3_source" checkout --detach FETCH_HEAD >/dev/null
   resolver_source=clone
 fi
 [[ -d $ak3_source/META-INF && -d $ak3_source/tools ]] || { echo 'AnyKernel3 framework must contain META-INF/ and tools/' >&2; exit 1; }
@@ -112,7 +125,7 @@ for entry in "${entries[@]}"; do
   [[ $entry != */$name/* && $entry != package/* ]] || { printf 'package contains nested parent directory: %s\n' "$entry" >&2; exit 1; }
   normalized+=("$entry")
 done
-required=(META-INF/com/google/android/update-binary META-INF/com/google/android/updater-script tools/ak3-core.sh anykernel.sh Image)
+required=(META-INF/com/google/android/update-binary META-INF/com/google/android/updater-script tools/ak3-core.sh tools/magiskboot tools/busybox anykernel.sh Image)
 for required_entry in "${required[@]}"; do
   printf '%s\n' "${normalized[@]}" | grep -Fxq "$required_entry" || { printf 'package structure gate failed: missing root entry %s\n' "$required_entry" >&2; exit 1; }
 done

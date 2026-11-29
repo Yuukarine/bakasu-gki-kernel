@@ -45,6 +45,9 @@ jobs:
       KBUILD_BUILD_VERSION: "1"
     steps:
       - uses: actions/checkout@v4
+      - name: Validate immutable Ace3V profile against effective build inputs
+        if: ${{ matrix.stock_uname == '6.1.118-android14-11-o-gac2e718ebee6' && (!inputs.target_stock_uname || matrix.stock_uname == inputs.target_stock_uname) }}
+        run: python3 scripts/verify_profile.py profiles/oplus/ace3v-6.1.118.yaml --oplus-env
       - name: Cache Rust ktool
         if: ${{ !inputs.target_stock_uname || matrix.stock_uname == inputs.target_stock_uname }}
         uses: Swatinem/rust-cache@v2
@@ -267,6 +270,25 @@ jobs:
           cp "$RUNNER_TEMP/stock-Module.symvers" artifacts/stock-Module.symvers
           cp out/.config artifacts/kernel.config
           printf 'source_sha=%s\nkmi=%s\npage_size=%s\nstock_uname=%s\nresolver_source=%s\nresolver_sha256=%s\n' "$(git -C .tmp/kernel_src/kernel_platform/common rev-parse HEAD)" "$KMI" "$PAGE_SIZE" "$STOCK_UNAME" "$(grep '^resolver_source=' "$RUNNER_TEMP/symvers.env" | cut -d= -f2-)" "$(grep '^sha256=' "$RUNNER_TEMP/symvers.env" | cut -d= -f2-)" > artifacts/oneplus-provenance.txt
+      - name: Five-gate Ace3V profile evidence (no Stable self-promotion)
+        if: ${{ matrix.stock_uname == '6.1.118-android14-11-o-gac2e718ebee6' && (!inputs.target_stock_uname || matrix.stock_uname == inputs.target_stock_uname) }}
+        run: |
+          set -euo pipefail
+          python3 scripts/verify_build_profile.py --profile profiles/oplus/ace3v-6.1.118.yaml \
+            --image out/arch/arm64/boot/Image --config out/.config --stock-config out/.config \
+            --stock "$RUNNER_TEMP/stock-Module.symvers" --built Module.symvers \
+            --protected .tmp/kernel_src/kernel_platform/common/android/abi_gki_protected_exports_aarch64 \
+            --baseline-protected "$RUNNER_TEMP/pristine-protected-exports.txt" \
+            --integration-log artifacts/susfs-integration.log \
+            --zip "artifacts/oneplus-${{ matrix.device }}-${{ matrix.stock_uname }}.zip" \
+            --output artifacts/release-evidence
+      - name: Upload hash-bound release evidence
+        if: ${{ matrix.stock_uname == '6.1.118-android14-11-o-gac2e718ebee6' && (!inputs.target_stock_uname || matrix.stock_uname == inputs.target_stock_uname) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-evidence
+          path: artifacts/release-evidence/
+          if-no-files-found: error
       - name: Upload AnyKernel3 artifact
         if: ${{ !inputs.target_stock_uname || matrix.stock_uname == inputs.target_stock_uname }}
         uses: actions/upload-artifact@v4

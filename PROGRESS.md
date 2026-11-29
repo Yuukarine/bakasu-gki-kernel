@@ -443,3 +443,41 @@ claimed. Reference clones removed; sim_baseline and test01..04 hashes preserved.
 
 ## Overnight research completed on isolated branch
 Research based f26f3f4 on research/stealth-overnight; see docs/overnight-research/FINAL_MORNING_REPORT.md and PROGRESS.md (Phase1..5 DONE; ALL_PHASES_COMPLETE). Pristine protected-export baseline gate + negative fixtures only; no kernel/config/AK3/source-pin changes. Rust12/12,ShellCheck/actionlint,YAML,11shellfixturesPASS. Rechecked real test05 stock15615/WLAN3081/consumer2642(46):0missing/CRCdrift; protected330 input byte-identical. Garuda6 mapping and PJF110 L1 restoration remain unproven, no bypass success claimed.18 clones cleaned; original30 local-build/baseline file hashes preserved; no device commands or production workflows. Main5d66260 unchanged; local research branch only.
+
+## 2026-11-29 — Multi-GKI architecture (`feat/multi-gki-architecture`)
+
+- Base `eeab3cdb1025b84ec7dce5270cf584ec14ea1b12`; test-05 ZIP SHA256
+  `77c823cffaec54f47da3a18240ac2c7a2fc2376660122d204bf53679da62f0ef` unchanged.
+- Added isolated JSON/YAML profiles: Ace3V reference + Google AOSP KMI12/5.10,
+  13/5.15,14/6.1,15/6.6. Actual superproject/compiler/build-tool pins recorded;
+  pahole binaries report1.19/1.23/1.23/1.25 respectively.
+- Added shared profile/schema/config/ABI/evidence/release gates, immutable source
+  setup, AOSP-only BakaSU/SUSFS integration, real QEMU-before-package CI jobs,
+  static ARM64 initramfs and host boot-v3/v4 raw/gzip/lz4 inspection. Native AK3
+  owns repacking/compression; neither anykernel.sh changed.
+- OnePlus workflow original steps/order unchanged; only additive profile input
+  validation and hash-bound release evidence. SELinux5/5, rfkill15, TIPC4,
+  baseline_protected and330 retained; no kernel compile commands changed.
+- Local: Rust fmt/clippy/test12/12, shell syntax/ShellCheck, actionlint, YAML,
+  all12 shell suites including17 multi-GKI tests PASS. Header fixtures cover
+  6 vendors ×2 headers ×4 compression encodings ×2 ramdisk states; separate
+  packager fixtures use v3/v4 raw/gzip/lz4. Fixtures do not prove actual boot.
+- Real test-05 recheck: full stock15,615 zero drift; WLAN3,081 and cellular2,642
+  imports missing_provider=0/missing_symbol=0/changed_crc=0. Raw Image built-in
+  stock subset15,256 also passes independently. Remaining359 stock exports are
+  in-tree module exports, not missing built-in exports; full-table gate retained.
+- Release fails closed without five real gates and enrolled baseline; Stable
+  additionally requires pinned runtime evidence for exact Image. AOSP templates
+  intentionally not build-ready: enroll matching Google symvers/config and
+  qualify branch-specific patch pins first. No build/QEMU success is claimed.
+- No device commands, workflow dispatch, push, force-push, Git history rewrite,
+  or changes to local-builds/test-01..05/.tmp/sim_baseline/.tmp/sim_debug.
+- Architecture/roadmap: `docs/multi-gki-architecture.md`; detailed command/exit
+  evidence: `artifacts/multi-gki/`; four existing transaction roles extended
+  under `artifacts/test05-transaction/` with previous roles snapshotted.
+- Final evidence reopened: all28 modified/new source files match the archived
+  transaction; diff reconstruction and executable rollback verified on a separate
+  copy (probe BASELINE1 → MODIFIED0 → ROLLBACK1). No missing evidence promoted to
+  Stable. Task-owned `.tmp/multi-gki/` and empty fixture dirs cleaned; supplied
+  `.tmp/sim_baseline/` and `.tmp/sim_debug/` retained unchanged. Changes remain
+  local on feature branch for review (no commit/push requested).

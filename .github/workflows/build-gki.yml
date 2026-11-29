@@ -2,128 +2,112 @@ name: build-gki
 on:
   workflow_dispatch:
     inputs:
-      source_repo: {description: GKI source URL, required: false, default: https://github.com/WildKernels/GKI_KernelSU_SUSFS, type: string}
-      source_ref: {description: Source branch or SHA, required: false, default: main, type: string}
-      stock_symvers_path: {description: Optional stock Module.symvers path, required: false, type: string}
-      stock_symvers_url: {description: Optional stock Module.symvers URL, required: false, type: string}
-      gki_prebuilt_symvers: {description: Optional GKI prebuilt Module.symvers path, required: false, type: string}
-      custom_driver_name: {description: Optional BakaSU display name (does not change version code), required: false, default: "", type: string}
-      stock_uname: {description: Optional stock uname banner for cache validation, required: false, type: string}
-      toolchain: {description: Toolchain identity for cache validation, required: false, default: clang-r547379, type: string}
-      bootstrap_stock_symvers: {description: Build unpatched baseline only after cache/prebuilt miss, required: false, default: false, type: boolean}
+      profile:
+        description: Immutable AOSP profile (templates fail closed until baseline enrollment)
+        type: choice
+        default: android14-6.1
+        options: [android12-5.10, android13-5.15, android14-6.1, android15-6.6]
 permissions: {contents: read}
+env:
+  GKI_PROFILE: profiles/gki/${{ inputs.profile }}.yaml
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {family: android13, kmi: android13-5.15, stock_uname: android13-5.15-stock, page_size: 4096, bbg: true, droidspaces: true, ntsync: true, ptrace: true}
-          - {family: android14, kmi: android14-6.1, stock_uname: android14-6.1-stock, page_size: 4096, bbg: true, droidspaces: true, ntsync: true, ptrace: false}
-          - {family: android15, kmi: android15-6.6, stock_uname: android15-6.6-stock-4k, page_size: 4096, bbg: true, droidspaces: true, ntsync: true, ptrace: false}
-          - {family: android16, kmi: android16-6.12, stock_uname: android16-6.12-stock-4k, page_size: 4096, bbg: false, droidspaces: false, ntsync: false, ptrace: false}
     runs-on: ubuntu-24.04
-    env:
-      KMI: ${{ matrix.kmi }}
-      PAGE_SIZE: ${{ matrix.page_size }}
-      STOCK_UNAME: ${{ inputs.stock_uname || matrix.stock_uname }}
-      TOOLCHAIN_ID: ${{ inputs.toolchain || 'clang-r547379' }}
-      SOURCE_REPO: ${{ inputs.source_repo || 'https://github.com/WildKernels/GKI_KernelSU_SUSFS' }}
-      SOURCE_REF: ${{ inputs.source_ref || 'main' }}
     steps:
       - uses: actions/checkout@v4
-      - name: Cache Rust ktool
-        uses: Swatinem/rust-cache@v2
+      - name: Profile readiness (before network/build)
+        run: python3 scripts/verify_profile.py "$GKI_PROFILE" --build-ready
+      - uses: Swatinem/rust-cache@v2
         with:
           workspaces: tools/ktool
-      - name: Build Rust ktool
+      - name: Build verifier
+        run: cargo build --release --locked --manifest-path tools/ktool/Cargo.toml
+      - name: Build dependencies
         run: |
-          set -euo pipefail
-          cargo build --release --locked --manifest-path tools/ktool/Cargo.toml
-          echo "KTOOL_BIN=$GITHUB_WORKSPACE/tools/ktool/target/release/ktool" >> "$GITHUB_ENV"
-      - name: Free runner disk space
-        run: |
-          set -euo pipefail
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android
-          sudo docker system prune -af || true
-      - name: Checkout GKI source
-        run: |
-          set -euo pipefail
-          git clone --depth 1 --branch "$SOURCE_REF" "$SOURCE_REPO" .tmp/kernel_src
-          echo "SOURCE_SHA=$(git -C .tmp/kernel_src rev-parse HEAD)" >> "$GITHUB_ENV"
-      - name: Restore stock Module.symvers cache first
-        uses: actions/cache/restore@v4
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libelf-dev libssl-dev cpio rsync lz4
+      - uses: actions/cache@v4
         with:
-          path: ${{ runner.temp }}/cache-Module.symvers
-          key: stock-module-symvers-gki-${{ matrix.kmi }}-${{ matrix.page_size }}-${{ inputs.stock_uname || matrix.stock_uname }}-${{ github.sha }}
-      - name: Resolve stock Module.symvers
-        id: symvers
-        env:
-          STOCK_PATH: ${{ inputs.stock_symvers_path }}
-          STOCK_URL: ${{ inputs.stock_symvers_url }}
-          PREBUILT: ${{ inputs.gki_prebuilt_symvers }}
+          path: |
+            .tmp/multi-gki-build/clang
+            .tmp/multi-gki-build/build-tools
+          key: aosp-toolchain-${{ runner.os }}-${{ hashFiles('profiles/gki/*.yaml') }}
+      - name: Immutable Google source and branch-matched Clang/LLD/pahole
+        run: python3 scripts/prepare_profile_sources.py "$GKI_PROFILE" --env-file "$GITHUB_ENV"
+      - name: Pinned Google baseline (never candidate symvers)
         run: |
-          set -euo pipefail
-          cache_key="stock-module-symvers-gki-${KMI}-${PAGE_SIZE}-${STOCK_UNAME}-${GITHUB_SHA}"
-          args=(--output "$RUNNER_TEMP/stock-Module.symvers" --cache "$RUNNER_TEMP/cache-Module.symvers" --cache-meta "$RUNNER_TEMP/cache-Module.symvers/metadata" --prebuilt "${PREBUILT:-}" --expected-cache-key "$cache_key" --kmi "$KMI" --page-size "$PAGE_SIZE" --stock-uname "$STOCK_UNAME" --source-sha "$SOURCE_SHA" --toolchain "$TOOLCHAIN_ID")
-          [[ -n "${STOCK_PATH:-}" ]] && args+=(--input "$STOCK_PATH")
-          [[ -n "${STOCK_URL:-}" ]] && args+=(--url "$STOCK_URL")
-          if [[ "${{ inputs.bootstrap_stock_symvers || false }}" == true ]]; then args+=(--bootstrap 'KERNEL_SOURCE_DIR=.tmp/kernel_src STOCK_KERNEL_OUT=.tmp/stock-out scripts/bootstrap_stock_symvers.sh'); fi
-          scripts/resolve_stock_symvers.sh "${args[@]}" | tee "$RUNNER_TEMP/symvers.env"
-          cat "$RUNNER_TEMP/symvers.env" >> "$GITHUB_OUTPUT"
-          if grep -q '^resolver_source=bootstrap$' "$RUNNER_TEMP/symvers.env"; then
-            mkdir -p "$RUNNER_TEMP/cache-Module.symvers"
-            cp "$RUNNER_TEMP/stock-Module.symvers" "$RUNNER_TEMP/cache-Module.symvers/Module.symvers"
-            sha=$(sha256sum "$RUNNER_TEMP/cache-Module.symvers/Module.symvers" | awk '{print $1}')
-            printf 'cache_key=%s\nkmi=%s\npage_size=%s\nstock_uname=%s\nsource_sha=%s\ntoolchain=%s\nsha256=%s\n' "$cache_key" "$KMI" "$PAGE_SIZE" "$STOCK_UNAME" "$SOURCE_SHA" "$TOOLCHAIN_ID" "$sha" > "$RUNNER_TEMP/cache-Module.symvers/metadata"
-          fi
-      - name: Save bootstrapped stock Module.symvers cache
-        if: ${{ steps.symvers.outputs.resolver_source == 'bootstrap' }}
-        uses: actions/cache/save@v4
-        with:
-          path: ${{ runner.temp }}/cache-Module.symvers
-          key: stock-module-symvers-gki-${{ matrix.kmi }}-${{ matrix.page_size }}-${{ inputs.stock_uname || matrix.stock_uname }}-${{ github.sha }}
-      - name: Apply declared patch sources after stock baseline resolution
-        env:
-          PATCH_FEATURES: bakasu,susfs-v2.4.0,unicode-bypass-fix,amneziawg
-        run: |
-          set -euo pipefail
-          if [[ "$KMI" == android13-* ]]; then PATCH_FEATURES="$PATCH_FEATURES,ptrace-leak-fix"; fi
-          [[ '${{ matrix.bbg }}' == true ]] && PATCH_FEATURES="$PATCH_FEATURES,bbg"
-          [[ '${{ matrix.droidspaces }}' == true ]] && PATCH_FEATURES="$PATCH_FEATURES,droidspaces"
-          [[ '${{ matrix.ntsync }}' == true ]] && PATCH_FEATURES="$PATCH_FEATURES,ntsync"
-          PATCH_FEATURES="$PATCH_FEATURES" bash scripts/apply_patch_sources.sh
-      - name: Set custom BakaSU driver display name
-        env:
-          CUSTOM_DRIVER_NAME: ${{ inputs.custom_driver_name }}
-        run: bash scripts/set_bakasu_driver_name.sh --source-dir .tmp/kernel_src
-      - name: Prepare baseline Kconfig
-        run: |
-          set -euo pipefail
-          mkdir -p out
-          make -C .tmp/kernel_src O="$PWD/out" defconfig
-      - name: Merge matrix features and olddefconfig
-        env:
-          BBG: '${{ matrix.bbg }}'
-          DROIDSPACES: '${{ matrix.droidspaces }}'
-          NTSYNC: '${{ matrix.ntsync }}'
-          PTRACE: '${{ matrix.ptrace }}'
-        run: |
-          set -euo pipefail
-          if [[ -x .tmp/kernel_src/scripts/kconfig/merge_config.sh ]]; then .tmp/kernel_src/scripts/kconfig/merge_config.sh -m -O out out/.config configs/bakasu_stealth.fragment configs/gki_extras.fragment; fi
-          make -C .tmp/kernel_src O="$PWD/out" olddefconfig
-          scripts/verify_kconfig.sh --config out/.config --branch aosp-gki
-      - name: Build shared GKI
-        env:
-          KERNEL_SOURCE_DIR: .tmp/kernel_src
-          KERNEL_OUT: out
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, urllib.request
+          p = json.load(open(os.environ['GKI_PROFILE']))
+          out = pathlib.Path('artifacts/gki-inputs'); out.mkdir(parents=True, exist_ok=True)
+          for prefix, name in [('baseline', 'stock.symvers'), ('config', 'stock.config')]:
+              data = urllib.request.urlopen(p['abi'][prefix + '_url'], timeout=120).read()
+              assert hashlib.sha256(data).hexdigest() == p['abi'][prefix + '_sha256']
+              (out / name).write_bytes(data)
+          PY
+      - name: Integrate only branch-specific BakaSU/SUSFS (no Oplus patches)
+        run: python3 scripts/integrate_gki_stack.py "$GKI_PROFILE" --source "$KERNEL_SOURCE_DIR"
+      - name: Build GKI
         run: scripts/build_gki.sh
-      - name: ABI CRC hard gate
-        run: scripts/verify_abi_crc.sh "$RUNNER_TEMP/stock-Module.symvers" Module.symvers
-      - name: Package AnyKernel ZIP and checksum
-        run: scripts/package_anykernel.sh --template anykernel/gki --image out/arch/arm64/boot/Image --name "gki-${{ matrix.family }}" --output-dir artifacts
-      - name: Record provenance
+      - name: Full stock ABI gate before QEMU
+        run: scripts/verify_abi_crc.sh artifacts/gki-inputs/stock.symvers out/Module.symvers
+      - name: Stage QEMU inputs
         run: |
-          set -euo pipefail
-          mkdir -p artifacts
-          printf 'source_sha=%s\nkmi=%s\npage_size=%s\nresolver_source=%s\nresolver_sha256=%s\n' "$(git -C .tmp/kernel_src rev-parse HEAD)" "$KMI" "$PAGE_SIZE" "$(grep '^resolver_source=' "$RUNNER_TEMP/symvers.env" | cut -d= -f2-)" "$(grep '^sha256=' "$RUNNER_TEMP/symvers.env" | cut -d= -f2-)" > "artifacts/${{ matrix.family }}-provenance.txt"
+          cp out/arch/arm64/boot/Image artifacts/gki-inputs/Image
+          cp out/.config artifacts/gki-inputs/kernel.config
+          cp out/Module.symvers artifacts/gki-inputs/built.symvers
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gki-inputs
+          path: artifacts/gki-inputs/
+          if-no-files-found: error
+  qemu-arm64:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: gki-inputs, path: artifacts/gki-inputs}
+      - name: QEMU host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-arm gcc-aarch64-linux-gnu cpio
+      - name: Static minimal ARM64 initramfs
+        run: scripts/make_qemu_initramfs.sh artifacts/initramfs.cpio.gz
+      - name: Real ARM64 boot and KSU/SUSFS initialization (no timeout PASS)
+        run: scripts/qemu_arm64_smoke.sh artifacts/gki-inputs/Image artifacts/initramfs.cpio.gz artifacts/qemu.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qemu-evidence
+          path: artifacts/qemu.log
+          if-no-files-found: error
+  package:
+    needs: [build, qemu-arm64]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: gki-inputs, path: artifacts/gki-inputs}
+      - uses: actions/download-artifact@v4
+        with: {name: qemu-evidence, path: artifacts}
+      - uses: Swatinem/rust-cache@v2
+        with: {workspaces: tools/ktool}
+      - name: Release ktool
+        run: cargo build --release --locked --manifest-path tools/ktool/Cargo.toml
+      - name: Native universal AK3 package (only after successful QEMU)
+        run: scripts/package_anykernel.sh --template anykernel/gki --image artifacts/gki-inputs/Image --name gki-candidate --output-dir artifacts/package
+      - name: Execute all five gates and bind evidence
+        run: |
+          python3 scripts/verify_build_profile.py --profile "$GKI_PROFILE" \
+            --image artifacts/gki-inputs/Image --config artifacts/gki-inputs/kernel.config \
+            --stock artifacts/gki-inputs/stock.symvers --stock-config artifacts/gki-inputs/stock.config \
+            --built artifacts/gki-inputs/built.symvers --qemu-log artifacts/qemu.log \
+            --zip artifacts/package/gki-candidate.zip --output artifacts/release-evidence
+          python3 scripts/verify_profile.py "$GKI_PROFILE" --channel ci-verified \
+            --report artifacts/release-evidence/report.json --bundle artifacts/release-evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-evidence
+          path: artifacts/release-evidence/
+          if-no-files-found: error

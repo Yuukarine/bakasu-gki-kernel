@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "id": "oplus/ace3v-6.1.118",
+  "route": "oplus",
+  "kmi": "android14-6.1",
+  "devices": [
+    "OnePlus Ace 3V PJF110"
+  ],
+  "release": "6.1.118-android14-11-o-gac2e718ebee6",
+  "source": {
+    "url": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm7675.git",
+    "commit": "65c3035422d899d95bfde4e30dc426712ffe52f2",
+    "timestamp": "Fri Mar 27 03:01:48 UTC 2026"
+  },
+  "modules": {
+    "url": "https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm7675.git",
+    "commit": "ce7f91fa81af835ce1b70abbd8aca4b876c924a3"
+  },
+  "clang": {
+    "url": "https://git.codelinaro.org/clo/la/kernelplatform/prebuilts-master/clang/host/linux-x86.git",
+    "commit": "28b975ada54f8610ed531a6b57253aed10e7c87d",
+    "subtree": "clang-r487747c"
+  },
+  "build_tools": {
+    "url": "https://git.codelinaro.org/clo/la/kernel/prebuilts/build-tools.git",
+    "commit": "d153b7ab4a4956198957e258d4f370e875c53059"
+  },
+  "compiler": {
+    "clang": 170002,
+    "lld": 170002,
+    "pahole": 123,
+    "clang_text": "17.0.2",
+    "lld_text": "17.0.2",
+    "pahole_text": "v1.23"
+  },
+  "patches": {
+    "oplus": true,
+    "selinux": "susfs-manual-5/5",
+    "bakasu_commit": "cac1e79355ef451539f5c5ba9dc2bda1c64069de",
+    "susfs_commit": "f76b81f2a6bf98e4029cc0c823c054edbec29803",
+    "helper_commit": "ed778e9e89ffbd6cca1bb83de8a686bb10b01dc6",
+    "bore": false
+  },
+  "safety": {
+    "required": {
+      "CONFIG_KPROBES": "y",
+      "CONFIG_MODVERSIONS": "y",
+      "CONFIG_LTO_CLANG_THIN": "y"
+    },
+    "forbidden": [
+      "CONFIG_MODULE_FORCE_LOAD",
+      "CONFIG_BPF_STREAM_PARSER",
+      "CONFIG_NOMOUNT"
+    ],
+    "match_baseline": [
+      "CONFIG_MODVERSIONS",
+      "CONFIG_TRIM_UNUSED_KSYMS",
+      "CONFIG_CFI_CLANG",
+      "CONFIG_SHADOW_CALL_STACK",
+      "CONFIG_MODULE_SIG",
+      "CONFIG_MODULE_SIG_FORCE",
+      "CONFIG_BPF_STREAM_PARSER",
+      "CONFIG_CFI",
+      "CONFIG_CFI_PERMISSIVE",
+      "CONFIG_MODULE_SIG_PROTECT",
+      "CONFIG_DEBUG_INFO_BTF"
+    ]
+  },
+  "abi": {
+    "baseline_sha256": "eda4a3c18753802eea95f7c1e90b26f932a1d98ce7fa530335bee1e8997b87f4",
+    "config_sha256": "448497d43ced113dbefe3667db8ac41ef2721fba61bd73e6c9aa81c88a8c4969",
+    "stock_symbols": 15615
+  },
+  "oplus": {
+    "baseline_protected": true,
+    "baseline_protected_sha256": "62511dd5ef670948b78639e9ba1e877850998c1d6aad9a92bfaf260d89b694a7",
+    "protected_sha256": "31c41806251ccae62463fe63bb06307f47f27e83b068e4339b4937f8becd752b",
+    "protected_remaining": 330,
+    "allowlist": {
+      "rfkill": 15,
+      "tipc": 4
+    },
+    "exports": "configs/abi/ace3v-cn01-16.0.3.500/exports.tsv",
+    "modules": "configs/abi/ace3v-cn01-16.0.3.500/modules.txt",
+    "consumer_sets": [
+      {
+        "imports": "configs/abi/ace3v-cn01-16.0.3.500/imports.tsv",
+        "count": 3081,
+        "modules": 16
+      },
+      {
+        "imports": "configs/abi/ace3v-cn01-16.0.3.500/radio-imports.tsv",
+        "count": 2642,
+        "modules": 46
+      }
+    ]
+  },
+  "packager": {
+    "template": "anykernel/oneplus",
+    "core_sha256": "0544478d92865e2f16aab00676de475af8bbbb0abecea738716f4aea3f484c9b",
+    "upstream_commit": "41f04bdb4ee30a44e429c2c1131d5e8bb32b15f1",
+    "framework_sha256": {
+      "tools/ak3-core.sh": "0544478d92865e2f16aab00676de475af8bbbb0abecea738716f4aea3f484c9b",
+      "tools/magiskboot": "9c07b15a7a0cfee8413b4f1f068227938d30cffb6774dac7b8eba0013c58df70",
+      "tools/busybox": "66436dc1e97d22886ed2d35bd69a9cb82bb0fdba4e4267c5184cee1d39a2f5f4",
+      "META-INF/com/google/android/update-binary": "cf3ebe7183d5e3f25e9215cde7ef9dd956e836232a70f2a671891ab4889c7e7d"
+    }
+  },
+  "runtime_evidence": null,
+  "reference": {
+    "commit": "f26f3f41e252406cd450d091fb559b1206d78645",
+    "host_gate": "eeab3cdb1025b84ec7dce5270cf584ec14ea1b12",
+    "run": 46146512176,
+    "zip_sha256": "77c823cffaec54f47da3a18240ac2c7a2fc2376660122d204bf53679da62f0ef",
+    "runtime_status": "user-designated reference; attach reviewed device report for Stable"
+  }
+}

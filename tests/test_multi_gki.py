@@ -1,0 +1,295 @@
+#!/usr/bin/env python3
+"""Offline policy/header/orchestration fixtures; NOT a real QEMU qualification."""
+import copy
+import gzip
+import hashlib
+import json
+import os
+import pathlib
+import struct
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+from gki_profiles import GATES, config_gate, profile, release_gate, sha
+from inspect_boot_payload import inspect
+from verify_qemu_log import check
+
+
+class MultiGki(unittest.TestCase):
+    def setUp(self):
+        (ROOT / '.tmp').mkdir(exist_ok=True)
+        self.tmp = tempfile.TemporaryDirectory(dir=ROOT / '.tmp', prefix='multi-gki-fixture-')
+        self.addCleanup(self.tmp.cleanup)
+        self.d = pathlib.Path(self.tmp.name)
+        self.op = ROOT / 'profiles/oplus/ace3v-6.1.118.yaml'
+        self.aosp = ROOT / 'profiles/gki/android14-6.1.yaml'
+
+    def write(self, name, value):
+        path = self.d / name
+        path.write_text(json.dumps(value) if isinstance(value, dict) else value)
+        return path
+
+    def policy(self):
+        p = profile(self.aosp)
+        stock = self.write('stock.symvers', '0x1 symbol vmlinux\n')
+        p['abi'].update(baseline_sha256=sha(stock), baseline_url='https://fixture.invalid/stock',
+                        config_url='https://fixture.invalid/config', config_sha256='fixture-config', stock_symbols=1)
+        p['patches']['qualified'] = True
+        path = self.write('profile.yaml', p)
+        p['_path'] = str(path)
+        r = dict(profile=p['id'], route=p['route'], profile_sha256=sha(path),
+                 source_commit=p['source']['commit'], gates={key: 'PASS' for key in GATES},
+                 files={'stock.symvers': sha(stock)}, commands=[dict(argv=['observed-fixture'], exit=0)])
+        return p, r
+
+    def test_profiles_route_isolation_and_pins(self):
+        for path in (ROOT / 'profiles').rglob('*.yaml'):
+            p = profile(path)
+            if p['route'] == 'aosp':
+                self.assertFalse(p['patches']['oplus'])
+                self.assertEqual(p['source']['url'], 'https://android.googlesource.com/kernel/common')
+                self.assertEqual(p['packager']['template'], 'anykernel/gki')
+            else:
+                self.assertEqual(p['oplus']['protected_remaining'], 330)
+                self.assertEqual(p['oplus']['allowlist'], {'rfkill': 15, 'tipc': 4})
+                self.assertEqual(p['compiler']['clang'], 170002)
+                self.assertEqual(p['compiler']['pahole'], 123)
+        self.assertEqual(len(list((ROOT / 'profiles/gki').glob('*.yaml'))), 4)
+
+    def test_missing_oplus_baseline_blocks_profile(self):
+        p = profile(self.op)
+        del p['oplus']['consumer_sets']
+        with self.assertRaises((ValueError, KeyError)):
+            profile(self.write('bad.yaml', p))
+
+    def test_oplus_patch_leak_blocks_aosp(self):
+        p = profile(self.aosp)
+        p['patches']['oplus'] = True
+        with self.assertRaisesRegex(ValueError, 'leakage'):
+            profile(self.write('bad.yaml', p))
+
+    def test_cross_kmi_susfs_rejected(self):
+        p = profile(self.aosp)
+        p['patches']['qualified'] = True
+        p['patches']['susfs']['branch'] = 'gki-android13-5.15'
+        with self.assertRaisesRegex(ValueError, 'cross-KMI'):
+            profile(self.write('bad.yaml', p))
+
+    def test_template_cannot_build_or_release(self):
+        for path in (ROOT / 'profiles/gki').glob('*.yaml'):
+            r = subprocess.run([sys.executable, 'scripts/verify_profile.py', str(path), '--build-ready'],
+                               cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1)
+            self.assertIn('not yet enrolled', r.stderr)
+        r = subprocess.run([sys.executable, 'scripts/verify_profile.py', str(self.op), '--channel', 'stable'],
+                           cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn('complete evidence bundle', r.stderr)
+
+    def test_ci_verified_requires_all_five_observed_gates(self):
+        p, r = self.policy()
+        self.assertEqual(release_gate(p, r, self.d, 'ci-verified'), 'ci-verified')
+        for key in GATES:
+            broken = copy.deepcopy(r)
+            del broken['gates'][key]
+            with self.assertRaises(ValueError):
+                release_gate(p, broken, self.d, 'beta')
+
+    def test_stable_without_runtime_blocks(self):
+        p, r = self.policy()
+        with self.assertRaisesRegex(ValueError, 'runtime evidence'):
+            release_gate(p, r, self.d, 'stable')
+
+    def test_runtime_must_match_exact_image(self):
+        p, r = self.policy()
+        runtime = self.write('runtime.json', dict(profile=p['id'], image_sha256='other-image', result='PASS'))
+        p['runtime_evidence'] = dict(sha256=sha(runtime))
+        r['files']['Image'] = sha(self.write('Image', 'test-image'))
+        with self.assertRaisesRegex(ValueError, 'another Image'):
+            release_gate(p, r, self.d, 'stable', runtime)
+
+    def test_stale_evidence_and_hash_mismatch_block(self):
+        p, r = self.policy()
+        self.write('stock.symvers', 'tampered\n')
+        with self.assertRaisesRegex(ValueError, 'tampered'):
+            release_gate(p, r, self.d, 'beta')
+        r['profile_sha256'] = 'fake'
+        with self.assertRaisesRegex(ValueError, 'profile/report'):
+            release_gate(p, r, self.d, 'beta')
+
+    def test_empty_baseline_failed_command_and_path_escape_block(self):
+        p, r = self.policy()
+        p['abi']['baseline_sha256'] = None
+        with self.assertRaisesRegex(ValueError, 'baseline'):
+            release_gate(p, r, self.d, 'beta')
+        p, r = self.policy()
+        r['commands'][0]['exit'] = 1
+        with self.assertRaisesRegex(ValueError, 'failed'):
+            release_gate(p, r, self.d, 'beta')
+        p, r = self.policy()
+        r['files']['../escape'] = 'fake'
+        with self.assertRaisesRegex(ValueError, 'escaped'):
+            release_gate(p, r, self.d, 'beta')
+
+    def test_branch_kconfig_safety(self):
+        p = profile(self.op)
+        rows = dict(p['safety']['required'])
+        rows.update(CONFIG_CLANG_VERSION='170002', CONFIG_LLD_VERSION='170002', CONFIG_PAHOLE_VERSION='123')
+        path = self.write('kernel.config', ''.join(k + '=' + v + '\n' for k, v in rows.items()))
+        config_gate(p, path)
+        for flag in ('CONFIG_BPF_STREAM_PARSER', 'CONFIG_MODULE_FORCE_LOAD', 'CONFIG_NOMOUNT'):
+            path.write_text(''.join(k + '=' + v + '\n' for k, v in dict(rows, **{flag: 'y'}).items()))
+            with self.assertRaisesRegex(ValueError, 'forbidden'):
+                config_gate(p, path)
+        rows['CONFIG_PAHOLE_VERSION'] = '124'
+        path.write_text(''.join(k + '=' + v + '\n' for k, v in rows.items()))
+        with self.assertRaisesRegex(ValueError, 'toolchain mismatch'):
+            config_gate(p, path)
+
+    @staticmethod
+    def boot(version, payload, ramdisk=b''):
+        header = bytearray(4096)
+        header[:8] = b'ANDROID!'
+        struct.pack_into('<4I', header, 8, len(payload), len(ramdisk), 0, 1580 if version == 3 else 1584)
+        struct.pack_into('<I', header, 40, version)
+        pad = lambda x: x + bytes((-len(x)) % 4096)
+        return bytes(header) + pad(payload) + pad(ramdisk)
+
+    def test_all_oems_boot3_boot4_compression_and_no_ramdisk(self):
+        raw = bytearray(1024)
+        raw[56:60] = b'ARMd'
+        payloads = {'raw': bytes(raw), 'gzip': gzip.compress(raw)}
+        for flag in ('-z', '-l'):
+            r = subprocess.run(['lz4', flag, '-c'], input=raw, capture_output=True, check=True)
+            payloads['lz4' + flag] = r.stdout
+        for vendor in ('Xiaomi', 'RedMagic', 'Lenovo', 'OnePlus', 'Realme', 'OPPO'):
+            for version in (3, 4):
+                for name, payload in payloads.items():
+                    for ramdisk in (b'', b'ramdisk'):
+                        with self.subTest(vendor=vendor, header=version, compression=name, ramdisk=bool(ramdisk)):
+                            image = self.boot(version, payload, ramdisk)
+                            before = hashlib.sha256(image).hexdigest()
+                            report = inspect(image)
+                            self.assertEqual(report['header_version'], version)
+                            self.assertEqual(report['compression'], name.split('-')[0])
+                            self.assertEqual(before, hashlib.sha256(image).hexdigest())
+
+    def test_universal_packager_preserves_fixture_input_and_routes(self):
+        import zipfile
+        framework = self.d / 'framework'
+        for name in ('META-INF/com/google/android/update-binary', 'META-INF/com/google/android/updater-script',
+                     'tools/ak3-core.sh', 'tools/magiskboot', 'tools/busybox'):
+            path = framework / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('#!/bin/sh\nexit 0\n')
+            path.chmod(0o755)
+        raw = bytearray(1024)
+        raw[56:60] = b'ARMd'
+        payloads = [bytes(raw), gzip.compress(raw),
+                    subprocess.run(['lz4', '-z', '-c'], input=raw, capture_output=True, check=True).stdout]
+        image = self.d / 'Image'
+        image.write_bytes(raw)
+        for version in (3, 4):
+            for compression, payload in zip(('raw', 'gzip', 'lz4'), payloads):
+                boot = self.d / 'boot.img'
+                boot.write_bytes(self.boot(version, payload))
+                original = sha(boot)
+                result = subprocess.run(['bash', 'scripts/package_anykernel.sh', '--template', 'anykernel/gki',
+                                         '--ak3-template-dir', str(framework), '--image', str(image),
+                                         '--stock-boot', str(boot), '--name', 'fixture', '--output-dir', str(self.d / 'package')],
+                                        cwd=ROOT, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn('"compression": "' + compression + '"', result.stdout)
+                self.assertEqual(original, sha(boot))
+                with zipfile.ZipFile(self.d / 'package/fixture.zip') as z:
+                    self.assertEqual(z.read('Image'), raw)
+                    self.assertEqual(z.read('anykernel.sh'), (ROOT / 'anykernel/gki/anykernel.sh').read_bytes())
+                package = self.d / 'package/fixture.zip'
+                self.assertEqual(sha(package), package.with_suffix('.zip.sha256').read_text().split()[0])
+
+    def test_real_ktool_end_to_end_aosp_fixture_and_tampered_image(self):
+        import zipfile
+        from gki_profiles import parse_config
+        p = profile(self.aosp)
+        p['patches']['qualified'] = True
+        cfg = parse_config(ROOT / 'configs/bakasu_stealth.fragment')
+        cfg.update(parse_config(ROOT / 'configs/gki_extras.fragment'))
+        cfg.update(p['safety']['required'])
+        cfg.update(CONFIG_DEBUG_FS='y', CONFIG_FTRACE='y', CONFIG_AUDIT='y', CONFIG_PRINTK='y',
+                   CONFIG_CLANG_VERSION='170002', CONFIG_LLD_VERSION='170002', CONFIG_PAHOLE_VERSION='123')
+        config = self.write('config', ''.join(k + '=' + v + '\n' for k, v in cfg.items()))
+        stock = self.write('stock', '0x1 fixture_symbol vmlinux EXPORT_SYMBOL\n')
+        p['abi'].update(baseline_sha256=sha(stock), config_sha256=sha(config), stock_symbols=1,
+                        baseline_url='https://fixture.invalid/stock', config_url='https://fixture.invalid/config')
+        core = b'#!/bin/sh\n# offline fixture, not upstream/boot evidence\n'
+        p['packager']['core_sha256'] = hashlib.sha256(core).hexdigest()
+        p['packager']['framework_sha256'] = {'tools/ak3-core.sh': hashlib.sha256(core).hexdigest()}
+        locked = self.write('fixture-profile.yaml', p)
+        raw = bytearray(64)
+        raw[56:60] = b'ARMd'
+        banner = ('Linux version ' + p['release'] + ' (build-user@build-host) '
+                  '(clang version 17.0.2, LLD 17.0.2) #1 SMP PREEMPT ' + p['source']['timestamp'])
+        raw += banner.encode() + b'\x00IKCFG_ST' + gzip.compress(config.read_bytes()) + b'IKCFG_ED'
+        image = self.d / 'fixture-Image'
+        image.write_bytes(raw)
+        package = self.d / 'fixture.zip'
+        with zipfile.ZipFile(package, 'w') as z:
+            for name, data in {'Image': raw, 'anykernel.sh': (ROOT / 'anykernel/gki/anykernel.sh').read_bytes(),
+                               'tools/ak3-core.sh': core, 'tools/magiskboot': b'fixture', 'tools/busybox': b'fixture',
+                               'META-INF/com/google/android/update-binary': b'fixture',
+                               'META-INF/com/google/android/updater-script': b'fixture'}.items():
+                info = zipfile.ZipInfo(name)
+                info.external_attr = 0o100755 << 16
+                z.writestr(info, data)
+        log = self.write('qemu-fixture.log', 'Linux version fixture\nKernelSU initialized\nsusfs initialized\nKTOOL_INIT_OK\nKTOOL_POWEROFF\n')
+        out = self.d / 'bundle'
+        args = [sys.executable, 'scripts/verify_build_profile.py', '--profile', str(locked),
+                '--image', str(image), '--config', str(config), '--stock-config', str(config),
+                '--stock', str(stock), '--built', str(stock), '--zip', str(package),
+                '--qemu-log', str(log), '--output', str(out)]
+        result = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        report = json.loads((out / 'report.json').read_text())
+        p['_path'] = str(locked)
+        self.assertEqual(release_gate(p, report, out, 'ci-verified'), 'ci-verified')
+        image.write_bytes(raw.replace(b'build-user@build-host', b'runner@runnervm00000'))
+        bad = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(bad.returncode, 1)
+        self.assertIn('runner metadata', bad.stderr)
+
+    def test_corrupt_boot_rejected(self):
+        raw = bytearray(1024)
+        raw[56:60] = b'ARMd'
+        good = self.boot(4, raw)
+        for bad in (b'', good[:-1], good.replace(b'ARMd', b'NOPE'), self.boot(4, b'\x1f\x8bcorrupt')):
+            with self.assertRaises((ValueError, OSError, EOFError)):
+                inspect(bad)
+
+    def test_qemu_no_banner_only_or_panic_timeout_success(self):
+        good = 'Linux version fixture\nKernelSU version initialized\nsusfs initialized\nKTOOL_INIT_OK\nKTOOL_POWEROFF\n'
+        self.assertIn('PASS', check(good))
+        for bad in ('Linux version fixture', good + 'Kernel panic', good + 'WARNING: fault',
+                    good.replace('susfs initialized', ''), good.replace('KTOOL_POWEROFF', '')):
+            with self.assertRaises(ValueError):
+                check(bad)
+
+    def test_workflow_gate_order_and_no_oplus_leak(self):
+        import yaml
+        gki = yaml.safe_load((ROOT / '.github/workflows/build-gki.yml').read_text())
+        self.assertEqual(gki['jobs']['package']['needs'], ['build', 'qemu-arm64'])
+        self.assertEqual(gki['jobs']['qemu-arm64']['needs'], 'build')
+        text = (ROOT / '.github/workflows/build-gki.yml').read_text()
+        self.assertNotIn('faster-sdp', text)
+        self.assertNotIn('prepare_rom_module_exports', text)
+        op = yaml.safe_load((ROOT / '.github/workflows/build-oneplus.yml').read_text())
+        steps = op['jobs']['build']['steps']
+        self.assertTrue(any('baseline-protected' in s.get('run', '') for s in steps))
+        self.assertTrue(any('verify_build_profile.py' in s.get('run', '') for s in steps))
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

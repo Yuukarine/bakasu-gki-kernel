@@ -9,6 +9,15 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Required fixture and lint dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lz4 python3-yaml shellcheck
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/actionlint.tar.gz" https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/actionlint"
+          tar -xf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP/actionlint"
+          echo "$RUNNER_TEMP/actionlint" >> "$GITHUB_PATH"
       - name: Cache Rust ktool
         uses: Swatinem/rust-cache@v2
         with:
@@ -28,23 +37,16 @@ jobs:
           set -euo pipefail
           find scripts -name '*.sh' -print0 | xargs -0 -n1 bash -n
           find anykernel -name '*.sh' -print0 | xargs -0 -n1 sh -n
-          if command -v shellcheck >/dev/null 2>&1; then
-            find scripts -name '*.sh' -print0 | xargs -0 shellcheck -s bash
-            find anykernel -name '*.sh' -print0 | xargs -0 shellcheck -s sh
-          fi
+          find scripts -name '*.sh' -print0 | xargs -0 shellcheck -s bash
+          find anykernel -name '*.sh' -print0 | xargs -0 shellcheck -s sh
       - name: YAML syntax
         run: |
           set -euo pipefail
-          if command -v actionlint >/dev/null 2>&1; then actionlint .github/workflows/*.yml; fi
+          actionlint .github/workflows/*.yml
           python3 - <<'PY'
-          import pathlib
-          try:
-              import yaml
-          except ImportError:
-              print('PyYAML unavailable; GitHub parser remains authoritative')
-          else:
-              for p in pathlib.Path('.github/workflows').glob('*.yml'):
-                  yaml.safe_load(p.read_text()); print(f'YAML OK: {p}')
+          import pathlib, yaml
+          for p in [*pathlib.Path('.github/workflows').glob('*.yml'), *pathlib.Path('profiles').rglob('*.yaml')]:
+              yaml.safe_load(p.read_text()); print(f'YAML OK: {p}')
           PY
       - name: Fixture gates
         run: |

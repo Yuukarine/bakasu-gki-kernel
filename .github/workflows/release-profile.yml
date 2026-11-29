@@ -1,0 +1,87 @@
+name: release-profile
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: {description: Successful build-gki or build-oneplus workflow run, required: true, type: string}
+      profile:
+        description: Reviewed profile
+        type: choice
+        options: [gki/android12-5.10, gki/android13-5.15, gki/android14-6.1, gki/android15-6.6, oplus/ace3v-6.1.118]
+      channel:
+        description: Stable additionally requires pinned runtime proof for this exact Image
+        type: choice
+        default: ci-verified
+        options: [ci-verified, beta, stable]
+permissions: {contents: read, actions: read}
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    outputs:
+      sha: ${{ steps.provenance.outputs.sha }}
+    steps:
+      - name: Validate trusted workflow provenance
+        id: provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          gh run view "$RUN_ID" --json conclusion,event,workflowName,headSha > run.json
+          python3 - <<'PY'
+          import json, os, re
+          p=json.load(open('run.json'))
+          assert p['conclusion']=='success' and p['event']=='workflow_dispatch'
+          assert p['workflowName'] in ('build-gki','build-oneplus')
+          assert re.fullmatch('[0-9a-f]{40}',p['headSha'])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('sha='+p['headSha']+'\n')
+          PY
+      - uses: actions/checkout@v4
+        with: {ref: '${{ steps.provenance.outputs.sha }}'}
+      - name: Download same-run gate evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name release-evidence --dir artifacts/release-evidence
+      - uses: Swatinem/rust-cache@v2
+        with: {workspaces: tools/ktool}
+      - name: Rebuild trusted verifier
+        run: cargo build --release --locked --manifest-path tools/ktool/Cargo.toml
+      - name: Re-execute gates and classify release
+        env:
+          PROFILE_ID: ${{ inputs.profile }}
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          set -euo pipefail
+          python3 scripts/recheck_release.py --profile "profiles/$PROFILE_ID.yaml" \
+            --bundle artifacts/release-evidence --channel "$CHANNEL"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: approved-release
+          path: artifacts/release-evidence/
+          if-no-files-found: error
+  publish:
+    needs: verify
+    runs-on: ubuntu-24.04
+    environment: production
+    permissions: {contents: write}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: approved-release, path: release}
+      - name: Publish verified candidate without changing branch history
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PROFILE_ID: ${{ inputs.profile }}
+          CHANNEL: ${{ inputs.channel }}
+          RUN_ID: ${{ inputs.run_id }}
+          SOURCE_SHA: ${{ needs.verify.outputs.sha }}
+        run: |
+          set -euo pipefail
+          args=()
+          [[ "$CHANNEL" == stable ]] || args+=(--prerelease)
+          sha256sum release/kernel.zip > release/kernel.zip.sha256
+          gh release create "${PROFILE_ID//\//-}-$RUN_ID-$CHANNEL" release/kernel.zip release/kernel.zip.sha256 release/report.json \
+            --target "$SOURCE_SHA" --title "$PROFILE_ID / $CHANNEL" \
+            --notes "Five-gate qualification; workflow run $RUN_ID" "${args[@]}"
