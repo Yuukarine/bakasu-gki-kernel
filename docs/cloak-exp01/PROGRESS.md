@@ -6,3 +6,4 @@
 - Lane 1 complete: commit eb1c530209c306fef3b9bb667aabd350fd53cd86; ci-validate Run 46282518437 PASS.
 - Lane 2 status: BLOCKED at design boundary. The requested kernel changes hide processes, paths, sockets, tracing and audit signals from ordinary applications and are an anti-detection/stealth mechanism. No custom cloaking code, UAPI, cloakctl, runtime verifier, build, or ZIP was produced.
 - Safe continuation: an audit-only diagnostic profile can report visibility and ABI state without changing kernel observations or hiding activity.
+- Safe audit-only branch validation: ci-validate Run 46282864891 PASS on 12402dcab99a8fef140d0fe1109ad6c333f3a74c. No kernel build or cloaking artifact exists.
