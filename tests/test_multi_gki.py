@@ -292,9 +292,54 @@ class MultiGki(unittest.TestCase):
         candidate.write_text(candidate.read_text().replace('CONFIG_LTO_CLANG_THIN=y', '# CONFIG_LTO_CLANG_THIN is not set'))
         with self.assertRaisesRegex(ValueError, 'CONFIG_LTO_CLANG_THIN'):
             config_baseline_gate(p, candidate, baseline)
+        for flag in ('CONFIG_LTO_NONE', 'CONFIG_LTO_CLANG_FULL', 'CONFIG_LTO_UNEXPECTED',
+                     'CONFIG_BPF_STREAM_PARSER'):
+            changed = dict(rows, **{flag: 'y'})
+            candidate.write_text(''.join(k + '=' + v + '\n' for k, v in changed.items()))
+            with self.assertRaisesRegex(ValueError, 'LTO mode|struct/KMI baseline change'):
+                config_baseline_gate(p, candidate, baseline)
         baseline.write_text('tampered')
         with self.assertRaisesRegex(ValueError, 'not pinned'):
             config_baseline_gate(p, candidate, baseline)
+
+    def test_lto_replay_baseline_candidate_and_wrong_route(self):
+        from gki_profiles import config_baseline_gate
+        from normalize_aosp_lto import set_choice, verify
+        p = profile(self.aosp)
+        rows = dict(p['safety']['required'])
+        rows.update(CONFIG_CLANG_VERSION='170002', CONFIG_LLD_VERSION='170002', CONFIG_PAHOLE_VERSION='123',
+                    CONFIG_LTO_NONE='y', CONFIG_LTO_CLANG_FULL='n', CONFIG_LTO_CLANG_THIN='n')
+        original = ''.join(k + '=' + v + '\n' for k, v in rows.items())
+        baseline = self.write('replay-stock.config', original)
+        candidate = self.write('replay-candidate.config', original)
+        for path in (baseline, candidate):
+            set_choice(path, p['lto_mode'])
+            verify(path, p['lto_mode'])
+        self.assertEqual(baseline.read_bytes(), candidate.read_bytes())
+        p['abi']['config_sha256'] = sha(baseline)
+        config_baseline_gate(p, candidate, baseline)
+        for wrong in (self.op, ROOT / 'profiles/gki/android17-6.18.yaml'):
+            before = candidate.read_bytes()
+            result = subprocess.run([sys.executable, 'scripts/normalize_aosp_lto.py',
+                                     '--profile', str(wrong), '--config', str(candidate)],
+                                    cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(before, candidate.read_bytes())
+        duplicate = self.write('duplicate.config', 'CONFIG_LTO_CLANG_THIN=y\nCONFIG_LTO_CLANG_THIN=y\n')
+        with self.assertRaisesRegex(ValueError, 'duplicate config'):
+            verify(duplicate)
+
+    def test_legacy_olddefconfig_toolchain_contract(self):
+        builder = (ROOT / 'scripts/build_gki.sh').read_text()
+        workflow = (ROOT / '.github/workflows/build-gki.yml').read_text()
+        for text in (builder, workflow):
+            for command in text.splitlines():
+                if 'make -C ' in command and any(x in command for x in ('olddefconfig', 'gki_defconfig')):
+                    for arg in ('LLVM=1', 'LLVM_IAS=1', 'CC=clang', 'LD=ld.lld',
+                                'CROSS_COMPILE=aarch64-linux-gnu-', 'CROSS_COMPILE_COMPAT=arm-linux-gnueabi-'):
+                        self.assertIn(arg, command)
+        for symbol in ('CONFIG_LTO_CLANG_THIN', 'CONFIG_LTO_CLANG_FULL', 'CONFIG_BPF_STREAM_PARSER'):
+            self.assertIn(symbol, profile(self.aosp)['safety']['match_baseline'])
 
     def test_branch_kconfig_safety(self):
         p = profile(self.op)

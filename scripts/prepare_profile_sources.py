@@ -30,12 +30,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('profile')
     ap.add_argument('--env-file', required=True)
+    ap.add_argument('--enroll-pristine', action='store_true')
     ns = ap.parse_args()
     p = profile(ns.profile)
     require(p['route'] == 'aosp', 'Oplus uses the preserved build-oneplus workflow')
-    # Enrollment intentionally prepares a blocked profile so its pristine
-    # config can be generated and reviewed.  The normal build path still
-    # calls verify_profile.py --build-ready before reaching this helper.
+    require(p.get('status') != 'blocked' or ns.enroll_pristine,
+            'BLOCKED profile requires explicit pristine-only enrollment')
+    require(p.get('lto_mode') == 'thin' and
+            all(isinstance(p['compiler'].get(key), int) for key in ('clang', 'lld', 'pahole')),
+            'no qualified AOSP host toolchain/build mode')
     base = ROOT / '.tmp/multi-gki-build'
     fetch(p['source'], base / 'common')
     fetch(p['clang'], base / 'clang', p['clang']['subtree'])

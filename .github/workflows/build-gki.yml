@@ -128,15 +128,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y bc bison flex libelf-dev libssl-dev gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi
       - name: Prepare exact source and Android tools
-        run: python3 scripts/prepare_profile_sources.py "$GKI_PROFILE" --env-file "$GITHUB_ENV"
+        run: python3 scripts/prepare_profile_sources.py "$GKI_PROFILE" --env-file "$GITHUB_ENV" --enroll-pristine
       - name: Generate pristine unpatched Google gki_defconfig
         run: |
           set -euo pipefail
           test -z "$(git -C "$KERNEL_SOURCE_DIR" status --porcelain)"
           make -C "$KERNEL_SOURCE_DIR" O="$GITHUB_WORKSPACE/out-stock" LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_COMPAT=arm-linux-gnueabi- gki_defconfig
-          python3 scripts/normalize_aosp_lto.py --config out-stock/.config --mode thin
+          python3 scripts/normalize_aosp_lto.py --config out-stock/.config --profile "$GKI_PROFILE"
           make -C "$KERNEL_SOURCE_DIR" O="$GITHUB_WORKSPACE/out-stock" LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_COMPAT=arm-linux-gnueabi- LTO=thin CONFIG_LTO_NONE=n CONFIG_LTO_CLANG_FULL=n CONFIG_LTO_CLANG_THIN=y olddefconfig
-          python3 scripts/normalize_aosp_lto.py --config out-stock/.config --mode thin --check
+          python3 scripts/normalize_aosp_lto.py --config out-stock/.config --profile "$GKI_PROFILE" --check
           mkdir -p artifacts/baseline
           cp out-stock/.config artifacts/baseline/stock.config
           git -C "$KERNEL_SOURCE_DIR" rev-parse HEAD > artifacts/baseline/source-sha.txt

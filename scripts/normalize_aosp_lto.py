@@ -4,19 +4,13 @@ import argparse
 import pathlib
 import re
 import sys
+from gki_profiles import parse_config, profile, require
 
 LTO_KEYS = ("CONFIG_LTO_NONE", "CONFIG_LTO_CLANG_FULL", "CONFIG_LTO_CLANG_THIN")
 
 
 def read_values(path):
-    values = {}
-    for line in pathlib.Path(path).read_text().splitlines():
-        if line.startswith("CONFIG_") and "=" in line:
-            key, value = line.split("=", 1)
-            values[key] = value
-        elif line.startswith("# CONFIG_") and line.endswith(" is not set"):
-            values[line[2:-11]] = "n"
-    return values
+    return parse_config(path)
 
 
 def set_choice(path, mode="thin"):
@@ -56,15 +50,19 @@ def verify(path, mode="thin"):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", required=True, type=pathlib.Path)
-    parser.add_argument("--mode", default="thin")
+    parser.add_argument("--profile", required=True, type=pathlib.Path)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
+    p = profile(args.profile)
+    require(p['route'] == 'aosp' and p.get('lto_mode') == 'thin',
+            'LTO normalization requires an enrolled AOSP ThinLTO profile')
+    mode = p['lto_mode']
     if args.check:
-        verify(args.config, args.mode)
+        verify(args.config, mode)
     else:
-        set_choice(args.config, args.mode)
-        verify(args.config, args.mode)
-    print(f"AOSP LTO: PASS (mode={args.mode}, config={args.config})")
+        set_choice(args.config, mode)
+        verify(args.config, mode)
+    print(f"AOSP LTO: PASS (mode={mode}, config={args.config})")
 
 
 if __name__ == "__main__":
