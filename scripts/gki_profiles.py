@@ -49,11 +49,24 @@ def profile(path):
         require(not p.get('oplus') and not p['patches'].get('oplus'), 'Oplus patch leakage')
         require(p['safety']['required'].get('CONFIG_HZ_250') == 'y', 'AOSP HZ contract missing')
         if p['kmi'] != 'android17-6.18':
-            require(p.get('lto_mode') == 'thin', 'AOSP profile must declare lto_mode=thin')
+            require(p.get('lto_mode') == ('none' if p['kmi'] == 'android16-6.12' else 'thin'),
+                    'AOSP profile must match branch-native CRC/LTO recipe')
     else:
         require(p['oplus']['baseline_protected'] is True, 'Oplus requires baseline_protected')
         require(p['oplus']['consumer_sets'] and p['oplus']['protected_remaining'] > 0,
                 'Oplus provider/protected baseline missing')
+    if p['route'] == 'aosp' and p['kmi'] == 'android16-6.12':
+        require(p.get('crc_mode') == 'gendwarfksyms', 'native 6.12 CRC recipe missing')
+        for key, value in {'CONFIG_GENDWARFKSYMS': 'y', 'CONFIG_RUST': 'y',
+                           'CONFIG_LTO_NONE': 'y', 'CONFIG_ANDROID_BINDER_IPC_RUST': 'm',
+                           'CONFIG_ANDROID_WRAPFD': 'y', 'CONFIG_ASHMEM': 'y'}.items():
+            require(p['safety']['required'].get(key) == value, 'native CRC/Rust contract missing: ' + key)
+            if key != 'CONFIG_LTO_NONE':
+                require(key in p['safety']['match_baseline'], 'native CRC/Rust baseline equality missing: ' + key)
+        for key, url in [('rust', 'https://android.googlesource.com/platform/prebuilts/rust'),
+                         ('clang_tools', 'https://android.googlesource.com/platform/prebuilts/clang-tools')]:
+            require(p[key]['url'] == url and re.fullmatch('[0-9a-f]{40}', p[key]['commit']),
+                    'native Rust/bindgen source not pinned')
     require('CONFIG_MODULE_FORCE_LOAD' in p['safety']['forbidden'], 'force-load guard absent')
     for field in ('required', 'forbidden', 'match_baseline'):
         require(field in p['safety'], 'incomplete Kconfig safety contract')
@@ -113,9 +126,10 @@ def config_baseline_gate(p, path, baseline):
     cfg = config_gate(p, path)
     reference = parse_config(baseline)
     if p['route'] == 'aosp' and p['kmi'] != 'android17-6.18':
-        require(p.get('lto_mode') == 'thin', 'AOSP LTO mode contract missing')
-        for key, value in (("CONFIG_LTO_NONE", "n"), ("CONFIG_LTO_CLANG_FULL", "n"),
-                            ("CONFIG_LTO_CLANG_THIN", "y")):
+        from normalize_aosp_lto import choices
+        expected_mode = 'none' if p['kmi'] == 'android16-6.12' else 'thin'
+        require(p.get('lto_mode') == expected_mode, 'AOSP LTO mode contract missing')
+        for key, value in choices(expected_mode).items():
             require(reference.get(key, 'n') == value, f'baseline LTO mode mismatch: {key}')
             require(cfg.get(key, 'n') == value, f'candidate LTO mode mismatch: {key}')
         lto_keys = {key for key in set(cfg) | set(reference) if key.startswith('CONFIG_LTO')}

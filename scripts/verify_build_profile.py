@@ -62,7 +62,8 @@ def verify(ns):
             'Image/compiler banner mismatch')
     require('(build-user@build-host)' in banner, 'non-deterministic build identity')
     command(ktool, 'verify-kconfig', '--config', config, '--branch',
-            'oneplus-ogki' if p['route'] == 'oplus' else 'aosp-gki', '--fragments', ROOT / 'configs')
+            'oneplus-ogki' if p['route'] == 'oplus' else
+            'aosp-gki-gendwarf' if p['kmi'] == 'android16-6.12' else 'aosp-gki', '--fragments', ROOT / 'configs')
     result = command(ktool, 'verify-abi', stock, built)
     require(f"{p['abi']['stock_symbols']} reference symbols" in result, 'stock symbol count mismatch')
     if p['route'] == 'oplus':

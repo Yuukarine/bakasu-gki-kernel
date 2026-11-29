@@ -14,7 +14,7 @@ def main():
     p = profile(ns.profile)
     config_baseline_gate(p, ns.config, ns.stock)
     run(ROOT / 'tools/ktool/target/release/ktool', 'verify-kconfig', '--config', ns.config,
-        '--branch', 'aosp-gki', '--fragments', ROOT / 'configs')
+        '--branch', 'aosp-gki-gendwarf' if p['kmi'] == 'android16-6.12' else 'aosp-gki', '--fragments', ROOT / 'configs')
     print('PRECOMPILE KCONFIG/KMI: PASS')
 
 

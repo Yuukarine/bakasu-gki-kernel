@@ -13,28 +13,31 @@ def read_values(path):
     return parse_config(path)
 
 
+def choices(mode):
+    if mode not in ('thin', 'none'):
+        raise ValueError('unsupported AOSP LTO mode')
+    return {"CONFIG_LTO_NONE": "y" if mode == 'none' else "n",
+            "CONFIG_LTO_CLANG_FULL": "n", "CONFIG_LTO_CLANG_THIN": "y" if mode == 'thin' else "n"}
+
+
 def set_choice(path, mode="thin"):
-    if mode != "thin":
-        raise ValueError("AOSP GKI currently permits only lto_mode: thin")
+    expected = choices(mode)
     text = pathlib.Path(path).read_text()
-    text = re.sub(r"^# AOSP Kleaf lto=thin \(normalized before olddefconfig\)\n?", "", text, flags=re.MULTILINE)
+    text = re.sub(r"^# AOSP Kleaf lto=(thin|none) \(normalized before olddefconfig\)\n?", "", text, flags=re.MULTILINE)
     for key in LTO_KEYS:
-        text = re.sub(rf"^CONFIG_{key[7:]}=.*\n?", "", text, flags=re.MULTILINE)
+        text = re.sub(rf"^{key}=.*\n?", "", text, flags=re.MULTILINE)
         text = re.sub(rf"^# {key} is not set\n?", "", text, flags=re.MULTILINE)
     if text and not text.endswith("\n"):
         text += "\n"
-    text += "# AOSP Kleaf lto=thin (normalized before olddefconfig)\n"
-    text += "# CONFIG_LTO_NONE is not set\n"
-    text += "# CONFIG_LTO_CLANG_FULL is not set\n"
-    text += "CONFIG_LTO_CLANG_THIN=y\n"
+    text += f"# AOSP Kleaf lto={mode} (normalized before olddefconfig)\n"
+    text += ''.join(f'{key}=y\n' if value == 'y' else f'# {key} is not set\n'
+                    for key, value in expected.items())
     pathlib.Path(path).write_text(text)
 
 
 def verify(path, mode="thin"):
     values = read_values(path)
-    expected = {"CONFIG_LTO_NONE": "n", "CONFIG_LTO_CLANG_FULL": "n", "CONFIG_LTO_CLANG_THIN": "y"}
-    if mode != "thin":
-        raise ValueError("AOSP GKI currently permits only lto_mode: thin")
+    expected = choices(mode)
     for key, value in expected.items():
         actual = values.get(key, "n")
         if actual != value:
@@ -54,8 +57,8 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     p = profile(args.profile)
-    require(p['route'] == 'aosp' and p.get('lto_mode') == 'thin',
-            'LTO normalization requires an enrolled AOSP ThinLTO profile')
+    require(p['route'] == 'aosp' and p.get('lto_mode') in ('thin', 'none'),
+            'LTO normalization requires an enrolled AOSP build-mode profile')
     mode = p['lto_mode']
     if args.check:
         verify(args.config, mode)

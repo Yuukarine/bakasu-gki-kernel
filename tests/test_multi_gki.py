@@ -561,6 +561,51 @@ class MultiGki(unittest.TestCase):
         self.assertLess(script.index('scripts/verify_legacy_pahole.py'), script.index(' gki_defconfig'))
         self.assertIn('validate(p, json.loads(evidence.read_text()))', (ROOT / 'scripts/verify_build_profile.py').read_text())
 
+    def test_native_612_recipe_cannot_silently_use_genksyms_or_drop_rust(self):
+        from gki_profiles import config_baseline_gate
+        from normalize_aosp_lto import set_choice, verify
+        p = profile(ROOT / 'profiles/gki/android16-6.12.yaml')
+        self.assertEqual(p['lto_mode'], 'none')
+        self.assertEqual(p['crc_mode'], 'gendwarfksyms')
+        rows = dict(p['safety']['required'])
+        rows.update(CONFIG_CLANG_VERSION=str(p['compiler']['clang']),
+                    CONFIG_LLD_VERSION=str(p['compiler']['lld']),
+                    CONFIG_PAHOLE_VERSION=str(p['compiler']['pahole']))
+        candidate = self.write('native612.config', ''.join(k + '=' + v + '\n' for k, v in rows.items()))
+        set_choice(candidate, 'none')
+        verify(candidate, 'none')
+        baseline = self.write('native612-stock.config', candidate.read_text())
+        p['abi']['config_sha256'] = sha(baseline)
+        config_baseline_gate(p, candidate, baseline)
+        for name in ('CONFIG_LTO_CLANG_THIN', 'CONFIG_GENKSYMS', 'CONFIG_BPF_STREAM_PARSER'):
+            candidate.write_text(baseline.read_text().replace('# ' + name + ' is not set\n', '')
+                                 + name + '=y\n')
+            with self.assertRaises(ValueError):
+                config_baseline_gate(p, candidate, baseline)
+        for name in ('CONFIG_GENDWARFKSYMS', 'CONFIG_RUST', 'CONFIG_ANDROID_WRAPFD', 'CONFIG_ASHMEM'):
+            candidate.write_text(baseline.read_text().replace(name + '=y', '# ' + name + ' is not set'))
+            with self.assertRaises(ValueError):
+                config_baseline_gate(p, candidate, baseline)
+        from gki_profiles import parse_config
+        values = parse_config(ROOT / 'configs/bakasu_stealth.fragment')
+        values.update(parse_config(ROOT / 'configs/gki_extras.fragment'))
+        values.update(rows)
+        values.update({key: 'y' for key in ('CONFIG_DEBUG_FS', 'CONFIG_KPROBES', 'CONFIG_FTRACE',
+                                           'CONFIG_AUDIT', 'CONFIG_PRINTK')})
+        candidate.write_text(''.join(k + '=' + v + '\n' for k, v in values.items()))
+        set_choice(candidate, 'none')
+        binary = ROOT / 'tools/ktool/target/release/ktool'
+        args = [str(binary), 'verify-kconfig', '--config', str(candidate), '--branch',
+                'aosp-gki-gendwarf', '--fragments', str(ROOT / 'configs')]
+        result = subprocess.run(args, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        candidate.write_text(candidate.read_text() + 'CONFIG_GENKSYMS=y\n')
+        self.assertNotEqual(subprocess.run(args, capture_output=True).returncode, 0)
+        bad = profile(self.aosp)
+        bad['lto_mode'] = 'none'
+        with self.assertRaises(ValueError):
+            profile(self.write('bad-mode.yaml', bad))
+
     def test_workflow_gate_order_and_no_oplus_leak(self):
         import yaml
         gki = yaml.safe_load((ROOT / '.github/workflows/build-gki.yml').read_text())

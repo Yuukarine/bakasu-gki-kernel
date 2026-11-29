@@ -385,11 +385,11 @@ fn verify_kconfig(args: &[String]) -> Result<(), String> {
         i += 1;
     }
     let config = config.ok_or("missing config path")?;
-    if branch != "aosp-gki" && branch != "oneplus-ogki" {
+    if branch != "aosp-gki" && branch != "aosp-gki-gendwarf" && branch != "oneplus-ogki" {
         return Err(format!("unsupported branch: {}", branch));
     }
     let shared_path = fragments.join("bakasu_stealth.fragment");
-    let branch_path = fragments.join(if branch == "aosp-gki" {
+    let branch_path = fragments.join(if branch.starts_with("aosp-gki") {
         "gki_extras.fragment"
     } else {
         "oneplus_extras.fragment"
@@ -401,6 +401,24 @@ fn verify_kconfig(args: &[String]) -> Result<(), String> {
     for (symbol, value) in branch_cfg {
         if fragment.insert(symbol.clone(), value).is_some() {
             return Err(format!("duplicate fragment assignment: {}", symbol));
+        }
+    }
+    // Native Android16 GKI requires GENDWARFKSYMS (!LTO) for Rust exports.
+    // All existing routes retain their exact ThinLTO contract.
+    let native_dwarf = branch == "aosp-gki-gendwarf";
+    if native_dwarf {
+        for (key, value) in [
+            ("CONFIG_LTO_CLANG_THIN", "n"),
+            ("CONFIG_LTO_CLANG_FULL", "n"),
+            ("CONFIG_LTO_NONE", "y"),
+            ("CONFIG_GENDWARFKSYMS", "y"),
+            ("CONFIG_GENKSYMS", "n"),
+            ("CONFIG_RUST", "y"),
+            ("CONFIG_ANDROID_BINDER_IPC_RUST", "m"),
+            ("CONFIG_ANDROID_WRAPFD", "y"),
+            ("CONFIG_ASHMEM", "y"),
+        ] {
+            fragment.insert(key.into(), value.into());
         }
     }
     let mut required = vec![
@@ -417,7 +435,10 @@ fn verify_kconfig(args: &[String]) -> Result<(), String> {
         ("CONFIG_TMPFS_XATTR", "y"),
         ("CONFIG_SECURITY_DMESG_RESTRICT", "y"),
         ("CONFIG_LOCALVERSION", "\"\""),
-        ("CONFIG_LTO_CLANG_THIN", "y"),
+        (
+            "CONFIG_LTO_CLANG_THIN",
+            if native_dwarf { "n" } else { "y" },
+        ),
         ("CONFIG_TCP_CONG_BBR", "y"),
         ("CONFIG_DEFAULT_BBR", "y"),
         ("CONFIG_NET_SCH_FQ_CODEL", "y"),
@@ -427,11 +448,12 @@ fn verify_kconfig(args: &[String]) -> Result<(), String> {
         ("CONFIG_IP_NF_TARGET_TTL", "y"),
         ("CONFIG_IP6_NF_NAT", "y"),
     ];
-    if branch == "aosp-gki" {
+    if branch.starts_with("aosp-gki") {
         required.push(("CONFIG_HZ_250", "y"));
     }
     for (symbol, expected) in required {
         match cfg.get(symbol) {
+            None if native_dwarf && symbol == "CONFIG_LTO_CLANG_THIN" => {}
             None => {
                 return Err(format!(
                     "kconfig verification: FAIL: missing {}={}",
