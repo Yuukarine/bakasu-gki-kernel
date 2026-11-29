@@ -49,3 +49,12 @@ Ptrace Leak, BakaSU/SUSFS and AmneziaWG) separate from Kconfig fragments.
 the configuration and CRC gates pass.
 
 The image gate is `scripts/verify_image_release.sh`; it rejects `+`, `-dirty`, truncated, or mismatched releases before the ABI and AnyKernel packaging gates.
+
+## Stable Ace 3V test-05 release
+
+`v1.0.0-ace3v-6.1.118` is **only for OnePlus Ace 3V PJF110 / ColorOS 16**,
+`6.1.118-android14-11-o`. The owner confirmed 4G, calls and Wi-Fi working.
+Stock 15,615 symbols + WLAN 3,081 imports + cellular 2,642 imports / 46 modules:
+zero missing / zero CRC drift. The unchanged `ace3v-ak3-test-05.zip` has SHA256
+`77c823cffaec54f47da3a18240ac2c7a2fc2376660122d204bf53679da62f0ef`.
+See [release notes](RELEASE_NOTES.md). No other device or AOSP profile inherits this stable status.
