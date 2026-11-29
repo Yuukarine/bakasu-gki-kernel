@@ -53,8 +53,8 @@
   "abi": {
     "baseline_url": "https://raw.githubusercontent.com/Yuukarine/bakasu-gki-kernel/93ae231c3154ba234345e9eca8f2efbd0e222b0d/configs/abi/gki/android16-6.12/stock.symvers",
     "baseline_sha256": "4c65c35b9e122a7280cda4872bfa8ec24139b2bb1ffcd7e0da7d44ba94e38b9b",
-    "config_url": null,
-    "config_sha256": null,
+    "config_url": "https://raw.githubusercontent.com/Yuukarine/bakasu-gki-kernel/e031f5da3cbe85a8afd8851f1c0ac49fc93b63aa/configs/abi/gki/android16-6.12/stock.config",
+    "config_sha256": "8fb20be2fff0a3d409f6a869506f8335291e82554c138e718dc2ae14ee707d43",
     "stock_symbols": 10719,
     "provenance": {
       "source_commit": "5a9b268fa91d4a7dd6501b35be8cd969e4cff1fd",
@@ -63,6 +63,11 @@
       "derived_symvers_sha256": "4c65c35b9e122a7280cda4872bfa8ec24139b2bb1ffcd7e0da7d44ba94e38b9b",
       "symbols": 10719,
       "method": "Defined elf_symbol records and their explicit crc fields; no candidate inputs"
+    },
+    "config_provenance": {
+      "run": 46221960719,
+      "head_sha": "95ec5d917b4c97be63fa3f18def20fc9ee6378b2",
+      "method": "make gki_defconfig on pristine pinned Google common and pinned Android toolchain; no candidate inputs"
     }
   },
   "safety": {
