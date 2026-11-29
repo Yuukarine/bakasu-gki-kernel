@@ -224,15 +224,15 @@ OTA tự động hợp lệ trong phiên này, nên 12/12R vẫn **BLOCKED (manu
 
 ## Cuối đợt staging này
 
-Validation cuối sau thay đổi guard/drop-in sẽ chạy trên commit mới; không dùng kết quả
+Validation cuối guard/drop-in đã PASS trên commit `ba778689d892156c7a9e3a453d3d561ba97af0cd`; không dùng kết quả
 CI của parent để giả mạo một Run 6.18. Mọi blocker còn lại đã được xử lý thành một
 trạng thái có thể tái lập: 6.18 reject evidence + no-log audit, 4K guard regression,
 và Oplus offline enrollment path.
 
 ### Validation cuối thực tế
 
-Commit `b6a20ca9cc4f81aa916a77b45ca5f43ec26fa84e` đã PASS:
-- `ci-validate` Run **46275687474** — completed/success.
+Commit `ba778689d892156c7a9e3a453d3d561ba97af0cd` đã PASS:
+- `ci-validate` Run **46275969803** — completed/success.
 - `qualify-pixel-consumers` Run **46275687419** — completed/success.
 
-Cả hai chạy trên cùng commit này; không release/tag/main merge.
+ci-validate chạy trên commit này; Pixel qualification Run **46275687419** vẫn là workflow thành công của commit parent b6 với đúng artifact parent, không có thay đổi kernel giữa hai commit; không release/tag/main merge.

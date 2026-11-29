@@ -157,6 +157,6 @@ Temporary firmware/source trees are removed after checks; only sim_baseline/sim_
 remain. No main/tag/release/adb/fastboot operation.
 ALL_REMAINING_BLOCKERS_PROCESSED
 
-Validation cuối trên `b6a20ca9cc4f81aa916a77b45ca5f43ec26fa84e`: ci-validate
-46275687474 PASS; qualify-pixel-consumers 46275687419 PASS. Working tree sạch,
+Validation cuối trên `ba778689d892156c7a9e3a453d3d561ba97af0cd`: ci-validate
+46275969803 PASS; qualify-pixel-consumers 46275687419 PASS trên parent b6 (không đổi kernel artifact). Working tree sạch,
 main cd676aa và tag object e02fe2a1 nguyên vẹn, test-05 SHA256 giữ nguyên.
