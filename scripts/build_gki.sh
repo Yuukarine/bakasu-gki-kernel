@@ -11,6 +11,11 @@ source_epoch=$(git -C "$src" show -s --format=%ct HEAD)
 KBUILD_BUILD_TIMESTAMP=$(LC_ALL=C date -u -d "@$source_epoch" '+%a %b %e %T UTC %Y')
 export KBUILD_BUILD_TIMESTAMP
 mkdir -p "$out"
+# Native 5.10 predates PAHOLE_VERSION; verify the pinned host binary itself.
+if [[ $(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["kmi"])' "$profile") == android12-5.10 ]]; then
+  python3 scripts/verify_legacy_pahole.py --profile "$profile" --binary "${PAHOLE:?pinned PAHOLE required}" \
+    --source "$src" --output artifacts/gki-inputs/pahole.json
+fi
 make -C "$src" O="$PWD/$out" LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_COMPAT=arm-linux-gnueabi- gki_defconfig
 "$src/scripts/kconfig/merge_config.sh" -m -O "$out" "$out/.config" configs/bakasu_stealth.fragment configs/gki_extras.fragment configs/qemu_arm64.fragment
 # Explicit suffix is derived from the locked profile, not the runner's Git tree.

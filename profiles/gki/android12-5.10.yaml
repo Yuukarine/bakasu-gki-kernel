@@ -33,7 +33,9 @@
     "pahole": 119,
     "clang_text": "12.0.5",
     "lld_text": "12.0.5",
-    "pahole_text": "v1.19"
+    "pahole_text": "v1.19",
+    "pahole_sha256": "582dd3fad0e1b3d90c2b44eca7eccdd794cafa71e870b6bfa2438eaf71df19df",
+    "native_kconfig_sha256": "858d532ce782f009c912ff585bc7ea7d2a2851c4c1ec500eb921ccc70706f3cb"
   },
   "patches": {
     "oplus": false,

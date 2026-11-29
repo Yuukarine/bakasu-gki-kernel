@@ -521,6 +521,46 @@ class MultiGki(unittest.TestCase):
         self.assertIn('SUSFS_RUNTIME_FAIL', r.stdout)
         self.assertNotIn('SUSFS_RUNTIME_PASS', r.stdout)
 
+    def test_legacy_pahole_capability_and_modern_config_remain_strict(self):
+        from verify_legacy_pahole import validate
+        legacy = profile(ROOT / 'profiles/gki/android12-5.10.yaml')
+        for path in (ROOT / 'profiles/gki').glob('*.yaml'):
+            p = profile(path)
+            if p['kmi'] == 'android17-6.18':
+                continue
+            values = dict(p['safety']['required'])
+            values.update(CONFIG_CLANG_VERSION=str(p['compiler']['clang']),
+                          CONFIG_LLD_VERSION=str(p['compiler']['lld']))
+            cfg = self.write('legacy-config', ''.join(k + '=' + v + '\n' for k, v in values.items()))
+            if p['kmi'] == 'android12-5.10':
+                config_gate(p, cfg)
+            else:
+                with self.assertRaisesRegex(ValueError, 'CONFIG_PAHOLE_VERSION'):
+                    config_gate(p, cfg)
+                cfg.write_text(cfg.read_text() + 'CONFIG_PAHOLE_VERSION=' + str(p['compiler']['pahole']) + '\n')
+                config_gate(p, cfg)
+        evidence = dict(source_commit=legacy['source']['commit'], tools_commit=legacy['build_tools']['commit'],
+                        native_config_symbol=False, binary_sha256=legacy['compiler']['pahole_sha256'],
+                        native_kconfig_sha256=legacy['compiler']['native_kconfig_sha256'],
+                        command=dict(argv=['pahole', '--version'], exit=0, stdout='v1.19\n', stderr=''))
+        validate(legacy, evidence)
+        for key, value in [('binary_sha256', 'bad'), ('source_commit', 'bad'),
+                           ('native_config_symbol', True), ('native_kconfig_sha256', 'bad')]:
+            bad = copy.deepcopy(evidence)
+            bad[key] = value
+            with self.assertRaises(ValueError):
+                validate(legacy, bad)
+        for key, value in [('stdout', 'v1.23\n'), ('exit', 1), ('argv', ['echo', 'v1.19'])]:
+            bad = copy.deepcopy(evidence)
+            bad['command'][key] = value
+            with self.assertRaises(ValueError):
+                validate(legacy, bad)
+        with self.assertRaisesRegex(ValueError, '5.10-only'):
+            validate(profile(self.aosp), evidence)
+        script = (ROOT / 'scripts/build_gki.sh').read_text()
+        self.assertLess(script.index('scripts/verify_legacy_pahole.py'), script.index(' gki_defconfig'))
+        self.assertIn('validate(p, json.loads(evidence.read_text()))', (ROOT / 'scripts/verify_build_profile.py').read_text())
+
     def test_workflow_gate_order_and_no_oplus_leak(self):
         import yaml
         gki = yaml.safe_load((ROOT / '.github/workflows/build-gki.yml').read_text())

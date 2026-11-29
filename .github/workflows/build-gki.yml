@@ -108,6 +108,7 @@ jobs:
             --image artifacts/gki-inputs/Image --config artifacts/gki-inputs/kernel.config \
             --stock artifacts/gki-inputs/stock.symvers --stock-config artifacts/gki-inputs/stock.config \
             --built artifacts/gki-inputs/built.symvers --qemu-log artifacts/qemu.log \
+            --toolchain-evidence artifacts/gki-inputs/pahole.json \
             --zip artifacts/package/gki-candidate.zip --output artifacts/release-evidence
           python3 scripts/verify_profile.py "$GKI_PROFILE" --channel ci-verified \
             --report artifacts/release-evidence/report.json --bundle artifacts/release-evidence

@@ -50,6 +50,11 @@ def verify(ns):
     require(end > start, 'IKCONFIG end marker missing')
     require(gzip.decompress(data[start + 8:end]) == config.read_bytes(), 'Image/config mismatch')
     config_baseline_gate(p, config, stock_config)
+    if p['route'] == 'aosp' and p['kmi'] == 'android12-5.10':
+        from verify_legacy_pahole import validate
+        require(ns.toolchain_evidence, 'legacy actual pahole evidence required')
+        evidence = copy(ns.toolchain_evidence, 'pahole.json')
+        validate(p, json.loads(evidence.read_text()))
     ktool = pathlib.Path(ns.ktool).resolve()
     banner = command(ktool, 'inspect-image', image, '--expected-uts', p['release'],
                      '--expected-timestamp', p['source']['timestamp'])
@@ -115,7 +120,7 @@ if __name__ == '__main__':
     for name in ('profile', 'image', 'config', 'stock', 'stock-config', 'built', 'zip', 'output'):
         ap.add_argument('--' + name, required=True)
     ap.add_argument('--ktool', default=str(ROOT / 'tools/ktool/target/release/ktool'))
-    for name in ('qemu-log', 'protected', 'baseline-protected', 'integration-log'):
+    for name in ('qemu-log', 'protected', 'baseline-protected', 'integration-log', 'toolchain-evidence'):
         ap.add_argument('--' + name)
     try:
         verify(ap.parse_args())

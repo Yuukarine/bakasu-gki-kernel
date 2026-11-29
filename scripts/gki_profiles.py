@@ -98,9 +98,11 @@ def config_gate(p, path):
         require(cfg.get(key) == value, f'{key}: expected={value} actual={cfg.get(key)}')
     for key in p['safety']['forbidden']:
         require(cfg.get(key, 'n') == 'n', f'forbidden KMI flag {key}={cfg.get(key)}')
-    for key, value in (('CONFIG_CLANG_VERSION', p['compiler']['clang']),
-                       ('CONFIG_LLD_VERSION', p['compiler']['lld']),
-                       ('CONFIG_PAHOLE_VERSION', p['compiler']['pahole'])):
+    versions = [('CONFIG_CLANG_VERSION', p['compiler']['clang']),
+                ('CONFIG_LLD_VERSION', p['compiler']['lld'])]
+    if not (p['route'] == 'aosp' and p['kmi'] == 'android12-5.10'):
+        versions.append(('CONFIG_PAHOLE_VERSION', p['compiler']['pahole']))
+    for key, value in versions:
         require(cfg.get(key) == str(value), f'toolchain mismatch: {key} expected {value}')
     return cfg
 
