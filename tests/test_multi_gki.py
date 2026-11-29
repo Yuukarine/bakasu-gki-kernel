@@ -264,11 +264,37 @@ class MultiGki(unittest.TestCase):
         config_baseline_gate(p, cfg, baseline)
         baseline.write_text(baseline.read_text().replace('CONFIG_LTO_CLANG_THIN=y', '# CONFIG_LTO_CLANG_THIN is not set'))
         p['abi']['config_sha256'] = sha(baseline)
-        with self.assertRaisesRegex(ValueError, 'struct/KMI baseline change'):
+        with self.assertRaisesRegex(ValueError, 'baseline LTO mode mismatch'):
             config_baseline_gate(p, cfg, baseline)
+
+    def test_aosp_lto_mode_normalization_and_negative_replay(self):
+        from normalize_aosp_lto import set_choice, verify
+        config = self.write('lto.config', '# CONFIG_LTO_NONE is not set\nCONFIG_LTO_CLANG_THIN=y\n')
+        set_choice(config)
+        self.assertEqual(verify(config)['CONFIG_LTO_CLANG_THIN'], 'y')
+        before = config.read_text()
+        set_choice(config)
+        self.assertEqual(config.read_text(), before)
+        config.write_text('CONFIG_LTO_NONE=y\n# CONFIG_LTO_CLANG_THIN is not set\n')
+        with self.assertRaisesRegex(ValueError, 'CONFIG_LTO_NONE'):
+            verify(config)
+
+    def test_lto_and_struct_mutations_remain_hard_fail(self):
+        from gki_profiles import config_baseline_gate
+        p = profile(self.aosp)
+        rows = dict(p['safety']['required'])
+        rows.update(CONFIG_CLANG_VERSION='170002', CONFIG_LLD_VERSION='170002', CONFIG_PAHOLE_VERSION='123',
+                    CONFIG_LTO_NONE='n', CONFIG_LTO_CLANG_FULL='n')
+        candidate = self.write('candidate-lto.config', ''.join(k + '=' + v + '\n' for k, v in rows.items()))
+        baseline = self.write('baseline-lto.config', candidate.read_text())
+        p['abi']['config_sha256'] = sha(baseline)
+        config_baseline_gate(p, candidate, baseline)
+        candidate.write_text(candidate.read_text().replace('CONFIG_LTO_CLANG_THIN=y', '# CONFIG_LTO_CLANG_THIN is not set'))
+        with self.assertRaisesRegex(ValueError, 'CONFIG_LTO_CLANG_THIN'):
+            config_baseline_gate(p, candidate, baseline)
         baseline.write_text('tampered')
         with self.assertRaisesRegex(ValueError, 'not pinned'):
-            config_baseline_gate(p, cfg, baseline)
+            config_baseline_gate(p, candidate, baseline)
 
     def test_branch_kconfig_safety(self):
         p = profile(self.op)

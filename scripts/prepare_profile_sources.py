@@ -45,7 +45,7 @@ def main():
     require('LLD ' + p['compiler']['lld_text'] in run(clang / 'ld.lld', '--version'), 'wrong LLD version')
     require(run(tools / 'pahole', '--version').strip() == p['compiler']['pahole_text'], 'wrong pahole version')
     values = dict(LD_LIBRARY_PATH=os.environ['LD_LIBRARY_PATH'], PATH=f"{clang}:{tools}:{os.environ['PATH']}", PAHOLE=str(tools / 'pahole'),
-                  ARCH='arm64', LLVM='1', HOSTCC='clang', HOSTCXX='clang++',
+                  ARCH='arm64', LLVM='1', LLVM_IAS='1', CC='clang', LD='ld.lld', HOSTCC='clang', HOSTCXX='clang++',
                   KERNEL_SOURCE_DIR=str(base / 'common'), KERNEL_OUT='out')
     pathlib.Path(ns.env_file).open('a').write(''.join(f'{key}={value}\n' for key, value in values.items()))
     print('PROFILE SOURCES: PASS (immutable common, Clang/LLD, pahole)')

@@ -120,5 +120,6 @@
   "status": "blocked",
   "blockers": [
     "PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN"
-  ]
+  ],
+  "lto_mode": "thin"
 }

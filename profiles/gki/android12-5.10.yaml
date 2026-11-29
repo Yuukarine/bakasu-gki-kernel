@@ -120,5 +120,6 @@
   },
   "blockers": [
     "PRECOMPILE KCONFIG/KMI: FAIL: CONFIG_LTO_CLANG_THIN: expected=y actual=None"
-  ]
+  ],
+  "lto_mode": "thin"
 }

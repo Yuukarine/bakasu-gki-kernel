@@ -48,6 +48,8 @@ def profile(path):
         require(p['source']['url'] == 'https://android.googlesource.com/kernel/common', 'AOSP must use Google common')
         require(not p.get('oplus') and not p['patches'].get('oplus'), 'Oplus patch leakage')
         require(p['safety']['required'].get('CONFIG_HZ_250') == 'y', 'AOSP HZ contract missing')
+        if p['kmi'] != 'android17-6.18':
+            require(p.get('lto_mode') == 'thin', 'AOSP profile must declare lto_mode=thin')
     else:
         require(p['oplus']['baseline_protected'] is True, 'Oplus requires baseline_protected')
         require(p['oplus']['consumer_sets'] and p['oplus']['protected_remaining'] > 0,
@@ -108,6 +110,15 @@ def config_baseline_gate(p, path, baseline):
     require(sha(baseline) == p['abi']['config_sha256'], 'baseline config not pinned')
     cfg = config_gate(p, path)
     reference = parse_config(baseline)
+    if p['route'] == 'aosp' and p['kmi'] != 'android17-6.18':
+        require(p.get('lto_mode') == 'thin', 'AOSP LTO mode contract missing')
+        for key, value in (("CONFIG_LTO_NONE", "n"), ("CONFIG_LTO_CLANG_FULL", "n"),
+                            ("CONFIG_LTO_CLANG_THIN", "y")):
+            require(reference.get(key, 'n') == value, f'baseline LTO mode mismatch: {key}')
+            require(cfg.get(key, 'n') == value, f'candidate LTO mode mismatch: {key}')
+        lto_keys = {key for key in set(cfg) | set(reference) if key.startswith('CONFIG_LTO')}
+        for key in sorted(lto_keys):
+            require(cfg.get(key, 'n') == reference.get(key, 'n'), 'struct/KMI baseline change: ' + key)
     for key in p['safety']['match_baseline']:
         require(cfg.get(key, 'n') == reference.get(key, 'n'), 'struct/KMI baseline change: ' + key)
     return cfg
