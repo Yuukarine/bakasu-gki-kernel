@@ -149,8 +149,12 @@ jobs:
       - name: Preserve verified ROM rfkill and TIPC loading with the custom kernel key
         if: ${{ matrix.stock_uname == '6.1.118-android14-11-o-gac2e718ebee6' && (!inputs.target_stock_uname || matrix.stock_uname == inputs.target_stock_uname) }}
         run: |
-          python3 scripts/prepare_rom_module_exports.py --source .tmp/kernel_src/kernel_platform/common --exports configs/abi/ace3v-cn01-16.0.3.500/exports.tsv
-          python3 scripts/prepare_rom_module_exports.py --check-only --source .tmp/kernel_src/kernel_platform/common --exports configs/abi/ace3v-cn01-16.0.3.500/exports.tsv
+          set -euo pipefail
+          source=.tmp/kernel_src/kernel_platform/common
+          baseline="$RUNNER_TEMP/pristine-protected-exports.txt"
+          git -C "$source" show HEAD:android/abi_gki_protected_exports_aarch64 > "$baseline"
+          python3 scripts/prepare_rom_module_exports.py --source "$source" --exports configs/abi/ace3v-cn01-16.0.3.500/exports.tsv --baseline-protected "$baseline"
+          python3 scripts/prepare_rom_module_exports.py --check-only --source "$source" --exports configs/abi/ace3v-cn01-16.0.3.500/exports.tsv --baseline-protected "$baseline"
       - name: Apply declared patch sources after stock baseline resolution
         if: ${{ !inputs.target_stock_uname || matrix.stock_uname == inputs.target_stock_uname }}
         env:

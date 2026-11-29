@@ -474,3 +474,5 @@ Linux version 6.1.118-android14-11-o-gac2e718ebee6 (build-user@build-host) (Andr
 - Four native transaction roles reopened under artifacts/test05-transaction.
   Same TIPC contract probe BASELINE exit1 / MODIFIED exit0 / ROLLBACK exit1;
   original hashes restored; diff reconstructs changed policy. git status clean.
+## Overnight research completed on isolated branch
+Research based f26f3f4 on research/stealth-overnight; see docs/overnight-research/FINAL_MORNING_REPORT.md and PROGRESS.md (Phase1..5 DONE; ALL_PHASES_COMPLETE). Pristine protected-export baseline gate + negative fixtures only; no kernel/config/AK3/source-pin changes. Rust12/12,ShellCheck/actionlint,YAML,11shellfixturesPASS. Rechecked real test05 stock15615/WLAN3081/consumer2642(46):0missing/CRCdrift; protected330 input byte-identical. Garuda6 mapping and PJF110 L1 restoration remain unproven, no bypass success claimed.18 clones cleaned; original30 local-build/baseline file hashes preserved; no device commands or production workflows. Main5d66260 unchanged; local research branch only.

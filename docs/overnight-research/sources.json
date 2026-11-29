@@ -1,0 +1,347 @@
+{
+  "observed_utc": "2026-11-28T15:51:16.650031+00:00",
+  "repositories": [
+    {
+      "name": "huangdihd",
+      "url": "https://github.com/huangdihd/OnePlus_BakaSU_SUSFS.git",
+      "exit": 0,
+      "sha": "4cdf2311bc02555da0898a7de187cd63e239ff12",
+      "branch": "main",
+      "date": "2026-11-12T12:39:14+08:00"
+    },
+    {
+      "name": "bouteille",
+      "url": "https://github.com/Bouteillepleine/OnePlus-BakaSu_NMS.git",
+      "exit": 0,
+      "sha": "b33a6ce4b0eda13301b2f5ee499810fff719af04",
+      "branch": "master",
+      "date": "2026-11-27T22:49:54+02:00"
+    },
+    {
+      "name": "wild-oneplus",
+      "url": "https://github.com/WildKernels/OnePlus_KernelSU_SUSFS.git",
+      "exit": 0,
+      "sha": "34eae44087999a2d5d1371b3fb1551fad711d32b",
+      "branch": "main",
+      "date": "2026-11-22T23:36:08+05:30"
+    },
+    {
+      "name": "kernelsu",
+      "url": "https://github.com/tiann/KernelSU.git",
+      "exit": 0,
+      "sha": "339c2ac700e71ed2f33067dab137fc5a74b56725",
+      "branch": "main",
+      "date": "2026-11-28T21:50:58+08:00"
+    },
+    {
+      "name": "kernelsu-next",
+      "url": "https://github.com/KernelSU-Next/KernelSU-Next.git",
+      "exit": 0,
+      "sha": "448405a12cf4a9c555b6186a9a29bb74b0005c9a",
+      "branch": "dev",
+      "date": "2026-11-28T09:46:02-05:00"
+    },
+    {
+      "name": "bakasu",
+      "url": "https://github.com/Baka-SU/BakaSU.git",
+      "exit": 0,
+      "sha": "99ff0a27ca5477180da6d70e7387b91b0a9aa5b7",
+      "branch": "main",
+      "date": "2026-11-28T14:27:47+08:00"
+    },
+    {
+      "name": "sukisu-ultra",
+      "url": "https://github.com/SukiSU-Ultra/SukiSU-Ultra.git",
+      "exit": 0,
+      "sha": "1439545f12bffe0263690ba862139b70ee5f20cf",
+      "branch": "main",
+      "date": "2026-11-17T14:17:27+08:00"
+    },
+    {
+      "name": "resukisu",
+      "url": "https://github.com/ReSukiSU/ReSukiSU.git",
+      "exit": 0,
+      "sha": "99ff0a27ca5477180da6d70e7387b91b0a9aa5b7",
+      "branch": "main",
+      "date": "2026-11-28T14:27:47+08:00"
+    },
+    {
+      "name": "susfs",
+      "url": "https://gitlab.com/simonpunk/susfs4ksu.git",
+      "exit": 0,
+      "sha": "a5baf90df53511ea60629f079e328fa05e1f2a38",
+      "branch": "gki-android14-6.1",
+      "date": "2026-11-28T23:27:13+08:00"
+    },
+    {
+      "name": "anykernel",
+      "url": "https://github.com/osm0sis/AnyKernel3.git",
+      "exit": 0,
+      "sha": "41f04bdb4ee30a44e429c2c1131d5e8bb32b15f1",
+      "branch": "master",
+      "date": "2026-10-27T12:17:42-03:00"
+    },
+    {
+      "name": "garuda",
+      "url": "https://github.com/kikyps/GarudaDefender",
+      "error": "size >150MB: metadata only to conserve disk",
+      "metadata": {
+        "default_branch": "main",
+        "html_url": "https://github.com/kikyps/GarudaDefender",
+        "size": 906621
+      }
+    },
+    {
+      "name": "duck",
+      "url": "https://github.com/eltavine/Duck-Detector-Refactoring.git",
+      "exit": 0,
+      "sha": "e246cb67c2b8dfb2dde0cbc514f6fde92067612c",
+      "branch": "main",
+      "date": "2026-11-28T22:16:06+08:00"
+    },
+    {
+      "name": "native-detector",
+      "url": "https://github.com/reveny/Android-Native-Root-Detector.git",
+      "exit": 0,
+      "sha": "7eb21276bd5da4573b6fb2b1356b513bf1068ea7",
+      "branch": "main",
+      "date": "2026-04-11T23:13:50+02:00"
+    },
+    {
+      "name": "trickystore",
+      "url": "https://github.com/5ec1cff/TrickyStore.git",
+      "exit": 0,
+      "sha": "55d65f305e04110b87210d86cc12b64a1b7e151d",
+      "branch": "release",
+      "date": "2025-11-30T21:05:25+08:00"
+    },
+    {
+      "name": "teesimulator",
+      "url": "https://github.com/JingMatrix/TEESimulator.git",
+      "exit": 0,
+      "sha": "06f9f2ee11b86c5144a1f345f70f8fb23cae4493",
+      "branch": "dev",
+      "date": "2026-10-23T18:59:51+02:00"
+    },
+    {
+      "name": "hma-uid",
+      "url": "https://github.com/qq2070006042-create/hma-oss-uid.git",
+      "exit": 0,
+      "sha": "853aeac70f322d17bdcd6ff01d39a83c524dd109",
+      "branch": "main",
+      "date": "2026-10-19T01:44:52+08:00"
+    },
+    {
+      "name": "rezygisk",
+      "url": "https://github.com/PerformanC/ReZygisk.git",
+      "exit": 0,
+      "sha": "bfa54ef5bb55a3dfd43c6309db950ef1327a6553",
+      "branch": "main",
+      "date": "2026-11-21T12:15:02-03:00"
+    },
+    {
+      "name": "zygisk",
+      "url": "https://github.com/Dr-TSNG/ZygiskNext.git",
+      "exit": 0,
+      "sha": "a638ed1d6a60f8cd732b07223a95fcadf7ec09f2",
+      "branch": "main",
+      "date": "2026-11-09T00:45:24+08:00"
+    },
+    {
+      "name": "vector",
+      "url": "https://github.com/JingMatrix/Vector.git",
+      "exit": 0,
+      "sha": "6f6b976e3315c158d501f743c3c609e80cae7ec8",
+      "branch": "master",
+      "date": "2026-11-15T10:38:00+01:00"
+    }
+  ],
+  "latest_release_responses": [
+    {
+      "repo": "tiann/KernelSU",
+      "exit": 0,
+      "release": {
+        "html_url": "https://github.com/tiann/KernelSU/releases/tag/v3.3.1",
+        "published_at": "2026-10-12T22:52:06Z",
+        "tag_name": "v3.3.1"
+      }
+    },
+    {
+      "repo": "KernelSU-Next/KernelSU-Next",
+      "exit": 0,
+      "release": {
+        "html_url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/tag/v3.4.2",
+        "published_at": "2026-10-13T22:00:10Z",
+        "tag_name": "v3.4.2"
+      }
+    },
+    {
+      "repo": "Baka-SU/BakaSU",
+      "exit": 1,
+      "release": "gh: Not Found (HTTP 404)"
+    },
+    {
+      "repo": "SukiSU-Ultra/SukiSU-Ultra",
+      "exit": 0,
+      "release": {
+        "html_url": "https://github.com/SukiSU-Nova/SukiSU-Nova/releases/tag/v3.0.0",
+        "published_at": "2026-11-15T17:07:46Z",
+        "tag_name": "v3.0.0"
+      }
+    },
+    {
+      "repo": "ReSukiSU/ReSukiSU",
+      "exit": 1,
+      "release": "gh: Not Found (HTTP 404)"
+    }
+  ],
+  "web_sources": [
+    {
+      "id": "android-kmi",
+      "url": "https://source.android.com/docs/core/architecture/kernel/stable-kmi",
+      "final_url": "https://source.android.com/docs/core/architecture/kernel/stable-kmi",
+      "status": 200,
+      "bytes": 189761,
+      "sha256": "360392e7225e3e4623a62370c15690f2f4ca781a83e53af33759fdc3c7456efb",
+      "title": [
+        "Maintain a stable kernel module interface &nbsp;|&nbsp; Android OS core topics &nbsp;|&nbsp; Android Open Source Project"
+      ]
+    },
+    {
+      "id": "android-boot-v4",
+      "url": "https://source.android.com/docs/core/architecture/partitions/boot-image-header",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "android-verifiedboot",
+      "url": "https://source.android.com/docs/security/features/verifiedboot/boot-flow",
+      "final_url": "https://source.android.com/docs/security/features/verifiedboot/boot-flow",
+      "status": 200,
+      "bytes": 165182,
+      "sha256": "be81d013fbace184f3f9d1d06362c6b69821fbea41594df2a7dbc2643381180c",
+      "title": [
+        "Boot flow &nbsp;|&nbsp; Security &nbsp;|&nbsp; Android Open Source Project"
+      ]
+    },
+    {
+      "id": "android-attestation",
+      "url": "https://source.android.com/docs/security/features/keystore/attestation",
+      "final_url": "https://source.android.com/docs/security/features/keystore/attestation",
+      "status": 200,
+      "bytes": 248091,
+      "sha256": "021b1aa9c6b21d2f6a48b4b44c94456299193036c84d8713b53bed5e17564395",
+      "title": [
+        "Key and ID attestation &nbsp;|&nbsp; Security &nbsp;|&nbsp; Android Open Source Project"
+      ]
+    },
+    {
+      "id": "android-keymint",
+      "url": "https://source.android.com/docs/security/features/keystore",
+      "final_url": "https://source.android.com/docs/security/features/keystore",
+      "status": 200,
+      "bytes": 174386,
+      "sha256": "234d248212c430a5f2912c13b1d8dbd682af20d234815747f6b386a3e77708bd",
+      "title": [
+        "Hardware-backed Keystore &nbsp;|&nbsp; Security &nbsp;|&nbsp; Android Open Source Project"
+      ]
+    },
+    {
+      "id": "google-widevine",
+      "url": "https://developers.google.com/widevine/drm/overview",
+      "final_url": "https://developers.google.com/widevine/drm/overview",
+      "status": 200,
+      "bytes": 77881,
+      "sha256": "d7630c2bfa06155072bf67355def386dec43fe63e7cffc4815cdededfd419495",
+      "title": [
+        "Widevine &nbsp;|&nbsp; Google for Developers"
+      ]
+    },
+    {
+      "id": "play-integrity",
+      "url": "https://developer.android.com/google/play/integrity/verdicts",
+      "final_url": "https://developer.android.com/google/play/integrity/verdicts",
+      "status": 200,
+      "bytes": 359508,
+      "sha256": "cdf36bc7079b1138474558fcab6516dfbd3c48f4af160ded5511f54932ce9fc4",
+      "title": [
+        "Integrity verdicts &nbsp;|&nbsp; Play Integrity &nbsp;|&nbsp; Android Developers"
+      ]
+    },
+    {
+      "id": "linux-taint",
+      "url": "https://docs.kernel.org/admin-guide/tainted-kernels.html",
+      "final_url": "https://docs.kernel.org/admin-guide/tainted-kernels.html",
+      "status": 200,
+      "bytes": 26941,
+      "sha256": "6a43e6619d232ceb882ebb000a65fafe16762ae47e95fdaef4e4a7c212bfac73",
+      "title": [
+        "Tainted kernels &#8212; The Linux Kernel  documentation"
+      ]
+    },
+    {
+      "id": "xda-oneplus-l1",
+      "url": "https://xdaforums.com/t/guide-set-up-netflix-on-a-rooted-android-device-with-widevine-l1.4716161/",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "ddg-oplus",
+      "url": "https://html.duckduckgo.com/html/?q=OnePlus+Realme+bootloader+unlock+Widevine+L1+TEE+broken",
+      "final_url": "https://html.duckduckgo.com/html/?q=OnePlus+Realme+bootloader+unlock+Widevine+L1+TEE+broken",
+      "status": 202,
+      "bytes": 15178,
+      "sha256": "5430b1d89a1b5a3e586e1911a9fca5d4fb0d786fb84f2a296567081cfb359902",
+      "title": [
+        "\n        DuckDuckGo\n    "
+      ]
+    },
+    {
+      "id": "ddg-vivo",
+      "url": "https://html.duckduckgo.com/html/?q=Vivo+OriginOS+bootloader+unlock+Widevine+L1+TEE",
+      "final_url": "https://html.duckduckgo.com/html/?q=Vivo+OriginOS+bootloader+unlock+Widevine+L1+TEE",
+      "status": 202,
+      "bytes": 15150,
+      "sha256": "a7849b886c1bc598a3a9dec928b5e7f419a0ecf4421c075fd56f17473d527b0b",
+      "title": [
+        "\n        DuckDuckGo\n    "
+      ]
+    },
+    {
+      "id": "ddg-garuda",
+      "url": "https://html.duckduckgo.com/html/?q=Garuda+Defender+%22Hiding+module%22",
+      "final_url": "https://html.duckduckgo.com/html/?q=Garuda+Defender+%22Hiding+module%22",
+      "status": 202,
+      "bytes": 15144,
+      "sha256": "1e4bdb5c2714a89e5569ec9416c7e8262b83033d4c4ad6fd67f8716009f23ccd",
+      "title": [
+        "\n        DuckDuckGo\n    "
+      ]
+    }
+  ],
+  "corrected_boot_source": {
+    "original_error": "404 wrong partitions path",
+    "corrected": "https://source.android.com/docs/core/architecture/bootloader/boot-image-header",
+    "status": 200
+  },
+  "limits": [
+    "autoskills/findskills executables missing; local skills used",
+    "DuckDuckGo HTTP202 bot challenge, not search results",
+    "XDA403, not evidence read",
+    "Garuda repository is APK/README/images, not detector implementation source; metadata only for906MB repo",
+    "Native Detector native implementation not present in public checkout",
+    "Telegram is community evidence, not authenticated device measurement"
+  ],
+  "drm_sources": [
+    {
+      "id": "android-drm",
+      "url": "https://source.android.com/docs/core/media/drm",
+      "status": 200,
+      "bytes": 202515
+    },
+    {
+      "id": "android-mediadrm",
+      "url": "https://developer.android.com/reference/android/media/MediaDrm",
+      "status": 200,
+      "bytes": 2424955
+    }
+  ]
+}
