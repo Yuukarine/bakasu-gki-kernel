@@ -422,8 +422,8 @@ class MultiGki(unittest.TestCase):
         payloads = {'raw': bytes(raw), 'gzip': gzip.compress(raw)}
         for flag in ('-z', '-l'):
             r = subprocess.run(['lz4', flag, '-c'], input=raw, capture_output=True, check=True)
-            payloads['lz4' + flag] = r.stdout
-        for vendor, kmi in itertools.product(('Xiaomi', 'RedMagic', 'Lenovo', 'OnePlus', 'Realme', 'OPPO'), KMIS):
+            payloads['lz4' if flag == '-z' else 'lz4-legacy'] = r.stdout
+        for vendor, kmi in itertools.product(('Xiaomi', 'RedMagic', 'Lenovo', 'Nothing', 'Motorola', 'Sony', 'ASUS', 'Vivo', 'iQOO', 'Pixel', 'OnePlus', 'Realme', 'OPPO'), KMIS):
             for version in (3, 4):
                 for name, payload in payloads.items():
                     for ramdisk in (b'', b'ramdisk'):
@@ -432,7 +432,7 @@ class MultiGki(unittest.TestCase):
                             before = hashlib.sha256(image).hexdigest()
                             report = inspect(image)
                             self.assertEqual(report['header_version'], version)
-                            self.assertEqual(report['compression'], name.split('-')[0])
+                            self.assertEqual(report['compression'], name)
                             self.assertEqual(before, hashlib.sha256(image).hexdigest())
 
     def test_universal_packager_preserves_fixture_input_and_routes(self):

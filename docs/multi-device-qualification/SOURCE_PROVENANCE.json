@@ -1,0 +1,327 @@
+[
+  {
+    "name": "boot-header.html",
+    "url": "https://source.android.com/docs/core/architecture/bootloader/boot-image-header",
+    "sha256": "61a0d9dd24a1835f2805d64cdcf23baee99edb1a4f267f24895562e107e32419",
+    "bytes": 226651,
+    "status": 200
+  },
+  {
+    "name": "generic-boot.html",
+    "url": "https://source.android.com/docs/core/architecture/partitions/generic-boot",
+    "sha256": "8c92cb8d5859a414b0c394560cb680acd694d51c4d26d01e69d77f5e2aabfb80",
+    "bytes": 258938,
+    "status": 200
+  },
+  {
+    "name": "pixel-build.html",
+    "url": "https://source.android.com/docs/setup/build/building-pixel-kernels",
+    "sha256": "dbedeceabb5fca31cc33c3cbb4062227000b6aa592bdf6bc9bccc5b789113bd7",
+    "bytes": 181207,
+    "status": 200
+  },
+  {
+    "name": "gki-kmi.html",
+    "url": "https://source.android.com/docs/core/architecture/kernel/gki-versioning",
+    "sha256": "65dbf3e629bc395befa9b836fac88492397b1c30cf57deff2b1b72f908357874",
+    "bytes": 197216,
+    "status": 200
+  },
+  {
+    "name": "618-Makefile",
+    "url": "https://android.googlesource.com/kernel/common/+/531718cea1e32dd7cc6c91731f0f6a07c8aae153/Makefile?format=TEXT",
+    "sha256": "39656ea50dd896d7a07d31b7ce1d3e457523369c9c622a17babab85ff3fff6b9",
+    "bytes": 75637,
+    "status": 200
+  },
+  {
+    "name": "618-arch_arm64_configs_gki_defconfig",
+    "url": "https://android.googlesource.com/kernel/common/+/531718cea1e32dd7cc6c91731f0f6a07c8aae153/arch/arm64/configs/gki_defconfig?format=TEXT",
+    "sha256": "9e78062ad6026ec7542ec243f427d7be8356ad0f4c5161c8428d9a7e442aad4f",
+    "bytes": 21769,
+    "status": 200
+  },
+  {
+    "name": "618-arch_Kconfig",
+    "url": "https://android.googlesource.com/kernel/common/+/531718cea1e32dd7cc6c91731f0f6a07c8aae153/arch/Kconfig?format=TEXT",
+    "sha256": "9c146eaf543a19d15d2fe6f59795dd7bbcd22eff241d8a5e1aa8f33ac8078f4e",
+    "bytes": 56330,
+    "status": 200
+  },
+  {
+    "name": "618-init_Kconfig",
+    "url": "https://android.googlesource.com/kernel/common/+/531718cea1e32dd7cc6c91731f0f6a07c8aae153/init/Kconfig?format=TEXT",
+    "sha256": "96aa269a13a596f846a1e926468e7e065ba2b02cfe1b1135aed2de32536ad279",
+    "bytes": 72530,
+    "status": 200
+  },
+  {
+    "name": "618-kernel_module_Kconfig",
+    "url": "https://android.googlesource.com/kernel/common/+/531718cea1e32dd7cc6c91731f0f6a07c8aae153/kernel/module/Kconfig?format=TEXT",
+    "sha256": "4c6333172bb83045f19cf635f3cbfec3f0ca7298d3d726656b86ce4cfbddd10d",
+    "bytes": 18179,
+    "status": 200
+  },
+  {
+    "name": "618-bazel_constants.scl",
+    "url": "https://android.googlesource.com/kernel/common/+/531718cea1e32dd7cc6c91731f0f6a07c8aae153/bazel/constants.scl?format=TEXT",
+    "sha256": "2b1c5e7dcd96f2958075a938709703d4a018162783d7370a0a0bc58634a433f4",
+    "bytes": 223,
+    "status": 200
+  },
+  {
+    "name": "618-BUILD.bazel",
+    "url": "https://android.googlesource.com/kernel/common/+/531718cea1e32dd7cc6c91731f0f6a07c8aae153/BUILD.bazel?format=TEXT",
+    "sha256": "096c4291984f46243c311a5c68b8ae596be28ff73a4eed1429515fdce7683879",
+    "bytes": 117566,
+    "status": 200
+  },
+  {
+    "name": "618-include_linux_fs.h",
+    "url": "https://android.googlesource.com/kernel/common/+/531718cea1e32dd7cc6c91731f0f6a07c8aae153/include/linux/fs.h?format=TEXT",
+    "sha256": "25df0de7c48fbbda917bbc7dac7f98fc41563c751177a0f8c8da5ab1858d959b",
+    "bytes": 136825,
+    "status": 200
+  },
+  {
+    "name": "618-include_linux_mount.h",
+    "url": "https://android.googlesource.com/kernel/common/+/531718cea1e32dd7cc6c91731f0f6a07c8aae153/include/linux/mount.h?format=TEXT",
+    "sha256": "41cd5e75cec0fc410880c36a25a8dd8f1ecad460b16be54122116de9ef925de0",
+    "bytes": 3706,
+    "status": 200
+  },
+  {
+    "name": "618-fs_mount.h",
+    "url": "https://android.googlesource.com/kernel/common/+/531718cea1e32dd7cc6c91731f0f6a07c8aae153/fs/mount.h?format=TEXT",
+    "sha256": "1b3d78a3f5617c56baff963678c3b0a7428e77aad6d1430843b01008698fcc52",
+    "bytes": 7963,
+    "status": 200
+  },
+  {
+    "name": "618-fs_namei.c",
+    "url": "https://android.googlesource.com/kernel/common/+/531718cea1e32dd7cc6c91731f0f6a07c8aae153/fs/namei.c?format=TEXT",
+    "sha256": "ef0d0dd42df9865cf45fa2028c13fb4c4dabe58523d8b4f84ee59b99c4e4e426",
+    "bytes": 154289,
+    "status": 200
+  },
+  {
+    "name": "618-include_linux_cred.h",
+    "url": "https://android.googlesource.com/kernel/common/+/531718cea1e32dd7cc6c91731f0f6a07c8aae153/include/linux/cred.h?format=TEXT",
+    "sha256": "d1b497545816ee864df7cf63f9aa08dcfd0853594761296918a511df42994d75",
+    "bytes": 12299,
+    "status": 200
+  },
+  {
+    "name": "618-include_linux_sched.h",
+    "url": "https://android.googlesource.com/kernel/common/+/531718cea1e32dd7cc6c91731f0f6a07c8aae153/include/linux/sched.h?format=TEXT",
+    "sha256": "63605aa60a45551ab28a48a4cc6893153bfca58643a0b1306f05b7293256144f",
+    "bytes": 74024,
+    "status": 200
+  },
+  {
+    "name": "618-fs_stat.c",
+    "url": "https://android.googlesource.com/kernel/common/+/531718cea1e32dd7cc6c91731f0f6a07c8aae153/fs/stat.c?format=TEXT",
+    "sha256": "cc57fe42ce25b5f3c50755077c4b4c408d3b4ac3f6293b602562fde11bec80b6",
+    "bytes": 27572,
+    "status": 200
+  },
+  {
+    "name": "618-fs_readdir.c",
+    "url": "https://android.googlesource.com/kernel/common/+/531718cea1e32dd7cc6c91731f0f6a07c8aae153/fs/readdir.c?format=TEXT",
+    "sha256": "1559e74af299c14155eb6d4387ea2ea83ce9f385532aa0da025aee7b3f5d221a",
+    "bytes": 15971,
+    "status": 200
+  },
+  {
+    "name": "618-fs_proc_base.c",
+    "url": "https://android.googlesource.com/kernel/common/+/531718cea1e32dd7cc6c91731f0f6a07c8aae153/fs/proc/base.c?format=TEXT",
+    "sha256": "905f46fada43e1330da257774dd104ad88c1e6fb06dbc2e9e8efad39b652ad5a",
+    "bytes": 102985,
+    "status": 200
+  },
+  {
+    "name": "618-security_selinux_hooks.c",
+    "url": "https://android.googlesource.com/kernel/common/+/531718cea1e32dd7cc6c91731f0f6a07c8aae153/security/selinux/hooks.c?format=TEXT",
+    "sha256": "f8353944bb3c2a6dedff5e8966dfbaf248933d0c95bd05d182b82c1a0638aed7",
+    "bytes": 205075,
+    "status": 200
+  },
+  {
+    "name": "618-rust_Makefile",
+    "url": "https://android.googlesource.com/kernel/common/+/531718cea1e32dd7cc6c91731f0f6a07c8aae153/rust/Makefile?format=TEXT",
+    "sha256": "fd192e1acd61f191c1ec77daafdcdcaeb906218eb18e037faae01e24be0c903e",
+    "bytes": 27241,
+    "status": 200
+  },
+  {
+    "name": "618-scripts_gendwarfksyms_Makefile",
+    "url": "https://android.googlesource.com/kernel/common/+/531718cea1e32dd7cc6c91731f0f6a07c8aae153/scripts/gendwarfksyms/Makefile?format=TEXT",
+    "sha256": "040c51d6a4fff290fe023f823e54848ab220bd80c0cad8a917b9dab405703bdf",
+    "bytes": 333,
+    "status": 200
+  },
+  {
+    "name": "tools-BUILD.bazel",
+    "url": "https://android.googlesource.com/kernel/prebuilts/build-tools/+/78af2daf5d9d36fc6e1ddb28ee0d7b6516709eb4/BUILD.bazel?format=TEXT",
+    "sha256": "ade0e7abeda2dfa960922d2e77b086993c48848339ec3f61f0a30acfa4b9ff9d",
+    "bytes": 5621,
+    "status": 200
+  },
+  {
+    "name": "tools-linux-x86_BUILD.bazel",
+    "url": "https://android.googlesource.com/kernel/prebuilts/build-tools/+/78af2daf5d9d36fc6e1ddb28ee0d7b6516709eb4/linux-x86/BUILD.bazel?format=TEXT",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "tools-linux-x86__format=JSON",
+    "url": "https://android.googlesource.com/kernel/prebuilts/build-tools/+/78af2daf5d9d36fc6e1ddb28ee0d7b6516709eb4/linux-x86/?format=JSON",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8475/a1171b1a497884528b73098e9dd578d2cad45572/build.config.constants",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "soc": "sm8475",
+    "name": "sm8475-build.config.gki.aarch64",
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8475/a1171b1a497884528b73098e9dd578d2cad45572/build.config.gki.aarch64",
+    "sha256": "4d472e2f4b8157e266857bd0a62d8ccf9a64cf38714fbb39d9875582a31da500",
+    "bytes": 1596
+  },
+  {
+    "soc": "sm8475",
+    "name": "sm8475-build.config.common",
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8475/a1171b1a497884528b73098e9dd578d2cad45572/build.config.common",
+    "sha256": "85db703394f1bfd6d0f6211fe3f34ce0e7ce63286c127448ab3a409e994d10a2",
+    "bytes": 378
+  },
+  {
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8475/a1171b1a497884528b73098e9dd578d2cad45572/android/abi_gki_protected_exports_aarch64",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8475/a1171b1a497884528b73098e9dd578d2cad45572/android/abi_gki_aarch64.stg",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "soc": "sm8475",
+    "name": "sm8475-android_abi_gki_aarch64.xml",
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8475/a1171b1a497884528b73098e9dd578d2cad45572/android/abi_gki_aarch64.xml",
+    "sha256": "719f601886540532b2f30baea40360d028cd0d547e3f9fe5e6bd0b39ce2dc92f",
+    "bytes": 12786754
+  },
+  {
+    "soc": "sm8550",
+    "name": "sm8550-build.config.constants",
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8550/22b8ad7a37dedc4783a1f83a366ff6a53511d8cc/build.config.constants",
+    "sha256": "9504b8cfb6e4805f7bf479a564869dcf043161bc80589ae138dab4173489d675",
+    "bytes": 45
+  },
+  {
+    "soc": "sm8550",
+    "name": "sm8550-build.config.gki.aarch64",
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8550/22b8ad7a37dedc4783a1f83a366ff6a53511d8cc/build.config.gki.aarch64",
+    "sha256": "486abf495d028a68e35b42c30ff944c78d7bfb762692f02466edb38ac6205ea8",
+    "bytes": 2139
+  },
+  {
+    "soc": "sm8550",
+    "name": "sm8550-build.config.common",
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8550/22b8ad7a37dedc4783a1f83a366ff6a53511d8cc/build.config.common",
+    "sha256": "36c744b5a07629e3c9a0852ebab0740af33d8f4e5502fcaf4128c76c24258372",
+    "bytes": 550
+  },
+  {
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8550/22b8ad7a37dedc4783a1f83a366ff6a53511d8cc/android/abi_gki_protected_exports_aarch64",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8550/22b8ad7a37dedc4783a1f83a366ff6a53511d8cc/android/abi_gki_aarch64.stg",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "soc": "sm8550",
+    "name": "sm8550-android_abi_gki_aarch64.xml",
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8550/22b8ad7a37dedc4783a1f83a366ff6a53511d8cc/android/abi_gki_aarch64.xml",
+    "sha256": "615041e2ff192e1364168620fbd5df0b5a590e8a4bf8f456cbc48774f16b67b1",
+    "bytes": 14422613
+  },
+  {
+    "soc": "sm8650",
+    "name": "sm8650-build.config.constants",
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8650/d4ebeebda66f400ef47524375c42ac61b27e66ba/build.config.constants",
+    "sha256": "908c5b66be8e4b6ce65de36b4d8892459821fa683e8756b920aaa288c90bec33",
+    "bytes": 167
+  },
+  {
+    "soc": "sm8650",
+    "name": "sm8650-build.config.gki.aarch64",
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8650/d4ebeebda66f400ef47524375c42ac61b27e66ba/build.config.gki.aarch64",
+    "sha256": "b61cde9e200b2fb5ec897a9df04a195ed346bf6bd02daa8d8f9eac9d8067ea31",
+    "bytes": 482
+  },
+  {
+    "soc": "sm8650",
+    "name": "sm8650-build.config.common",
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8650/d4ebeebda66f400ef47524375c42ac61b27e66ba/build.config.common",
+    "sha256": "9bd8ed51904ef7071659f01fa24b54dadf0f7e3bcd427d20221886c9350da7b1",
+    "bytes": 456
+  },
+  {
+    "soc": "sm8650",
+    "name": "sm8650-android_abi_gki_protected_exports_aarch64",
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8650/d4ebeebda66f400ef47524375c42ac61b27e66ba/android/abi_gki_protected_exports_aarch64",
+    "sha256": "62511dd5ef670948b78639e9ba1e877850998c1d6aad9a92bfaf260d89b694a7",
+    "bytes": 6896
+  },
+  {
+    "soc": "sm8650",
+    "name": "sm8650-android_abi_gki_aarch64.stg",
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8650/d4ebeebda66f400ef47524375c42ac61b27e66ba/android/abi_gki_aarch64.stg",
+    "sha256": "68820050ef8bd067fdb51034d8b44881ada2e7f93299fb7b8ac720d2801ea126",
+    "bytes": 7408983
+  },
+  {
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8650/d4ebeebda66f400ef47524375c42ac61b27e66ba/android/abi_gki_aarch64.xml",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "soc": "sm8750",
+    "name": "sm8750-build.config.constants",
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8750/e1b346b6b4f4096eb342ae3684838a942fd6f6c4/build.config.constants",
+    "sha256": "4514346a097e121fd15a0dda3267a92c3479eaa942e79d56918c781a45c3c4a5",
+    "bytes": 145
+  },
+  {
+    "soc": "sm8750",
+    "name": "sm8750-build.config.gki.aarch64",
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8750/e1b346b6b4f4096eb342ae3684838a942fd6f6c4/build.config.gki.aarch64",
+    "sha256": "b61cde9e200b2fb5ec897a9df04a195ed346bf6bd02daa8d8f9eac9d8067ea31",
+    "bytes": 482
+  },
+  {
+    "soc": "sm8750",
+    "name": "sm8750-build.config.common",
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8750/e1b346b6b4f4096eb342ae3684838a942fd6f6c4/build.config.common",
+    "sha256": "0ed1c66204ea22445485818ad1cb45b624fc0753f63ebc5d0c920348bd9d7d8f",
+    "bytes": 682
+  },
+  {
+    "soc": "sm8750",
+    "name": "sm8750-android_abi_gki_protected_exports_aarch64",
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8750/e1b346b6b4f4096eb342ae3684838a942fd6f6c4/android/abi_gki_protected_exports_aarch64",
+    "sha256": "87278a8d7a2020c2802dcd46a2731045133fe73e931d1a53b77bd36d2ba881bf",
+    "bytes": 10199
+  },
+  {
+    "soc": "sm8750",
+    "name": "sm8750-android_abi_gki_aarch64.stg",
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8750/e1b346b6b4f4096eb342ae3684838a942fd6f6c4/android/abi_gki_aarch64.stg",
+    "sha256": "7dcdc38d116c79128c413df3df639c99ff4a83649eafcb26054f15b4b919724f",
+    "bytes": 7866854
+  },
+  {
+    "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_common_oneplus_sm8750/e1b346b6b4f4096eb342ae3684838a942fd6f6c4/android/abi_gki_aarch64.xml",
+    "error": "HTTP Error 404: Not Found"
+  }
+]

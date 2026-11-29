@@ -17,7 +17,11 @@
   "toolchain": null,
   "blockers": [
     "Exact Tensor firmware consumer module CRC/imports not enrolled",
-    "Device manifest project revisions/toolchain need immutable resolution; common Google baseline alone does not verify Tensor modules",
+    "Device module/toolchain immutable resolution and Google+Tensor consumer baseline qualification still required",
     "No physical device runtime evidence; QEMU virt cannot emulate Tensor peripherals"
-  ]
+  ],
+  "common_source": {
+    "url": "https://android.googlesource.com/kernel/common",
+    "commit": "a633402dff841f99c42cb35809d5ee0e7a713c4e"
+  }
 }

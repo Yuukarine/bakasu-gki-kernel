@@ -34,3 +34,5 @@ AGENTS.md
 
 out-research618/
 staging-release/
+
+__pycache__/

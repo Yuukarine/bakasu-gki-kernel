@@ -17,7 +17,8 @@
   "toolchain": null,
   "blockers": [
     "Exact Tensor firmware consumer module CRC/imports not enrolled",
-    "Device manifest project revisions/toolchain need immutable resolution; common Google baseline alone does not verify Tensor modules",
+    "Official manifest default common revision not resolved in observed common branch inventory; no alias guessed",
     "No physical device runtime evidence; QEMU virt cannot emulate Tensor peripherals"
-  ]
+  ],
+  "common_source": null
 }

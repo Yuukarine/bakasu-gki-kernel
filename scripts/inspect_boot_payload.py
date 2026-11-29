@@ -27,7 +27,7 @@ def inspect(data):
         compression = 'gzip'
         raw = gzip.decompress(payload)
     elif payload.startswith((b'\x04\x22\x4d\x18', b'\x02\x21\x4c\x18')):
-        compression = 'lz4'
+        compression = 'lz4-legacy' if payload.startswith(b'\x02\x21\x4c\x18') else 'lz4'
         result = subprocess.run(['lz4', '-d', '-c'], input=payload, capture_output=True)
         if result.returncode:
             raise ValueError('invalid lz4 kernel payload')
