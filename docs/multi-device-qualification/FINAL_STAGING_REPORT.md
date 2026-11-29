@@ -228,3 +228,11 @@ Validation cuối sau thay đổi guard/drop-in sẽ chạy trên commit mới; 
 CI của parent để giả mạo một Run 6.18. Mọi blocker còn lại đã được xử lý thành một
 trạng thái có thể tái lập: 6.18 reject evidence + no-log audit, 4K guard regression,
 và Oplus offline enrollment path.
+
+### Validation cuối thực tế
+
+Commit `b6a20ca9cc4f81aa916a77b45ca5f43ec26fa84e` đã PASS:
+- `ci-validate` Run **46275687474** — completed/success.
+- `qualify-pixel-consumers` Run **46275687419** — completed/success.
+
+Cả hai chạy trên cùng commit này; không release/tag/main merge.
