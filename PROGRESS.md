@@ -534,3 +534,8 @@ Enrollment dispatch discovered GitHub requires workflow identity on default bran
 (HTTP404 for feature-only new workflow). Corrected by adding optional isolated
 Google-config enrollment job to existing build-gki workflow on feature; no main
 workflow edits or weakened candidate readiness. Failure log retained.
+Phase C exact-source Google ABI references successfully enrolled: 5.10 XML7298,
+5.15 XML8714,6.1 STG8912,6.6 STG9593,6.12 STG10719,6.18 STG10029 exports.
+All five supported SUSFS patch dry-runs now PASS on complete exact-SHA target
+files (HTTP429 partial input errors corrected; not misreported as patch rejects).
+Pristine6.1 config Actions enrollment underway, with no candidate accepted yet.

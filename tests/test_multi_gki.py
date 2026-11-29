@@ -50,6 +50,10 @@ class MultiGki(unittest.TestCase):
         from enroll_google_abi import extract
         good = b'elf_symbol {\n  name: "symbol"\n  is_defined: true\n  crc: 0x123\n}\n'
         self.assertEqual(extract(good), '0x00000123\tsymbol\tgoogle-kmi\tEXPORT_SYMBOL\n')
+        xml = b'<abi-corpus><elf-symbol name="symbol" is-defined="yes" crc="0x123"/></abi-corpus>'
+        self.assertEqual(extract(xml), extract(good))
+        with self.assertRaises(ValueError):
+            extract(xml.replace(b' crc="0x123"', b''))
         for bad in (b'symbol\n', good.replace(b'  crc: 0x123\n', b''), good + good):
             with self.assertRaises(ValueError):
                 extract(bad)

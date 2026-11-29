@@ -1,0 +1,8 @@
+{
+  "source_commit": "4c7c54d5282535632ad82a459d9a58e130a0452c",
+  "url": "https://android.googlesource.com/kernel/common/+/4c7c54d5282535632ad82a459d9a58e130a0452c/android/abi_gki_aarch64.xml?format=TEXT",
+  "abi_reference_sha256": "42c79d0fda3f5bca479a6eb75c5194b15a9d92e732ea0ce401cc2384720a703d",
+  "derived_symvers_sha256": "340368dd2e6d0091f33727e097934d094c8b434c217188e7171f042193cbe3c0",
+  "symbols": 7298,
+  "method": "Defined Google ELF symbol records and their explicit CRC fields; no candidate inputs"
+}
