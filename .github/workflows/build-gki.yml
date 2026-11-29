@@ -135,7 +135,7 @@ jobs:
           test -z "$(git -C "$KERNEL_SOURCE_DIR" status --porcelain)"
           make -C "$KERNEL_SOURCE_DIR" O="$GITHUB_WORKSPACE/out-stock" LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld gki_defconfig
           python3 scripts/normalize_aosp_lto.py --config out-stock/.config --mode thin
-          make -C "$KERNEL_SOURCE_DIR" O="$GITHUB_WORKSPACE/out-stock" LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld olddefconfig
+          make -C "$KERNEL_SOURCE_DIR" O="$GITHUB_WORKSPACE/out-stock" LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld LTO=thin CONFIG_LTO_NONE=n CONFIG_LTO_CLANG_FULL=n CONFIG_LTO_CLANG_THIN=y olddefconfig
           python3 scripts/normalize_aosp_lto.py --config out-stock/.config --mode thin --check
           mkdir -p artifacts/baseline
           cp out-stock/.config artifacts/baseline/stock.config
