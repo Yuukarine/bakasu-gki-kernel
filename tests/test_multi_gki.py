@@ -35,6 +35,7 @@ class MultiGki(unittest.TestCase):
 
     def policy(self):
         p = profile(self.aosp)
+        p.pop('status', None)
         stock = self.write('stock.symvers', '0x1 symbol vmlinux\n')
         p['abi'].update(baseline_sha256=sha(stock), baseline_url='https://fixture.invalid/stock',
                         config_url='https://fixture.invalid/config', config_sha256='fixture-config', stock_symbols=1)
@@ -140,6 +141,8 @@ class MultiGki(unittest.TestCase):
     def test_blocked_profile_requires_evidence_and_cannot_build(self):
         from gki_profiles import build_ready
         p = profile(self.aosp)
+        p.pop('blockers', None)
+        p.pop('provenance', None)
         p['status'] = 'blocked'
         p['patches']['qualified'] = False
         with self.assertRaisesRegex(ValueError, 'concrete blockers'):
@@ -285,6 +288,7 @@ class MultiGki(unittest.TestCase):
         import zipfile
         from gki_profiles import parse_config
         p = profile(self.aosp)
+        p.pop('status', None)
         p['patches']['qualified'] = True
         cfg = parse_config(ROOT / 'configs/bakasu_stealth.fragment')
         cfg.update(parse_config(ROOT / 'configs/gki_extras.fragment'))
