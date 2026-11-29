@@ -7,7 +7,7 @@ original AK3 scripts, test01–05 artifacts and sim_baseline/sim_debug remain im
 | Phase | State | Evidence / next action |
 |---|---|---|
 | 1 Device/source audit | DONE | Official source inventory, Pixel/Tensor and Oplus isolation |
-| 2 Five AOSP targets | RUNNING | Requalify build→Google ABI→active QEMU→guarded multi-format staging |
+| 2 Five AOSP targets | DONE | Requalify build→Google ABI→active QEMU→guarded multi-format staging |
 | 3 Oplus expansion | BLOCKED | Require independently verified ROM consumer/protected baseline |
 | 4 Native 6.18 | RUNNING | Investigate pinned native toolchain and compatible SUSFS source |
 | 5 Staging/gates | RUNNING | Hash-bound manifests, negative fixtures, full local/CI gates |
@@ -43,3 +43,10 @@ same Samsung input: BASELINE `CORE_TOUCHED\nFLASH\n` exit0; MODIFIED abort exit1
 before core; ROLLBACK restored baseline output/exit0 and hashes/modes.
 Ace offline recheck: 15,615 stock exports plus3,081 WLAN and2,642 cellular imports
 zero errors; protected330, rfkill15/TIPC4, manual SELinux5/5; ZIP unchanged.
+
+Checkpoint Phase2 DONE: real build-gki runs6.1=46263541526,6.6=46263544142,
+6.12=46263547252,5.15=46263550127,5.10=46263553581 all PASS. Each includes
+Google reference ABI0/0, actual QEMU init + active SUSFS UAPI, new guarded ZIP,
+and multi-format staging export. Local downloads re-executed all five gates;
+fresh local QEMU also PASS for all five. Staging index contains all five targets.
+This does not unblock Tensor/Oplus firmware-specific qualification or6.18 SUSFS.

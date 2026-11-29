@@ -55,3 +55,21 @@ Không gắn nhãn `ci-verified` hoặc `QEMU+SUSFS PASS` khi active probe chưa
    tường minh; không chỉnh/sửa release Ace3V cũ. Không tự động ghi tag từ lệnh staging.
 
 Tài liệu này là bản nháp, không phải thông báo phát hành.
+
+Ví dụ lệnh **chỉ dùng sau GO phát hành riêng** (không chạy trong chiến dịch này):
+
+```bash
+# Chọn đúng commit đã nghiệm thu và tên tag mới được người dùng duyệt.
+# Không dùng lại v1.0.0-ace3v-6.1.118 và không thay main.
+for d in staging-release/android{12-5.10,13-5.15,14-6.1,15-6.6,16-6.12}; do
+  (cd "$d" && sha256sum -c SHA256SUMS.txt) || exit 1
+done
+tar -C staging-release -czf approved-gki-ci-bundle.tar.gz \
+  android12-5.10 android13-5.15 android14-6.1 android15-6.6 android16-6.12
+# Chỉ sau khi duyệt notes, tag và commit:
+gh release create "$APPROVED_TAG" approved-gki-ci-bundle.tar.gz \
+  --target "$QUALIFIED_FEATURE_SHA" --prerelease --latest=false \
+  --notes-file docs/multi-device-qualification/DRAFT_RELEASE_NOTES.md
+```
+
+Không đưa Pixel/Oplus discovery hay6.18 vào bundle được gắn nhãn ci-verified.
