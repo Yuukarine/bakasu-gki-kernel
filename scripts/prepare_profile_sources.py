@@ -33,6 +33,7 @@ def main():
     ns = ap.parse_args()
     p = profile(ns.profile)
     require(p['route'] == 'aosp', 'Oplus uses the preserved build-oneplus workflow')
+    require(p.get('status') != 'blocked', 'BLOCKED profile has no qualified host toolchain')
     base = ROOT / '.tmp/multi-gki-build'
     fetch(p['source'], base / 'common')
     fetch(p['clang'], base / 'clang', p['clang']['subtree'])

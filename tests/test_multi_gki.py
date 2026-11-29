@@ -178,6 +178,16 @@ class MultiGki(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'escaped'):
             release_gate(p, r, self.d, 'beta')
 
+    def test_upstream_missing_nolog_macro_rejected_without_rewrite(self):
+        from integrate_gki_stack import verify_nolog_compat
+        bad = ('#ifdef CONFIG_KSU_SUSFS_ENABLE_LOG\n#define SUSFS_LOGI_RL(x) log(x)\n'
+               '#else\n#define SUSFS_LOGI(x)\n#endif\nvoid f(void) { SUSFS_LOGI_RL(1); }\n')
+        before = bad
+        with self.assertRaisesRegex(ValueError, 'SUSFS_LOGI_RL'):
+            verify_nolog_compat(bad)
+        self.assertEqual(before, bad)
+        verify_nolog_compat(bad.replace('#else\n', '#else\n#define SUSFS_LOGI_RL(x)\n'))
+
     def test_precompile_config_gate_preserves_exact_baseline(self):
         from gki_profiles import config_baseline_gate
         p = profile(self.aosp)

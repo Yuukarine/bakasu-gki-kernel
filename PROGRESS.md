@@ -545,3 +545,8 @@ flags or baseline mismatch instead of wasting compilation time; all existing
 Rust Golden Stack and final release gates remain intact. Oplus builder unchanged.
 Pristine make gki_defconfig is a source-generated reference recipe, not a claim
 that it is a downloaded production Google .config. Conflicting LTO remains FAIL.
+Real6.1 build46217722232 failed in fs/susfs.c:78,155 (undeclared SUSFS_LOGI_RL
+with Golden Stack logging disabled). Checked pinned and latest6.1 SUSFS upstream:
+both lack disabled _RL macro fallbacks. Added host-only pre-integration rejection
+and negative fixture; no C rewrite or enabling logs, preserving strict contract.
+No ABI/QEMU/AK3 success claimed for this failed candidate.
