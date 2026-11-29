@@ -530,3 +530,7 @@ Six profile schema/workflow choices; real Google6.12/6.18 source/toolchain pins.
 6.18 blocked: no matching SUSFS branch, legacy pahole path absent. No fake SHA.
 Google STG explicit CRC enrollment + pristine-config enrollment workflow added.
 Stable restricted to unchanged owner-accepted Ace3V test05; AOSP never stable.
+Enrollment dispatch discovered GitHub requires workflow identity on default branch
+(HTTP404 for feature-only new workflow). Corrected by adding optional isolated
+Google-config enrollment job to existing build-gki workflow on feature; no main
+workflow edits or weakened candidate readiness. Failure log retained.
