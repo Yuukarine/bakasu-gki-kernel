@@ -1,0 +1,24 @@
+{
+  "schema": "device-discovery-1",
+  "id": "oplus/sm8750",
+  "route": "oplus",
+  "devices": [
+    "OnePlus 13",
+    "Ace 5 Pro"
+  ],
+  "state": "BLOCKED",
+  "source": {
+    "url": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8750",
+    "commit": "e1b346b6b4f4096eb342ae3684838a942fd6f6c4",
+    "branch": "oneplus/sm8750_b_16.0.0_oneplus_13"
+  },
+  "observed_kernel": "6.6.118",
+  "consumer_baseline_required": true,
+  "baseline_protected_required": true,
+  "toolchain": null,
+  "blockers": [
+    "Firmware-specific stock Module.symvers and ROM consumer .ko/import CRC evidence missing",
+    "Pristine protected export list hash and minimal reviewed allowlist not enrolled",
+    "Do not inherit Ace3V Clang/pahole/SELinux/rfkill/TIPC policy without device-source qualification"
+  ]
+}

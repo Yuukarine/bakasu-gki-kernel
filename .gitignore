@@ -31,3 +31,6 @@ scripts/verify_skill.sh
 .claudeignore
 .codexignore
 AGENTS.md
+
+out-research618/
+staging-release/

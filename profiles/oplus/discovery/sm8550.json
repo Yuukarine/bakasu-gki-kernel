@@ -1,0 +1,25 @@
+{
+  "schema": "device-discovery-1",
+  "id": "oplus/sm8550",
+  "route": "oplus",
+  "devices": [
+    "OnePlus 11",
+    "Ace 3",
+    "OnePlus 12R"
+  ],
+  "state": "BLOCKED",
+  "source": {
+    "url": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8550",
+    "commit": "22b8ad7a37dedc4783a1f83a366ff6a53511d8cc",
+    "branch": "oneplus/sm8550_v_15.0.0_oneplus11"
+  },
+  "observed_kernel": "5.15.167",
+  "consumer_baseline_required": true,
+  "baseline_protected_required": true,
+  "toolchain": null,
+  "blockers": [
+    "Firmware-specific stock Module.symvers and ROM consumer .ko/import CRC evidence missing",
+    "Pristine protected export list hash and minimal reviewed allowlist not enrolled",
+    "Do not inherit Ace3V Clang/pahole/SELinux/rfkill/TIPC policy without device-source qualification"
+  ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "repo": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8475",
+    "branch": "oneplus/sm8475_v_15.0.0_oneplus_11r",
+    "commit": "a1171b1a497884528b73098e9dd578d2cad45572",
+    "version": {
+      "VERSION": "5",
+      "PATCHLEVEL": "10",
+      "SUBLEVEL": "226",
+      "NAME": "Dare mighty things"
+    }
+  },
+  {
+    "repo": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8550",
+    "branch": "oneplus/sm8550_v_15.0.0_oneplus11",
+    "commit": "22b8ad7a37dedc4783a1f83a366ff6a53511d8cc",
+    "version": {
+      "VERSION": "5",
+      "PATCHLEVEL": "15",
+      "SUBLEVEL": "167",
+      "NAME": "Trick or Treat"
+    }
+  },
+  {
+    "repo": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8650",
+    "branch": "oneplus/sm8650_v_15.0.0_oneplus12",
+    "commit": "d4ebeebda66f400ef47524375c42ac61b27e66ba",
+    "version": {
+      "VERSION": "6",
+      "PATCHLEVEL": "1",
+      "SUBLEVEL": "118",
+      "NAME": "Curry Ramen"
+    }
+  },
+  {
+    "repo": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8750",
+    "branch": "oneplus/sm8750_b_16.0.0_oneplus_13",
+    "commit": "e1b346b6b4f4096eb342ae3684838a942fd6f6c4",
+    "version": {
+      "VERSION": "6",
+      "PATCHLEVEL": "6",
+      "SUBLEVEL": "118",
+      "NAME": "Pingu\u00efn Aangedreven"
+    }
+  }
+]

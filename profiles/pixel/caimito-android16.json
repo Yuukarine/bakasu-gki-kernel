@@ -1,0 +1,23 @@
+{
+  "schema": "device-discovery-1",
+  "id": "pixel/caimito-android16",
+  "route": "pixel",
+  "devices": [
+    "caimito"
+  ],
+  "state": "BLOCKED",
+  "source": {
+    "url": "https://android.googlesource.com/kernel/manifest",
+    "commit": "cdef6011c8645d62360c08c557291cf54d930596",
+    "branch": "android-gs-caimito-6.1-android16"
+  },
+  "kmi": "android14-6.1",
+  "consumer_baseline_required": true,
+  "baseline_protected_required": true,
+  "toolchain": null,
+  "blockers": [
+    "Exact Tensor firmware consumer module CRC/imports not enrolled",
+    "Device manifest project revisions/toolchain need immutable resolution; common Google baseline alone does not verify Tensor modules",
+    "No physical device runtime evidence; QEMU virt cannot emulate Tensor peripherals"
+  ]
+}

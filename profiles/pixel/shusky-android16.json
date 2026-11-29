@@ -1,0 +1,23 @@
+{
+  "schema": "device-discovery-1",
+  "id": "pixel/shusky-android16",
+  "route": "pixel",
+  "devices": [
+    "shusky"
+  ],
+  "state": "BLOCKED",
+  "source": {
+    "url": "https://android.googlesource.com/kernel/manifest",
+    "commit": "e33231175e227ee733489d45e3aae3fb9cf159aa",
+    "branch": "android-gs-shusky-6.1-android16"
+  },
+  "kmi": "android14-6.1",
+  "consumer_baseline_required": true,
+  "baseline_protected_required": true,
+  "toolchain": null,
+  "blockers": [
+    "Exact Tensor firmware consumer module CRC/imports not enrolled",
+    "Device manifest project revisions/toolchain need immutable resolution; common Google baseline alone does not verify Tensor modules",
+    "No physical device runtime evidence; QEMU virt cannot emulate Tensor peripherals"
+  ]
+}

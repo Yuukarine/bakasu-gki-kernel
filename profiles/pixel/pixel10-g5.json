@@ -1,0 +1,17 @@
+{
+  "schema": "device-discovery-1",
+  "id": "pixel/pixel10-g5",
+  "route": "pixel",
+  "devices": [
+    "Pixel 10 series"
+  ],
+  "state": "BLOCKED",
+  "source": null,
+  "consumer_baseline_required": true,
+  "baseline_protected_required": true,
+  "toolchain": null,
+  "blockers": [
+    "No Pixel10/G5 row in fetched official supported build-combinations table",
+    "Exact released device manifest and consumer ABI evidence must precede target enrollment"
+  ]
+}

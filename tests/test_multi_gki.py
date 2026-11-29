@@ -60,6 +60,20 @@ class MultiGki(unittest.TestCase):
             with self.assertRaises(ValueError):
                 extract(bad)
 
+    def test_device_discovery_cannot_be_promoted_or_build(self):
+        from verify_device_candidate import candidate
+        descriptors = list((ROOT / 'profiles/pixel').glob('*.json')) + list((ROOT / 'profiles/oplus/discovery').glob('*.json'))
+        self.assertGreaterEqual(len(descriptors), 9)
+        for path in descriptors:
+            self.assertEqual(candidate(path)['state'], 'BLOCKED')
+            r = subprocess.run([sys.executable, 'scripts/verify_device_candidate.py', str(path), '--build-ready'], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1)
+            self.assertIn('BLOCKED', r.stderr)
+        p = candidate(descriptors[0])
+        p['devices'] = ['SAMSUNG']
+        with self.assertRaisesRegex(ValueError, 'Samsung'):
+            candidate(self.write('bad-device.json', p))
+
     def test_generated_guard_before_core_on_all_profiles(self):
         from render_universal_ak3 import render
         from verify_staging_guard import verify

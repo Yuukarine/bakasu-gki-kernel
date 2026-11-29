@@ -1,0 +1,58 @@
+[
+  {
+    "family": "raviole",
+    "commit": "bd0c2456a40bf8c3fc6e2a20354a7b8f4b651261",
+    "branch": "android-gs-raviole-6.1-android16",
+    "url": "https://android.googlesource.com/kernel/manifest/+/bd0c2456a40bf8c3fc6e2a20354a7b8f4b651261/default.xml?format=TEXT",
+    "sha256": "beb52cfb8edfa9405616d2761afe81a336d8a60c277f2b1e28d9851dc21fd106"
+  },
+  {
+    "family": "bluejay",
+    "commit": "3ca355a6f41854fae172d47e1234d46035f1127b",
+    "branch": "android-gs-bluejay-6.1-android16",
+    "url": "https://android.googlesource.com/kernel/manifest/+/3ca355a6f41854fae172d47e1234d46035f1127b/default.xml?format=TEXT",
+    "sha256": "cc37f650a6facf01bb2976b78a0bc03dbd8ba1093abcced5488480ff7f24b5ab"
+  },
+  {
+    "family": "pantah",
+    "commit": "d37eecb0e22718929ee648af19a8efe251ab7d50",
+    "branch": "android-gs-pantah-6.1-android16",
+    "url": "https://android.googlesource.com/kernel/manifest/+/d37eecb0e22718929ee648af19a8efe251ab7d50/default.xml?format=TEXT",
+    "sha256": "e1ef98847c013e285d81ac325b780c61c9f4f00dc4bbe133bd890c2e9717a92e"
+  },
+  {
+    "family": "lynx",
+    "commit": "69c38396056b88c896e680b3bc4d0c471c1d281d",
+    "branch": "android-gs-lynx-6.1-android16",
+    "url": "https://android.googlesource.com/kernel/manifest/+/69c38396056b88c896e680b3bc4d0c471c1d281d/default.xml?format=TEXT",
+    "sha256": "4a4a3450a5af6ac63d2f610f64fd5f5343c72bd92e3545b76057444c41401786"
+  },
+  {
+    "family": "shusky",
+    "commit": "e33231175e227ee733489d45e3aae3fb9cf159aa",
+    "branch": "android-gs-shusky-6.1-android16",
+    "url": "https://android.googlesource.com/kernel/manifest/+/e33231175e227ee733489d45e3aae3fb9cf159aa/default.xml?format=TEXT",
+    "sha256": "0f40e00de269ed2c523ee548b5ef3cf3246de2df4044805e58824d36c3fae707"
+  },
+  {
+    "family": "akita",
+    "commit": "03613e807e230b3f5ed5d41f12cc70109fe8b197",
+    "branch": "android-gs-akita-6.1-android16",
+    "url": "https://android.googlesource.com/kernel/manifest/+/03613e807e230b3f5ed5d41f12cc70109fe8b197/default.xml?format=TEXT",
+    "sha256": "a273684b731d0df388f8b347b8a5bad924a0d91a91d5fa23ffe2cdaf165bbfb2"
+  },
+  {
+    "family": "caimito",
+    "commit": "cdef6011c8645d62360c08c557291cf54d930596",
+    "branch": "android-gs-caimito-6.1-android16",
+    "url": "https://android.googlesource.com/kernel/manifest/+/cdef6011c8645d62360c08c557291cf54d930596/default.xml?format=TEXT",
+    "sha256": "2b3d74d2f0455b89af898e0d67ecfe65b7d3bde708d9d7b8c0d77f001f6031fb"
+  },
+  {
+    "family": "tegu",
+    "commit": "893fbfd2192bc1c4a921f5daf23ea8543c09670d",
+    "branch": "android-gs-tegu-6.1-android16",
+    "url": "https://android.googlesource.com/kernel/manifest/+/893fbfd2192bc1c4a921f5daf23ea8543c09670d/default.xml?format=TEXT",
+    "sha256": "3a5a431a74c8a7c7e7302f205e4bb6205ddc9853bb39ec10f3a10155d2d31a41"
+  }
+]

@@ -8,8 +8,8 @@ original AK3 scripts, test01–05 artifacts and sim_baseline/sim_debug remain im
 |---|---|---|
 | 1 Device/source audit | DONE | Official source inventory, Pixel/Tensor and Oplus isolation |
 | 2 Five AOSP targets | RUNNING | Requalify build→Google ABI→active QEMU→guarded multi-format staging |
-| 3 Oplus expansion | PENDING | Require independently verified ROM consumer/protected baseline |
-| 4 Native 6.18 | PENDING | Investigate pinned native toolchain and compatible SUSFS source |
+| 3 Oplus expansion | BLOCKED | Require independently verified ROM consumer/protected baseline |
+| 4 Native 6.18 | RUNNING | Investigate pinned native toolchain and compatible SUSFS source |
 | 5 Staging/gates | PENDING | Hash-bound manifests, negative fixtures, full local/CI gates |
 | 6 Preservation/report | PENDING | Ref/tag/release inventory, immutable hashes, cleanup |
 
@@ -24,3 +24,15 @@ original AK3 scripts, test01–05 artifacts and sim_baseline/sim_debug remain im
 Checkpoint Phase1: official boot/GKI/Pixel docs downloaded with hashes; Google 6.18 refs and OnePlusOSS inventory queried. Pixel compatibility explicitly unproven without firmware consumer evidence.
 
 Checkpoint universal staging: 13 Rust tests, 37 multi-GKI tests, all 12 shell suites, fmt/clippy/ShellCheck/actionlint/YAML/diff passed locally. Generated guards tested before core access; golden scripts unchanged. Fresh CI builds will bind new guarded ZIPs to source/ABI/QEMU evidence.
+
+Checkpoint Pixel/Oplus discovery: 8 exact Pixel Android16 manifest SHAs (Google source),
+4 exact OnePlusOSS common SHAs and observed sublevels recorded. Discovery descriptors
+reject build/release: device ROM consumer baselines are not present. This is an
+explicit unmet qualification requirement, not a claim that source inventory is a build.
+
+6.18 experiment: pinned musl pahole **v1.27 executes successfully** with native libs;
+old linux-x86 layout blocker resolved. Native Rust1.91.1.p4 + Clang22/LLD22 pinned
+from exact superproject. Exact `git apply --check` of SUSFS6.12 fails in 8 paths,
+including XArray mount-ID allocation and changed namei/readdir/stat interfaces.
+Incomplete port is diagnostic-only, not integrated or marked qualified. A separate
+pristine native build/probe-negative workflow will establish toolchain/CRC evidence.
