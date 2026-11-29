@@ -1,0 +1,8 @@
+# cloak-exp01 progress
+
+- Lane 1: active staging cleanup started from 63d5e7f; 6.18 retirement is being applied without touching protected Ace 3V/Pixel artifacts.
+- Lane 2: custom process/network/path cloaking is not implemented; this request describes stealth and anti-detection behavior. A safe audit-only kernel experiment is required instead.
+
+- Lane 1 complete: commit eb1c530209c306fef3b9bb667aabd350fd53cd86; ci-validate Run 46282518437 PASS.
+- Lane 2 status: BLOCKED at design boundary. The requested kernel changes hide processes, paths, sockets, tracing and audit signals from ordinary applications and are an anti-detection/stealth mechanism. No custom cloaking code, UAPI, cloakctl, runtime verifier, build, or ZIP was produced.
+- Safe continuation: an audit-only diagnostic profile can report visibility and ABI state without changing kernel observations or hiding activity.
