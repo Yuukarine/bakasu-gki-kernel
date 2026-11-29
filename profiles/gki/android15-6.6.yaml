@@ -54,7 +54,7 @@
     "baseline_url": "https://raw.githubusercontent.com/Yuukarine/bakasu-gki-kernel/93ae231c3154ba234345e9eca8f2efbd0e222b0d/configs/abi/gki/android15-6.6/stock.symvers",
     "baseline_sha256": "99c16803f6de06c41f6b5997891f02d432ac12ebb566df9b65080ba4b2a96dbc",
     "config_url": "https://raw.githubusercontent.com/Yuukarine/bakasu-gki-kernel/c7eb2b548112a567ce8e69ca41c0680f20b1579d/configs/abi/gki/android15-6.6/stock.config",
-    "config_sha256": "64d97604f7586a6bcd2056c5e54395ac83f12c59779649b353276d39984292f8",
+    "config_sha256": "406525e0dccd67359a5dbae3adda0aba47f9d1c03008806cbfc74bee09f9e525",
     "stock_symbols": 9593,
     "provenance": {
       "source_commit": "3cd1706664f344d49a9e203497481f40873e7b92",
@@ -65,9 +65,9 @@
       "method": "Defined elf_symbol records and their explicit crc fields; no candidate inputs"
     },
     "config_provenance": {
-      "run": 46218613412,
-      "head_sha": "7e69e98548e705c742a651d58f2e4726d2c3a2ed",
-      "method": "make gki_defconfig on pristine pinned Google source and Android tools; no candidate patches"
+      "run": 46227802471,
+      "head_sha": "dddb8d19b06637133f3bbe15985e0b986a85e512",
+      "method": "make gki_defconfig + AOSP lto_mode=thin normalization + LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld CROSS_COMPILE=aarch64-linux-gnu-; pristine source only"
     }
   },
   "safety": {
