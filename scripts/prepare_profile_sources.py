@@ -33,7 +33,9 @@ def main():
     ns = ap.parse_args()
     p = profile(ns.profile)
     require(p['route'] == 'aosp', 'Oplus uses the preserved build-oneplus workflow')
-    require(p.get('status') != 'blocked', 'BLOCKED profile has no qualified host toolchain')
+    # Enrollment intentionally prepares a blocked profile so its pristine
+    # config can be generated and reviewed.  The normal build path still
+    # calls verify_profile.py --build-ready before reaching this helper.
     base = ROOT / '.tmp/multi-gki-build'
     fetch(p['source'], base / 'common')
     fetch(p['clang'], base / 'clang', p['clang']['subtree'])
