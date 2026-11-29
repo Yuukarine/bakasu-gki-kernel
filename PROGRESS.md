@@ -618,3 +618,5 @@ hashes unchanged. Four-role copy/patch/rollback probe recorded and reopened.
 - 6.6 run46246285921 actual kernel build/Google ABI9593 refs0/0 PASS. QEMU initramfs compile failed missing bits/wordsize.h because --no-install-recommends no longer pulled cross libc headers. Add explicit libc6-dev-arm64-cross to QEMU dependencies and fixture assertion; no Image/probe/gate bypass.
 
 - 6.6 run46248758390 again built Image/Google9593refs0/0, compiled initramfs, then QEMU host exited1: missing efi-virtio.rom (no kernel boot occurred). Add explicit ipxe-qemu, retaining unchanged QEMU invocation/probe and no optional dependency assumptions under no-install-recommends.
+
+- Wave1 complete:6.1 run46240052661 and6.6 run46250740850 build/ABI/QEMU-active-SUSFS/AK3 + offline replay PASS;5.15 run46252470668 terminalSUCCESS (offline replay executing). Wave2: reopen5.10 for a real build with mandatory pinned host-pahole capability evidence (not a synthetic PAHOLE_VERSION). No stable promotion.
