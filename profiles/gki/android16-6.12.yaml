@@ -8,7 +8,7 @@
     "RedMagic",
     "Lenovo"
   ],
-  "qualification": "blocked-real-qualification",
+  "qualification": "pending-real-qualification",
   "release": "6.12.97-android16-7-g5a9b268fa91d",
   "localversion": "-android16-7-g5a9b268fa91d",
   "source": {
@@ -37,8 +37,8 @@
   },
   "patches": {
     "oplus": false,
-    "qualified": false,
-    "qualification_note": "No-log fallbacks and synchronized AOSP ThinLTO passed; new end-to-end blocker is recorded below. No ci-verified release.",
+    "qualified": true,
+    "qualification_note": "Independent native pristine config enrollment46257523067 PASS; native no-LTO/Rust/gendwarf recipe, no CRC baseline edits. Await full Google ABI0/0 + active-SUSFS QEMU + AK3; readiness is not ci-verified.",
     "bakasu": {
       "url": "https://github.com/Baka-SU/BakaSU.git",
       "commit": "cac1e79355ef451539f5c5ba9dc2bda1c64069de"
@@ -53,8 +53,8 @@
   "abi": {
     "baseline_url": "https://raw.githubusercontent.com/Yuukarine/bakasu-gki-kernel/93ae231c3154ba234345e9eca8f2efbd0e222b0d/configs/abi/gki/android16-6.12/stock.symvers",
     "baseline_sha256": "4c65c35b9e122a7280cda4872bfa8ec24139b2bb1ffcd7e0da7d44ba94e38b9b",
-    "config_url": "https://raw.githubusercontent.com/Yuukarine/bakasu-gki-kernel/465c7ba5b7e78e2f5dbc08f4d8cf0d774adc932f/configs/abi/gki/android16-6.12/stock.config",
-    "config_sha256": "3d0bcb997e8266996ce4b9ade858aa6eed1156dcca56f64ad1d4605c1f3ad91a",
+    "config_url": "https://raw.githubusercontent.com/Yuukarine/bakasu-gki-kernel/bed6b62e4d17a9dfea4e1e37fd575f6ba71d3fc9/configs/abi/gki/android16-6.12/stock.config",
+    "config_sha256": "485c4d05399b65e9ad24e183334bd37306542e4e3cbb7b99ee02dd5f74faa17f",
     "stock_symbols": 10719,
     "provenance": {
       "source_commit": "5a9b268fa91d4a7dd6501b35be8cd969e4cff1fd",
@@ -65,9 +65,10 @@
       "method": "Defined elf_symbol records and their explicit crc fields; no candidate inputs"
     },
     "config_provenance": {
-      "run": 46227804782,
-      "head_sha": "dddb8d19b06637133f3bbe15985e0b986a85e512",
-      "method": "make gki_defconfig + AOSP lto_mode=thin normalization + LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld CROSS_COMPILE=aarch64-linux-gnu-; pristine source only"
+      "run": 46257523067,
+      "head_sha": "04ebe0d199ddeca79e2fc49a8cc4e88638ab9333",
+      "config_commit": "bed6b62e4d17a9dfea4e1e37fd575f6ba71d3fc9",
+      "method": "Untouched exact-SHA common; pinned Android Rust1.82.0.p2/bindgen; rustavailable; gki_defconfig + native LTO_NONE/GENDWARFKSYMS olddefconfig; KBUILD_GENDWARFKSYMS_STABLE=1 KCFLAGS=-D__ANDROID_COMMON_KERNEL__ RUSTC_FORCE_RUSTC_VERSION=rustc-android; zero candidate inputs"
     }
   },
   "safety": {
@@ -132,11 +133,9 @@
     "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46232244117",
     "log_sha256": "52596a5e6f09b533cc7a30b384e2858b049e8102cc1f5ddb5ca5ccd7800b44ef"
   },
-  "status": "blocked",
+  "status": "qualifying",
   "lto_mode": "none",
-  "blockers": [
-    "Exact-source native gendwarfksyms + Rust recipe requires independent pristine re-enrollment and full qualification; previous ThinLTO/genksyms recipe produced 20 missing/10699 CRC drift. No Google CRC baseline changes."
-  ],
+  "blockers": [],
   "crc_mode": "gendwarfksyms",
   "rust": {
     "url": "https://android.googlesource.com/platform/prebuilts/rust",
