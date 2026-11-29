@@ -452,7 +452,7 @@ class MultiGki(unittest.TestCase):
                 info = zipfile.ZipInfo(name)
                 info.external_attr = 0o100755 << 16
                 z.writestr(info, data)
-        log = self.write('qemu-fixture.log', 'Linux version fixture\nKernelSU initialized\nsusfs initialized\nKTOOL_INIT_OK\nKTOOL_POWEROFF\n')
+        log = self.write('qemu-fixture.log', self.active_log())
         out = self.d / 'bundle'
         args = [sys.executable, 'scripts/verify_build_profile.py', '--profile', str(locked),
                 '--image', str(image), '--config', str(config), '--stock-config', str(config),
@@ -476,13 +476,50 @@ class MultiGki(unittest.TestCase):
             with self.assertRaises((ValueError, OSError, EOFError)):
                 inspect(bad)
 
+    def active_log(self):
+        features = ('SUS_PATH', 'SUS_MOUNT', 'SUS_KSTAT', 'SPOOF_UNAME',
+                    'SPOOF_CMDLINE_OR_BOOTCONFIG', 'OPEN_REDIRECT', 'SUS_MAP')
+        return ('Linux version fixture\nKernelSU version initialized\nKTOOL_INIT_OK\n'
+                'SUSFS_QUERY version_rc=0 errno=0 status=0 features_rc=0 errno=0 status=0 variant_rc=0 errno=0 status=0\n'
+                'SUSFS_RUNTIME_VERSION=v2.4.0\nSUSFS_RUNTIME_VARIANT=GKI\n'
+                'SUSFS_RUNTIME_FEATURES_BEGIN\n'
+                + ''.join('CONFIG_KSU_SUSFS_' + x + '\n' for x in features)
+                + 'SUSFS_RUNTIME_FEATURES_END\nSUSFS_RUNTIME_PASS status=0 queries=3\nKTOOL_POWEROFF\n')
+
     def test_qemu_no_banner_only_or_panic_timeout_success(self):
-        good = 'Linux version fixture\nKernelSU version initialized\nsusfs initialized\nKTOOL_INIT_OK\nKTOOL_POWEROFF\n'
+        good = self.active_log()
         self.assertIn('PASS', check(good))
         for bad in ('Linux version fixture', good + 'Kernel panic', good + 'WARNING: fault',
-                    good.replace('susfs initialized', ''), good.replace('KTOOL_POWEROFF', '')):
+                    good.replace('status=0', 'status=126'), good.replace('KTOOL_POWEROFF', ''),
+                    good.replace('v2.4.0', 'absent'), good.replace('CONFIG_KSU_SUSFS_SUS_MAP\n', ''),
+                    good.replace('SUSFS_RUNTIME_PASS', 'susfs initialized'),
+                    good + 'SUSFS_RUNTIME_FAIL',
+                    good.replace('SUSFS_RUNTIME_FEATURES_END', 'CONFIG_KSU_SUSFS_ENABLE_LOG\nSUSFS_RUNTIME_FEATURES_END'),
+                    good.replace('KTOOL_INIT_OK', 'KTOOL_POWEROFF').replace('queries=3', 'queries=0')):
             with self.assertRaises(ValueError):
                 check(bad)
+
+    def test_same_native_probe_fails_without_susfs(self):
+        # Actual query with invalid reboot magics on the host: no KSU fd,
+        # no state-changing ioctl, no valid Linux reboot magic/command.
+        source = self.write('absent.c', '#include "susfs_runtime_probe.h"\nint main(void) { return susfs_runtime_probe(); }\n')
+        binary = self.d / 'absent'
+        subprocess.run(['cc', '-Wall', '-Wextra', '-Werror', '-Itests/fixtures', str(source), '-o', str(binary)], check=True)
+        r = subprocess.run([str(binary)], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn('status=126', r.stdout)
+        self.assertIn('SUSFS_RUNTIME_FAIL', r.stdout)
+        self.assertNotIn('SUSFS_RUNTIME_PASS', r.stdout)
+
+    def test_probe_rejects_successful_syscall_without_reply(self):
+        source = self.write('empty.c', '#define KTOOL_SUSFS_QUERY(cmd, ptr) ((void)(cmd), (void)(ptr), 0L)\n'
+                            '#include "susfs_runtime_probe.h"\nint main(void) { return susfs_runtime_probe(); }\n')
+        binary = self.d / 'empty'
+        subprocess.run(['cc', '-Wall', '-Wextra', '-Werror', '-Itests/fixtures', str(source), '-o', str(binary)], check=True)
+        r = subprocess.run([str(binary)], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn('SUSFS_RUNTIME_FAIL', r.stdout)
+        self.assertNotIn('SUSFS_RUNTIME_PASS', r.stdout)
 
     def test_workflow_gate_order_and_no_oplus_leak(self):
         import yaml

@@ -8,7 +8,7 @@
     "RedMagic",
     "Lenovo"
   ],
-  "qualification": "blocked-real-qualification",
+  "qualification": "active-probe-qualification-pending",
   "release": "6.1.182-android14-11-gdd2874e8da55",
   "localversion": "-android14-11-gdd2874e8da55",
   "source": {
@@ -37,8 +37,8 @@
   },
   "patches": {
     "oplus": false,
-    "qualified": false,
-    "qualification_note": "No-log fallbacks and synchronized AOSP ThinLTO passed; new end-to-end blocker is recorded below. No ci-verified release.",
+    "qualified": true,
+    "qualification_note": "Pinned no-log stack built with Google ABI 0/0; active read-only SUSFS UAPI probe required before ci-verified.",
     "bakasu": {
       "url": "https://github.com/Baka-SU/BakaSU.git",
       "commit": "cac1e79355ef451539f5c5ba9dc2bda1c64069de"
@@ -109,15 +109,12 @@
     }
   },
   "runtime_evidence": null,
-  "status": "blocked",
+  "status": "qualifying",
   "provenance": {
     "source_url": "https://android.googlesource.com/kernel/common/+/dd2874e8da554a477f07d28d622ef621f6a3dc6c",
     "run": 46228739098,
     "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46228739098",
     "log_sha256": "6d0011d54c1fc3aa7ee9ae91b704c0064fd372d6167084e16fab5b379d925755"
   },
-  "lto_mode": "thin",
-  "blockers": [
-    "Real QEMU reached /init and clean poweroff; KernelSU init observed, but no SUSFS initialization evidence with CONFIG_KSU_SUSFS_ENABLE_LOG=n. Strict runtime gate failed; no log enabling or acceptance bypass."
-  ]
+  "lto_mode": "thin"
 }

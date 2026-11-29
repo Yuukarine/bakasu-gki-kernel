@@ -39,7 +39,8 @@ fn version_strings(data: &[u8]) -> Vec<String> {
             .position(|b| *b == 0 || *b == b'\n' || *b == b'\r' || *b == b' ' || *b == b'\t')
             .map_or(data.len(), |n| start + n);
         if let Ok(value) = String::from_utf8(data[start..end].to_vec()) {
-            if !result.contains(&value) {
+            // Exact legacy linux_proc_banner release placeholder, not a real UTS.
+            if value != "%s" && !result.contains(&value) {
                 result.push(value);
             }
         }
@@ -761,6 +762,21 @@ mod tests {
         ])
         .is_err());
         let _ = fs::remove_file(path);
+    }
+
+    #[test]
+    fn legacy_release_template_is_not_a_second_uts() {
+        let real = "Linux version 5.15.223-android13-8-g7f10d301a299 (build-user@build-host) (clang version 14.0.7, LLD 14.0.7) #1 SMP PREEMPT Thu Nov 26 04:07:12 UTC 2026";
+        let data = format!("Linux version %s (%s) (%s) %s\0{real}\0");
+        assert_eq!(
+            version_strings(data.as_bytes()),
+            vec!["5.15.223-android13-8-g7f10d301a299"]
+        );
+        assert_eq!(full_banner(data.as_bytes(), None).unwrap(), real);
+        assert!(version_strings(b"Linux version %s-dirty\0")[0].contains("dirty"));
+        let conflict = format!("{data}Linux version 5.15.223-other\0");
+        assert_eq!(version_strings(conflict.as_bytes()).len(), 2);
+        assert!(full_banner(b"Linux version %s (%s) (%s) %s\0", None).is_err());
     }
 
     #[test]

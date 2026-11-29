@@ -1,4 +1,5 @@
 /* Minimal ARM64 QEMU PID1; build with cross GCC, not the kernel toolchain. */
+#include "susfs_runtime_probe.h"
 #include <stdio.h>
 #include <fcntl.h>
 #include <stdlib.h>
@@ -18,7 +19,9 @@ int main(void) {
     }
     if (console > 2) close(console);
     sleep(3);
-    puts("KTOOL_INIT_OK"); puts("KTOOL_POWEROFF"); fflush(stdout);
+    puts("KTOOL_INIT_OK");
+    if (susfs_runtime_probe()) { fflush(stdout); return 1; }
+    puts("KTOOL_POWEROFF"); fflush(stdout);
     reboot(RB_POWER_OFF);
     return 1;
 }
