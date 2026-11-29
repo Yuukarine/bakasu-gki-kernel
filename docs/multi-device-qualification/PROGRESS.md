@@ -10,7 +10,7 @@ original AK3 scripts, test01–05 artifacts and sim_baseline/sim_debug remain im
 | 2 Five AOSP targets | RUNNING | Requalify build→Google ABI→active QEMU→guarded multi-format staging |
 | 3 Oplus expansion | BLOCKED | Require independently verified ROM consumer/protected baseline |
 | 4 Native 6.18 | RUNNING | Investigate pinned native toolchain and compatible SUSFS source |
-| 5 Staging/gates | PENDING | Hash-bound manifests, negative fixtures, full local/CI gates |
+| 5 Staging/gates | RUNNING | Hash-bound manifests, negative fixtures, full local/CI gates |
 | 6 Preservation/report | PENDING | Ref/tag/release inventory, immutable hashes, cleanup |
 
 ## Integration discovery
@@ -36,3 +36,10 @@ from exact superproject. Exact `git apply --check` of SUSFS6.12 fails in 8 paths
 including XArray mount-ID allocation and changed namei/readdir/stat interfaces.
 Incomplete port is diagnostic-only, not integrated or marked qualified. A separate
 pristine native build/probe-negative workflow will establish toolchain/CRC evidence.
+
+Checkpoint host regression: 13 Rust /38 multi-GKI /12 shell suites PASS, complete
+fmt/clippy/ShellCheck/actionlint/YAML/diff PASS. Guard transaction observed on the
+same Samsung input: BASELINE `CORE_TOUCHED\nFLASH\n` exit0; MODIFIED abort exit1
+before core; ROLLBACK restored baseline output/exit0 and hashes/modes.
+Ace offline recheck: 15,615 stock exports plus3,081 WLAN and2,642 cellular imports
+zero errors; protected330, rfkill15/TIPC4, manual SELinux5/5; ZIP unchanged.

@@ -13,5 +13,17 @@
   "blockers": [
     "No Pixel10/G5 row in fetched official supported build-combinations table",
     "Exact released device manifest and consumer ABI evidence must precede target enrollment"
+  ],
+  "community_leads": [
+    {
+      "url": "https://github.com/azagramac/pixel10-kernel-aosp",
+      "tree_commit": "6f689be7fa23ce6c6a30a5895e290c3892706486",
+      "observed_aosp_makefile": "6.6.82",
+      "status": "community tarball mirror; official manifest/firmware provenance not verified"
+    },
+    {
+      "url": "https://github.com/hworr93/Pixel10-Laguna-GKI6.6-Builder",
+      "status": "KSUN/BBRv3 recipes, not compatible with BakaSU-only ABI-preserving contract; not imported"
+    }
   ]
 }

@@ -75,3 +75,13 @@ Bản tải nguyên văn, SHA256, HTTP status lưu trong
 `artifacts/multi-device-qualification/research/sources.json`; inventory Git refs,
 GitHub API và Telegram lưu cùng thư mục evidence. Telegram chỉ là đầu mối tìm
 nguồn, không phải bằng chứng ABI/build. Telegram không tìm thấy `Pixel BakaSU`.
+
+### Pixel10/G5: kết quả tìm kiếm mở rộng
+
+GitHub tìm được `azagramac/pixel10-kernel-aosp` (tree
+`6f689be7fa23ce6c6a30a5895e290c3892706486`), mô tả mirror tarball `muzel`
+cho frankel/blazer/mustang/rango; Makefile `aosp/` quan sát **6.6.82**.
+Đây là lead mã nguồn cộng đồng, chưa có đối chứng tarball hash/manifest chính chủ
+và firmware consumer ABI. Không gán SHA mirror thành SHA Google chính thức.
+Builder Laguna khác đề xuất KSUN/BBRv3 và thậm chí đoạn patch5.15 dưới mục6.6;
+không nhập recipe đó vào BakaSU Golden Stack. Descriptor G5 giữ BLOCKED và lưu lead.
