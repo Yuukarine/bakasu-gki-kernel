@@ -7,7 +7,7 @@ import re
 import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-KMIS = ('android12-5.10', 'android13-5.15', 'android14-6.1', 'android15-6.6', 'android16-6.12', 'android17-6.18')
+KMIS = ('android12-5.10', 'android13-5.15', 'android14-6.1', 'android15-6.6', 'android16-6.12')
 GATES = {'toolchain_version', 'abi_kmi', 'kconfig', 'boot_smoke', 'ak3'}
 
 
@@ -49,9 +49,8 @@ def profile(path):
         require(p['source']['url'] == 'https://android.googlesource.com/kernel/common', 'AOSP must use Google common')
         require(not p.get('oplus') and not p['patches'].get('oplus'), 'Oplus patch leakage')
         require(p['safety']['required'].get('CONFIG_HZ_250') == 'y', 'AOSP HZ contract missing')
-        if p['kmi'] != 'android17-6.18':
-            require(p.get('lto_mode') == ('none' if p['kmi'] == 'android16-6.12' else 'thin'),
-                    'AOSP profile must match branch-native CRC/LTO recipe')
+        require(p.get('lto_mode') == ('none' if p['kmi'] == 'android16-6.12' else 'thin'),
+                'AOSP profile must match branch-native CRC/LTO recipe')
     else:
         require(p['oplus']['baseline_protected'] is True, 'Oplus requires baseline_protected')
         require(p['oplus']['consumer_sets'] and p['oplus']['protected_remaining'] > 0,
@@ -126,7 +125,7 @@ def config_baseline_gate(p, path, baseline):
     require(sha(baseline) == p['abi']['config_sha256'], 'baseline config not pinned')
     cfg = config_gate(p, path)
     reference = parse_config(baseline)
-    if p['route'] == 'aosp' and p['kmi'] != 'android17-6.18':
+    if p['route'] == 'aosp':
         from normalize_aosp_lto import choices
         expected_mode = 'none' if p['kmi'] == 'android16-6.12' else 'thin'
         require(p.get('lto_mode') == expected_mode, 'AOSP LTO mode contract missing')

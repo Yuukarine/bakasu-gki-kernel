@@ -39,11 +39,9 @@ SM8475/8550/8650/8750 có discovery source pins, nhưng chưa có ROM consumer/p
 baseline độc lập. Tất cả descriptor mới BLOCKED, không sao chép allowlist Ace3V
 mù hoặc bỏ cổng consumer. Xem ma trận Oplus và điều kiện mở khóa từng SKU.
 
-## Android17 /6.18
+## Android17 / 6.18
+Retired from active staging. No profile, workflow target, or release artifact is included. Historical research remains outside the staging matrix.
 
-Có Google baseline10.029 exports, Clang22/LLD22, Rust1.91.1.p4, musl pahole1.27.
-Port SUSFS chưa qualification; diagnostic pristine không phải SUSFS-ready kernel.
-Không gắn nhãn `ci-verified` hoặc `QEMU+SUSFS PASS` khi active probe chưa thành công.
 
 ## Quy trình sau khi có lệnh phát hành riêng
 
@@ -72,4 +70,4 @@ gh release create "$APPROVED_TAG" approved-gki-ci-bundle.tar.gz \
   --notes-file docs/multi-device-qualification/DRAFT_RELEASE_NOTES.md
 ```
 
-Không đưa Pixel/Oplus discovery hay6.18 vào bundle được gắn nhãn ci-verified.
+Không đưa Pixel/Oplus discovery hoặc retired branches vào bundle được gắn nhãn ci-verified.

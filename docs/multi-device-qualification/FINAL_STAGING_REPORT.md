@@ -94,12 +94,9 @@ ZIP `/home/yuukari_ne/My-Project/custom-phone/kernel-build/local-builds/test-05/
 Pixel: 8 manifest chính chủ đã ghim; bảng Google Android16 ánh xạ Pixel6–9 sang android14-6.1, không suy từ launch kernel. Discovery này không bao trùm profile firmware4K mới ở profiles/pixel/qualified/. Consumer ABI cho hai firmware cụ thể đã được bổ sung ở đợt tiếp nối; vẫn không tuyên bố QEMU đã chạy Tensor modem/sensor/camera. Akita có unresolved common ref; Pixel10 community source6.6.82 chỉ là lead, không giả mạo official SHA. Xem `01-device-compatibility-matrix.md` và `pixel-manifest-pins.json`.
 Oplus: 4 nguồn official SM8475/8550/8650/8750 đã ghim và kiểm Makefile/build.config. Chưa enroll bộ stock Module.symvers + ROM consumers/protected policy riêng đủ kiểm chứng; descriptor từ chối build-ready. Không copy allowlist/rfkill/TIPC/SELinux của Ace3V sang SoC khác. Xem `02-oneplus-oplus-matrix.md`. Không có Image/CI/CRC/QEMU nào được bịa cho13 descriptor này.
 
-## 6.18 — kết quả nghiên cứu riêng
-Google common `531718cea1e32dd7cc6c91731f0f6a07c8aae153`, release mục tiêu `6.18.39-android17-6-g531718cea1e3`; **Google baseline thật có10.029 exports**, không còn lý do “chưa có baseline”. Clang/LLD22.0.2r596125, Rust1.91.1.p4, pahole1.27 native musl đã xác minh.
-SUSFS6.12 `936738f95f99304812a1a6056ee89a30edefb247` không apply sạch ở8path; mount-ID XArray/ownership, hlist/lifetime, namei/readdir/readlink/statx/GUP thay API. Partial trial không được adopt. Chưa có port BakaSU inline+SUSFS6.18 đã qualification. KSUN LKM hoặc fork skipSUSFS không thay thế stack.
-Native diagnostic run46264123513 lỗi pha host do trộn glibc Rust libc++ vào musl pahole qua LD_LIBRARY_PATH. Sửa môi trường loader riêng, không hạ toolchain; test regression mới PASS. Retry46265263820 là **pristine diagnostic, không KSU/SUSFS**, không được cấp ci-verified dù build/ABI pristine thành công.
-Trạng thái retry tại checkpoint: `completed` / `success`. Terminal evidence: build pristine PASS, Google10.029refs missing=0/CRC=0; Image SHA256 `23577b87a418ba5df2146891b105f3da5620cbefbe82a8ef00c3218bcfbf8570`. QEMU negative lên `/init`, probe trả `SUSFS_RUNTIME_FAIL: absent/uninitialized/invalid UAPI reply`; init exit1 dẫn đến panic dự kiến. Một control init riêng đã boot và poweroff sạch tại host (exit0, không panic/oops/warning), **không có KSU/SUSFS**. Đây không phải clean ActiveSUSFS qualification. Exact logs: `618-native-terminal.json`, `native618-control-exact.json` và CI build log trong evidence directory.
-Xem `03-kernel-6.18-research.md` và actual logs trong `artifacts/multi-device-qualification/`.
+## Android17 / 6.18 — retired from active staging
+
+Android17/6.18 remains historical research evidence only and is not a profile, workflow target, ABI baseline, fixture, or staging artifact. The active staging matrix is intentionally limited to AOSP 5.10, 5.15, 6.1, 6.6, 6.12, Pixel 7/8 4K, and the offline Oplus enrollment path. Historical notes remain in `docs/multi-device-qualification/03-kernel-6.18-research.md` outside the active staging surface.
 
 ## LTO6.12
 Giữ native LTO=none: Rust+MODVERSIONS yêu cầu GENDWARFKSYMS và GENDWARFKSYMS phụ thuộc !LTO. ThinLTO trial cũ20missing/10.699drift; build mới noLTO10.719refs0/0. Không dùng thay đổi Kconfig để né struct/KMI gate.
@@ -121,7 +118,7 @@ for d in staging-next/android*; do (cd "$d" && sha256sum -c SHA256SUMS.txt) || e
 # Sau GO riêng mới dùng APPROVED_TAG / QUALIFIED_FEATURE_SHA và notes đã duyệt.
 ```
 
-Không ghi `ALL_MULTI_DEVICE_AND_618_COMPLETE` khi Pixel/Oplus/SUSFS6.18 chưa có toàn bộ kết quả yêu cầu.
+Active staging is complete only for the five enrolled AOSP branches plus the explicitly qualified Pixel and offline Oplus surfaces.
 
 ## Trạng thái bảo toàn và checkpoint cuối
 
@@ -194,16 +191,9 @@ CI validation cuối của commit báo cáo được theo dõi riêng, Run ID b�
 
 ## Tiếp tục sau bfbcc06 — 3 nút thắt được xử lý trung thực
 
-### 6.18
-Đã khôi phục đúng common `531718cea1e32dd7cc6c91731f0f6a07c8aae153`, SUSFS
-`936738f95f99304812a1a6056ee89a30edefb247` và BakaSU
-`cac1e79355ef451539f5c5ba9dc2bda1c64069de`. Chạy lại `git apply --reject`
-trên bản sao: exit **1**, đúng 8 reject paths (`fs/Makefile`, `fs/namei.c`,
-`fs/namespace.c`, `fs/open.c`, `fs/readdir.c`, `fs/stat.c`, `mm/memory.c`,
-`security/selinux/hooks.c`). No-log signatures được kiểm tra trên source SUSFS tạm,
-nhưng chưa tích hợp vào native 6.18. Vì vậy không tạo build/ZIP, không ghi `0/0`
-được port stack, không nâng `ci-verified`. Pristine Run `46265263820` vẫn chỉ là
-Google baseline diagnostic 10.029 symbols 0/0 với active SUSFS negative control.
+### Retired Android17 / 6.18
+The retired branch has no active staging entry or qualification claim. Historical apply-reject evidence is retained outside the active matrix for audit provenance.
+
 
 ### 4K Page-Size Guard
 Universal renderer mới chèn guard trước `ak3-core`, sau Samsung/KMI identity:

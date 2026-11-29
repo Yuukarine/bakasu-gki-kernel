@@ -73,16 +73,6 @@ class MultiGki(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'changed'):
             staging_index(self.d)
 
-    def test_native618_musl_environment_does_not_mix_glibc_libraries(self):
-        from research_gki_618 import native_environment
-        p = profile(ROOT / 'profiles/gki/android17-6.18.yaml')
-        env = native_environment(self.d, p, dict(PATH='/usr/bin', LD_LIBRARY_PATH='/unrelated/glibc'))
-        self.assertEqual(env['LD_LIBRARY_PATH'], '')
-        self.assertIn('/tools/linux_musl-x86/bin/pahole', env['PAHOLE'])
-        self.assertIn('/rust/1.91.1.p4/bin', env['PATH'])
-        self.assertTrue(env['LIBCLANG_PATH'].endswith('/clang/clang-r596125/lib'))
-        self.assertEqual(env['KBUILD_GENDWARFKSYMS_STABLE'], '1')
-
     def test_device_discovery_cannot_be_promoted_or_build(self):
         from verify_device_candidate import candidate
         descriptors = list((ROOT / 'profiles/pixel').glob('*.json')) + list((ROOT / 'profiles/oplus/discovery').glob('*.json'))
@@ -146,9 +136,9 @@ class MultiGki(unittest.TestCase):
                 self.assertEqual(p['oplus']['allowlist'], {'rfkill': 15, 'tipc': 4})
                 self.assertEqual(p['compiler']['clang'], 170002)
                 self.assertEqual(p['compiler']['pahole'], 123)
-        self.assertEqual(len(list((ROOT / 'profiles/gki').glob('*.yaml'))), 6)
+        self.assertEqual(len(list((ROOT / 'profiles/gki').glob('*.yaml'))), 5)
 
-    def test_all_six_official_reference_counts_hashes_and_source_commits(self):
+    def test_all_five_official_reference_counts_hashes_and_source_commits(self):
         for path in (ROOT / 'profiles/gki').glob('*.yaml'):
             p = profile(path)
             directory = ROOT / 'configs/abi/gki' / p['kmi']
@@ -392,7 +382,7 @@ class MultiGki(unittest.TestCase):
         self.assertEqual(baseline.read_bytes(), candidate.read_bytes())
         p['abi']['config_sha256'] = sha(baseline)
         config_baseline_gate(p, candidate, baseline)
-        for wrong in (self.op, ROOT / 'profiles/gki/android17-6.18.yaml'):
+        for wrong in (self.op, ROOT / 'profiles/oplus/ace3v-6.1.118.yaml'):
             before = candidate.read_bytes()
             result = subprocess.run([sys.executable, 'scripts/normalize_aosp_lto.py',
                                      '--profile', str(wrong), '--config', str(candidate)],
@@ -601,8 +591,6 @@ class MultiGki(unittest.TestCase):
         legacy = profile(ROOT / 'profiles/gki/android12-5.10.yaml')
         for path in (ROOT / 'profiles/gki').glob('*.yaml'):
             p = profile(path)
-            if p['kmi'] == 'android17-6.18':
-                continue
             values = dict(p['safety']['required'])
             values.update(CONFIG_CLANG_VERSION=str(p['compiler']['clang']),
                           CONFIG_LLD_VERSION=str(p['compiler']['lld']))
