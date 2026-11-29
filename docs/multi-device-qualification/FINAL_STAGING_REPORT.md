@@ -232,7 +232,7 @@ và Oplus offline enrollment path.
 ### Validation cuối thực tế
 
 Commit `ba778689d892156c7a9e3a453d3d561ba97af0cd` đã PASS:
-- `ci-validate` Run **46275969803** — completed/success.
+- `ci-validate` Run **46276158390** — completed/success.
 - `qualify-pixel-consumers` Run **46275687419** — completed/success.
 
 ci-validate chạy trên commit này; Pixel qualification Run **46275687419** vẫn là workflow thành công của commit parent b6 với đúng artifact parent, không có thay đổi kernel giữa hai commit; không release/tag/main merge.
