@@ -1,0 +1,22 @@
+# Multi-device staging qualification
+
+Baseline: `9b7ddedb696480f6a8c7dde55426946f4fb53bc1`, branch `feat/multi-gki-architecture`.
+Staging only: no release, tags, main merge, adb or fastboot. Ace3V profile,
+original AK3 scripts, test01–05 artifacts and sim_baseline/sim_debug remain immutable.
+
+| Phase | State | Evidence / next action |
+|---|---|---|
+| 1 Device/source audit | RUNNING | Official source inventory, Pixel/Tensor and Oplus isolation |
+| 2 Five AOSP targets | PENDING | Requalify build→Google ABI→active QEMU→guarded multi-format staging |
+| 3 Oplus expansion | PENDING | Require independently verified ROM consumer/protected baseline |
+| 4 Native 6.18 | PENDING | Investigate pinned native toolchain and compatible SUSFS source |
+| 5 Staging/gates | PENDING | Hash-bound manifests, negative fixtures, full local/CI gates |
+| 6 Preservation/report | PENDING | Ref/tag/release inventory, immutable hashes, cleanup |
+
+## Integration discovery
+- Loaded project BakaSU/GKI skill and installed `find-skills` skill.
+- `autoskills` executable/integration not installed (exit 127); tool catalog has no such integration.
+  Local equivalent: select project-specific skill, inspect active gates and preserve evidence.
+- Existing five successful builds retained as historical evidence only; new guarded packaging
+  requires fresh qualification. Never promote physical-device compatibility from QEMU alone.
+- Four transaction roles extended at `artifacts/test05-transaction/`; previous ledger preserved.
