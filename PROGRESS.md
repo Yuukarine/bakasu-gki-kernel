@@ -576,3 +576,13 @@ hashes unchanged. Four-role copy/patch/rollback probe recorded and reopened.
 - AOSP integration now repairs only copied fs/susfs.c with signature-matched do {} while (0) fallbacks; upstream cache, enabled code and Oplus remain untouched. Unknown disabled behavior/signature rejects rather than replacing code.
 - Regression: all four macros off/on, no evaluation of disabled arguments, statement/else safety, missing/signature/unknown-contract rejection, idempotence. Five actual pinned macro blocks compile with -Wall -Wextra -Wunused -Werror.
 - No logs enabled, no KMI gate relaxed. Five profiles source-ready only; actual ABI/QEMU/AK3 evidence pending. 6.18 unchanged BLOCKED.
+
+## SUSFS no-log retry — results
+- Macro fallback fix95ec5d9 CI46221600274 PASS. Full local gate suite PASS.
+- Independent pristine Google configs enrolled without candidate inputs; original Google CRC baselines unchanged.
+- android14-6.1: BLOCKED run=46221628477; ABI/QEMU/package not passed; see docs/multi-gki-rollout/FINAL_RELEASE_REPORT.md for literal failure.
+- android15-6.6: BLOCKED run=46221954617; ABI/QEMU/package not passed; see docs/multi-gki-rollout/FINAL_RELEASE_REPORT.md for literal failure.
+- android16-6.12: BLOCKED run=46222578603; ABI/QEMU/package not passed; see docs/multi-gki-rollout/FINAL_RELEASE_REPORT.md for literal failure.
+- android13-5.15: BLOCKED run=46223546882; ABI/QEMU/package not passed; see docs/multi-gki-rollout/FINAL_RELEASE_REPORT.md for literal failure.
+- android12-5.10: BLOCKED run=46224064057; ABI/QEMU/package not passed; see docs/multi-gki-rollout/FINAL_RELEASE_REPORT.md for literal failure.
+- Ace3V unchanged: stock15615/WLAN3081/radio2642 missing_provider=0 missing_symbol=0 changed_crc=0; SELinux5/5 protected330/rfkill15/TIPC4; ZIP77c823cf…f0ef. main/tag unchanged.

@@ -1,120 +1,164 @@
-# Báo cáo phát hành và qualification multi-GKI — 2026-11-29
+# Qualification retry — SUSFS no-log fallbacks (2026-11-29)
 
-## Kết quả thực tế
+## Kết luận mới nhất
 
-**Ace 3V test-05 đã phát hành stable. Sáu nhánh AOSP đều BLOCKED; chưa có
-artifact AOSP ci-verified và chưa có QEMU AOSP PASS.** Chiến dịch đã xử lý đủ
-bốn pha và sáu nhánh theo thứ tự; trạng thái hoàn tất chiến dịch không có nghĩa
-mọi nhánh đã build thành công. Không hạ gate để đổi kết quả này.
+Macro fallback AOSP đã sửa tại `95ec5d917b4c97be63fa3f18def20fc9ee6378b2`.
+**Chưa có AOSP ci-verified**: các kết quả BLOCKED bên dưới là kết quả gate thật,
+không phải build/ABI/QEMU thành công. Không hạ gate, không bật SUSFS logging,
+không chỉnh mã nguồn/kernel config/build input Ace3V. 6.18 giữ nguyên BLOCKED.
 
-## Phase A — stable Ace 3V
+## Bản vá và kiểm thử
 
-- Main/tag commit: `cd676aa08150c627de84796104ed4baa6aed00b6`.
-- Annotated tag: `v1.0.0-ace3v-6.1.118`.
-- CI main [46216622147](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46216622147): PASS.
-- [GitHub Release](https://github.com/Yuukarine/bakasu-gki-kernel/releases/tag/v1.0.0-ace3v-6.1.118)
-  đã đính kèm ZIP nguyên bản và `.sha256`; digest trên GitHub khớp bản local.
-- Artifact build gốc: [46146512176](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46146512176), source orchestration `f26f3f41e252406cd450d091fb559b1206d78645`.
-- Runtime 4G + gọi thoại + Wi-Fi: **chủ máy xác nhận**, được pin vào đúng Image;
-  không trình bày như một phép đo ADB mới. Chỉ PJF110 / ColorOS16 / `6.1.118-android14-11-o`.
-- ZIP: `/home/yuukari_ne/My-Project/custom-phone/kernel-build/local-builds/test-05/ace3v-ak3-test-05.zip`
-- SHA256: `77c823cffaec54f47da3a18240ac2c7a2fc2376660122d204bf53679da62f0ef`.
+- Quét toàn bộ `kernel_patches` (.c/.h/.patch) của cả năm SUSFS SHA ghim: mỗi
+  nhánh có 5 tệp; tất cả 131 dòng chứa macro nằm ở `fs/susfs.c`. Cả năm đều
+  định nghĩa LOGI/LOGE/LOGI_RL/LOGE_RL ở nhánh bật log, nhưng chỉ LOGI/LOGE rỗng
+  ở nhánh tắt log; gọi LOGI_RL không điều kiện ở dòng78/155.
+- Chỉ bản sao AOSP `fs/susfs.c` được sửa sau strict patch apply. Nhánh `#else`
+  nhận đủ bốn macro `(fmt, ...) do {} while (0)`; bật log/hook/phần còn lại và
+  cache upstream giữ nguyên. Không thêm export, không thay cấu trúc/KMI.
+- Parser kiểm tra đầy đủ tập macro/signature, từ chối body tắt log không nhận
+  diện và caller không có định nghĩa. Áp dụng lại cho kết quả giống hệt.
+- Host compile năm macro block thật với `-Wall -Wextra -Wunused -Werror`: PASS.
+  Regression off/on, if/else, tham số bị loại bỏ không đánh giá, missing/signature,
+  unknown contract và idempotence: PASS. 25 multi-GKI tests, 12 Rust tests,
+  12 shell suites, ShellCheck, actionlint, YAML, shell syntax, diff check: PASS.
+- CI bản vá [46221600274](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46221600274): PASS.
+- Log local giữ ở `artifacts/susfs-nolog-retry/`; provenance đầu vào ABI nằm trong
+  `configs/abi/gki/*/provenance.json`. Các số baseline là exports có CRC thật từ
+  STG/XML Google, không phải candidate exports.
 
-## Phase B/C — ma trận 7 target
+## Ma trận 7 target mới nhất
 
-Số baseline AOSP là số ELF exports có CRC thật trong ABI reference Google tại
-exact source SHA (STG cho6.1+, XML cho5.10/5.15), không phải số candidate exports.
-`N/A` nghĩa chưa đo được, tuyệt đối không thay bằng0. Toolchain AOSP trong bảng
-là pin yêu cầu; chỉ6.1/6.6 đã vượt toolchain trên Actions; pahole6.12 đã chạy host.
+`N/A` = chưa đo. Không có Image mới thì không có full Linux banner hoặc SHA256 ZIP.
+Enrollment .config chỉ là cấu hình Google pristine, không phải build qualification.
 
-| Target / upstream | Common SHA | Clang / pahole | ABI reference và kết quả | QEMU thật | Trạng thái / nguyên nhân | Run qualification | SHA256 AK3 |
-|---|---|---|---|---|---|---|---|
-| Ace3V 6.1.118 / OnePlus | `65c3035422d899d95bfde4e30dc426712ffe52f2` | r487747c17.0.2 /1.23 | stock15.615 + WLAN3.081 + cellular2.642/46: missing=0,CRC=0 | N/A; runtime chủ máy xác nhận | **stable**, bản gốc không đổi | build46146512176; CI46216622147 | `77c823cffaec54f47da3a18240ac2c7a2fc2376660122d204bf53679da62f0ef` |
-| android12-5.10 | `4c7c54d5282535632ad82a459d9a58e130a0452c` | r416183b 12.0.5 / v1.19 | 7,298 enrolled; missing/CRC=N/A | NOT_RUN (job skipped) | **BLOCKED**: SUSFS no-log không tương thích; source/readiness chặn | [46219740678](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46219740678) | Không có artifact |
-| android13-5.15 | `7f10d301a2991079a8f0cdae012be88fd43f939c` | r450784e 14.0.7 / v1.23 | 8,714 enrolled; missing/CRC=N/A | NOT_RUN (job skipped) | **BLOCKED**: SUSFS no-log không tương thích; source/readiness chặn | [46219680910](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46219680910) | Không có artifact |
-| android14-6.1 | `dd2874e8da554a477f07d28d622ef621f6a3dc6c` | r487747c 17.0.2 / v1.23 | 8,912 enrolled; missing/CRC=N/A | NOT_RUN (job skipped) | **BLOCKED**: SUSFS_LOGI_RL: compile thất bại | [46217722232](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46217722232) | Không có artifact |
-| android15-6.6 | `3cd1706664f344d49a9e203497481f40873e7b92` | r510928 18.0.0 / v1.25 | 9,593 enrolled; missing/CRC=N/A | NOT_RUN (job skipped) | **BLOCKED**: SUSFS no-log không tương thích; source/readiness chặn | [46219032542](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46219032542) | Không có artifact |
-| android16-6.12 | `5a9b268fa91d4a7dd6501b35be8cd969e4cff1fd` | r536225 19.0.1 / v1.25 | 10,719 enrolled; missing/CRC=N/A | NOT_RUN (job skipped) | **BLOCKED**: SUSFS no-log không tương thích; source/readiness chặn | [46219595504](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46219595504) | Không có artifact |
-| android17-6.18 | `531718cea1e32dd7cc6c91731f0f6a07c8aae153` | r596125 22.0.2 / chưa qualified | 10,029 enrolled; missing/CRC=N/A | NOT_RUN (job skipped) | **BLOCKED**: Chưa có SUSFS6.18; legacy pahole path404 | [46219795653](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46219795653) | Không có artifact |
+| Target | Common SHA | Google CRC reference | missing / CRC drift | QEMU ARM64 thật | Trạng thái / run | SHA256 AK3 |
+|---|---|---:|---|---|---|---|
+| Ace3V test-05 | `65c3035422d899d95bfde4e30dc426712ffe52f2` | stock15.615 + WLAN3.081 + cellular2.642/46 | 0 / 0 (offline kiểm lại) | N/A; runtime 4G/thoại/Wi-Fi do chủ máy nghiệm thu | stable; build46146512176; CI main46216622147 | `77c823cffaec54f47da3a18240ac2c7a2fc2376660122d204bf53679da62f0ef` |
+| android14-6.1 | `dd2874e8da554a477f07d28d622ef621f6a3dc6c` | 8,912 | N/A / N/A | NOT_RUN; skipped | **BLOCKED**; [46221628477](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46221628477) | N/A |
+| android15-6.6 | `3cd1706664f344d49a9e203497481f40873e7b92` | 9,593 | N/A / N/A | NOT_RUN; skipped | **BLOCKED**; [46221954617](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46221954617) | N/A |
+| android16-6.12 | `5a9b268fa91d4a7dd6501b35be8cd969e4cff1fd` | 10,719 | N/A / N/A | NOT_RUN; skipped | **BLOCKED**; [46222578603](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46222578603) | N/A |
+| android13-5.15 | `7f10d301a2991079a8f0cdae012be88fd43f939c` | 8,714 | N/A / N/A | NOT_RUN; skipped | **BLOCKED**; [46223546882](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46223546882) | N/A |
+| android12-5.10 | `4c7c54d5282535632ad82a459d9a58e130a0452c` | 7,298 | N/A / N/A | NOT_RUN; skipped | **BLOCKED**; [46224064057](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46224064057) | N/A |
+| android17-6.18 | `531718cea1e32dd7cc6c91731f0f6a07c8aae153` | 10,029 | N/A / N/A | NOT_RUN; skipped | **BLOCKED**; [46219795653](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46219795653) (giữ từ chiến dịch trước) | N/A |
 
-### Bằng chứng nguồn và log
+### Bằng chứng theo thứ tự qualification
 
-- 6.1: enrollment pristine config [46217367210](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46217367210) PASS.
-  Build thật chạy compiler rồi dừng ở `fs/susfs.c:78:2` và `155:2`:
-  `error: call to undeclared function 'SUSFS_LOGI_RL'; ISO C99 and later do not support implicit function declarations`.
-- 6.6: enrollment [46218613412](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46218613412) PASS;
-  cổng mới chặn trước compile:
-  `AOSP STACK: FAIL: upstream SUSFS no-log build unsupported: missing disabled macro(s): SUSFS_LOGI_RL`.
-- 6.12/5.15/5.10: tải trực tiếp `kernel_patches/fs/susfs.c` tại từng SUSFS SHA đã pin;
-  cùng định nghĩa `_RL` chỉ có khi ENABLE_LOG bật, thiếu fallback khi tắt. Host guard
-  trả exit1, không thay byte nguồn, sau đó workflow readiness từ chối profile BLOCKED.
-  Đây **không** được ghi là đã build Image hoặc đo ABI/QEMU.
-- 6.18: Google common/manifest/superproject thực sự có nhánh. Không tuyên bố nhánh
-  chưa tồn tại hoặc KMI đã đóng băng. SUSFS API chưa có `gki-android17-6.18`;
-  build-tools pin không có `linux-x86/bin/pahole`, constants đã chuyển sang Bazel.
-- Pin và latest6.1 SUSFS đều được kiểm tra: cùng lỗi no-log. Không bật ENABLE_LOG,
-  không chèn sửa C để né ràng buộc bảo toàn. Dry-run patch sạch không đồng nghĩa
-  compile thành công; thêm guard sau lỗi thực tế thay vì tiếp tục tạo artifact giả.
-- HTTP429 tải nguồn đã retry bằng nguồn dự phòng và query khác. Mọi target file
-  trong năm dry-run đã tải đầy đủ trước khi ghi git-apply PASS; không gọi lỗi tải
-  thiếu file là lỗi patch. Tên symbol đơn thuần không được dùng làm bằng chứng CRC.
-- Cấu hình enroll6.1/6.6 là `make gki_defconfig` trên Google pristine với compiler
-  đúng pin, **không phải .config production tải từ Google**. Recipe cho LTO_NONE
-  khác Golden ThinLTO: gate đối chiếu giữ nguyên; cần qualify recipe Kleaf/config
-  canonical, không sửa baseline theo candidate để ép PASS.
+#### android14-6.1
 
-Chi tiết source URLs/SHA256, macro preflight, failed step, skipped QEMU, build head
-và trích log: [QUALIFICATION_RESULTS.json](QUALIFICATION_RESULTS.json).
-Provenance CRC độc lập: `configs/abi/gki/*/provenance.json`.
+- Clang/LLD: clang-r487747c / 17.0.2; pahole v1.23.
+- Release đích (chưa có Image/banner đo được): `6.1.182-android14-11-gdd2874e8da55`.
+- Full banner thực tế: N/A; Image/ZIP chưa được tạo.
+- Log nguyên văn:
 
-## Phase D — kiểm chứng và bảo toàn
+```text
+build	Build GKI	2026-11-29T03:47:06.1093697Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN
+build	Build GKI	2026-11-29T03:47:06.1209765Z ##[error]Process completed with exit code 1.
+```
 
-- Rust fmt, clippy --all-targets --locked -D warnings,12 unit tests và release build: PASS.
--23 tests multi-GKI,12 shell suites; fixture bootv3/v4 x raw/gzip/lz4/legacy x6 OEM
-  x6 KMI; sh/bash syntax, ShellCheck, actionlint, YAML, git diff --check: PASS.
-- Reopen ZIP test05, `sha256sum -c`, `unzip -tq`, raw ARM64 Image, embedded IKCONFIG
-  đúng tệp đối chiếu và release chính xác `6.1.118-android14-11-o-gac2e718ebee6`: PASS.
-- Full stock table15.615: missing_stock=0 changed_crc=0. WLAN3.081/16 và cellular
-  2.642/46: missing_provider=0 missing_symbol=0 changed_crc=0, chạy lại cả với
-  exports phục hồi trực tiếp từ Image. Không nhầm359 exports module với symbol mất.
-- Giữ349 pristine protected entries trừ đúng rfkill15/TIPC4, còn330 byte-exact;
-  SELinux manual5/5 từ log thật của bản gốc. Không thay C/Kconfig/2 anykernel.sh,
-  Clang17/pahole1.23/KPROBES=y, debug flags hay test01..05/baseline/debug.
-- Stable policy chỉ chấp nhận đúng test05 ZIP + Image/runtime pin; AOSP bị từ chối
-  Stable kể cả đưa runtime JSON vào. Fixture policy cùng input: BASELINE
-  `AOSP stable accepted` exit0; MODIFIED `AOSP stable rejected: Stable is reserved for runtime-accepted Ace3V test-05` exit1;
-  ROLLBACK `AOSP stable accepted` exit0. Hash/mode pristine khôi phục; patch dựng lại
-  đúng source copy; MODIFIED_FILE vẫn chứa bản thay đổi.
-- Code qualification commit `eec4ca54fb8c7fb39f260a2bd09570ab7e95a7a8`:
-  [CI46219994134](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46219994134) PASS.
-  Commit báo cáo sau đó chỉ cập nhật tài liệu; run validation cuối được ghi thêm ở checkpoint và đầu ra bàn giao.
-- Không merge kiến trúc/không mở PR sẵn phát hành vì6.1 chưa qualify. Giữ
-  `feat/multi-gki-architecture`, main/tag stable độc lập; không force push/xóa lịch sử.
-- Đã dọn nguồn/tệp tạm, chỉ giữ `.tmp/sim_baseline/` và `.tmp/sim_debug/` theo yêu cầu;
-  local-builds nguyên vẹn. Git status sạch sau commit báo cáo. Không adb/fastboot/flash.
+#### android15-6.6
 
-## Bước tiếp theo, không nới gate
+- Clang/LLD: clang-r510928 / 18.0.0; pahole v1.25.
+- Release đích (chưa có Image/banner đo được): `6.6.144-android15-8-g3cd1706664f3`.
+- Full banner thực tế: N/A; Image/ZIP chưa được tạo.
+- Log nguyên văn:
 
-1.5.10/5.15/6.1/6.6/6.12: đợi/pin upstream SUSFS có fallback no-log đầy đủ hoặc
-   một thay đổi phạm vi C được phê duyệt riêng; kiểm lại diff, compile và0 CRC thật.
-2. Hoàn thiện provenance config Google canonical/Kleaf đúng exact revision và
-   toolchain; hash enroll độc lập, review mâu thuẫn LTO với shared Golden Stack.
-3.6.18: qualify tool resolver Bazel (bao gồm pahole/Rust nếu cần) và SUSFS6.18
-   chính chủ; không dùng patch6.12 thay thế hoặc bịa pin.
-4. Sau khi source thực sự compatible: chạy build→full Google KMI0 missing/CRC→
-   QEMU init/KSU/SUSFS thật, không panic/warnings→AK3 ZIP; chỉ lúc ấy mới cấp
-   beta/ci-verified và đăng kèm SHA256, profile/source/ABI provenance, QEMU log.
-5. Cộng đồng Xiaomi/RedMagic/Lenovo xác nhận exact KMI/generation/page size và
-   runtime riêng từng máy; không kế thừa nhãn stable của PJF110. Chưa có gói AOSP
-   đủ gate để gửi test máy trong chiến dịch này.
+```text
+build	Build GKI	2026-11-29T03:53:09.5686008Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN
+build	Build GKI	2026-11-29T03:53:09.5747328Z ##[error]Process completed with exit code 1.
+```
 
-## Tệp giao dịch đã xác minh
+#### android16-6.12
 
-Cùng bộ4 role từ các lượt trước, bổ sung ledger và giữ bản ghi cũ tại artifacts/multi-gki-rollout/previous-roles/:
-- `/home/yuukari_ne/My-Project/custom-phone/kernel-build/artifacts/test05-transaction/MODIFIED_FILE` (tar source)
-- `/home/yuukari_ne/My-Project/custom-phone/kernel-build/artifacts/test05-transaction/DIFF_FILE` (git patch)
-- `/home/yuukari_ne/My-Project/custom-phone/kernel-build/artifacts/test05-transaction/VERIFICATION.txt` (JSON lệnh/stdout/stderr/exit/hash)
-- `/home/yuukari_ne/My-Project/custom-phone/kernel-build/artifacts/test05-transaction/ROLLBACK.sh` (executable, baseline nhúng, nhận thư mục copy)
+- Clang/LLD: clang-r536225 / 19.0.1; pahole v1.25.
+- Release đích (chưa có Image/banner đo được): `6.12.97-android16-7-g5a9b268fa91d`.
+- Pristine config enrollment: [46221960719](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46221960719).
+- Full banner thực tế: N/A; Image/ZIP chưa được tạo.
+- Log nguyên văn:
 
-`autoskills` và `findskills` đã gọi nhưng command-not-found127; đã nạp project
-BakaSU GKI skill và thực thi các gate tương đương. Không coi tool thiếu là PASS.
+```text
+build	Build GKI	2026-11-29T04:05:23.3950428Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN
+build	Build GKI	2026-11-29T04:05:23.4033862Z ##[error]Process completed with exit code 1.
+```
+
+#### android13-5.15
+
+- Clang/LLD: clang-r450784e / 14.0.7; pahole v1.23.
+- Release đích (chưa có Image/banner đo được): `5.15.223-android13-8-g7f10d301a299`.
+- Pristine config enrollment: [46223293198](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46223293198).
+- Full banner thực tế: N/A; Image/ZIP chưa được tạo.
+- Log nguyên văn:
+
+```text
+build	Build GKI	2026-11-29T04:12:01.9466790Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN
+build	Build GKI	2026-11-29T04:12:01.9516981Z ##[error]Process completed with exit code 1.
+```
+
+#### android12-5.10
+
+- Clang/LLD: clang-r416183b / 12.0.5; pahole v1.19.
+- Release đích (chưa có Image/banner đo được): `5.10.272-android12-9-g4c7c54d52825`.
+- Pristine config enrollment: [46223802605](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46223802605).
+- Full banner thực tế: N/A; Image/ZIP chưa được tạo.
+- Log nguyên văn:
+
+```text
+build	Build GKI	2026-11-29T04:19:34.5451166Z PRECOMPILE KCONFIG/KMI: FAIL: CONFIG_LTO_CLANG_THIN: expected=y actual=None
+build	Build GKI	2026-11-29T04:19:34.5508566Z ##[error]Process completed with exit code 1.
+```
+
+### Blocker độc lập sau lỗi macro
+
+Cả năm nhánh đã xác nhận trong log integration:
+`AOSP SUSFS: complete signature-matched no-log fallbacks; CONFIG_KSU_SUSFS_ENABLE_LOG unchanged`.
+Nhưng pristine `make gki_defconfig` enrollment đặt `CONFIG_LTO_NONE=y` và tắt ThinLTO;
+fragment dùng chung/cổng Rust/profile lại yêu cầu `CONFIG_LTO_CLANG_THIN=y`.
+6.1/6.6/6.12/5.15 bị `match_baseline` chặn trước compile. Riêng5.10 chặn sớm hơn:
+`CONFIG_LTO_CLANG_THIN: expected=y actual=None` sau olddefconfig (cờ yêu cầu không được giữ);
+pristine config5.10 cũng có `CONFIG_LTO_NONE=y`. Không giả định alias Kconfig khi chưa qualify.
+Không sửa stock.config hoặc digest để
+khớp candidate, không bỏ so sánh và không tắt ThinLTO trong cấu hình Ace3V.
+
+Đã kiểm tra độc lập exact Google kernel/build
+`ccc31488bfbfe383b42a5538de70cebfddad693e` (gitlink trong superproject
+`a0237402f461e7007e74b7222a11a0788da14ea2`): Kleaf `lto=default` dùng defconfig;
+`lto=thin` là lựa chọn build riêng, không phải bằng chứng cho cấu hình production
+đang dùng. Nguồn:
+[BUILD.bazel](https://android.googlesource.com/kernel/build/+/ccc31488bfbfe383b42a5538de70cebfddad693e/kleaf/BUILD.bazel),
+[kernel_config.bzl](https://android.googlesource.com/kernel/build/+/ccc31488bfbfe383b42a5538de70cebfddad693e/kleaf/impl/kernel_config.bzl).
+Bước cần làm tiếp: qualify recipe/config Google đúng biến thể phát hành cho từng
+SHA/KMI độc lập với candidate, sau đó điều chỉnh chính sách cấu hình **riêng AOSP**
+và chạy lại đủ ABI/QEMU. Đổi recipe để che mismatch hoặc sửa cổng chung Ace3V không
+thuộc bản vá macro bảo thủ này. Không có kết luận CRC=0 cho AOSP khi chưa đo.
+
+6.18: vẫn thiếu SUSFS upstream tương ứng và host pahole chưa qualified. Không rerun,
+không tự port SUSFS, không hạ toolchain gate.
+
+### Lỗi công cụ đã sửa trong chiến dịch
+
+Lệnh `gh run watch 46221954617` ngay sau dispatch trả HTTP404 tạm thời (exit1),
+không phải verdict kernel. Đã chạy lại watch/view sau khi endpoint nhất quán và
+lưu log terminal thực tế: run failure ở Kconfig gate. Bản ghi kết luận6.6 sớm trong
+nhật ký append-only bị thay thế bởi `runs/android15-6.6/result.json` đã xác minh.
+Enrollment6.12 bắt đầu trong khi6.6 còn chạy; candidate qualification6.12 chỉ dispatch
+sau khi6.6 đã terminal. Candidate order vẫn6.1→6.6→6.12→5.15→5.10.
+
+## Ace3V: bằng chứng giữ nguyên
+
+- `main`: `cd676aa08150c627de84796104ed4baa6aed00b6`.
+- Annotated tag object: `e02fe2a1eeb50d9a74523a4f60e630d4c8b7c78f`, trỏ về main trên.
+- [Stable release](https://github.com/Yuukarine/bakasu-gki-kernel/releases/tag/v1.0.0-ace3v-6.1.118) không thay đổi.
+- ZIP test05 SHA256 không đổi; ARM64 Image, đúng release, Kconfig, full stock15.615,
+  WLAN3.081 và cellular2.642/46 kiểm lại offline: missing=0/CRC=0; protected330,
+  rfkill15/TIPC4 và SELinux manual5/5 PASS. Không dùng ADB/fastboot.
+- Hash ledger bảo toàn toàn bộ test01..05, profile Oplus, AnyKernel, cấu hình/provider
+  Oplus, script build OnePlus và hai thư mục sim baseline/debug.
+- Đã dọn thư mục tạm của chiến dịch; giữ nguyên `.tmp/sim_baseline/` và `.tmp/sim_debug/`.
+
+## Kiểm thử thay đổi và rollback
+
+Bốn vai trò native tiếp tục ở `artifacts/test05-transaction/`; lịch sử trước được lưu
+trong `artifacts/susfs-nolog-retry/previous-roles/`.
+Cùng nguồn SUSFS6.1 ghim và probe tắt log: BASELINE exit1 thiếu LOGI_RL;
+MODIFIED exit0 đủ4/4 macro/compile -Werror; ROLLBACK exit1 tái lập lỗi cũ.
+Hash/mode rollback khớp bản1056e4b; MODIFIED_FILE vẫn là bản đã sửa.

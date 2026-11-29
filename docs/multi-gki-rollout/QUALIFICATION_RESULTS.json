@@ -1,21 +1,21 @@
 {
-  "note": "Attempted qualification; BLOCKED is not a successful Image build, ABI pass or QEMU boot. null counters mean not measured.",
+  "note": "SUSFS no-log retry from 1056e4b. null counters = NOT MEASURED, never 0. 6.18 retained BLOCKED unchanged; enrollment is not candidate qualification.",
+  "macro_fix_commit": "95ec5d917b4c97be63fa3f18def20fc9ee6378b2",
   "results": [
     {
       "kmi": "android14-6.1",
       "source_commit": "dd2874e8da554a477f07d28d622ef621f6a3dc6c",
-      "enrollment_run": 46217367210,
-      "build_run": 46217722232,
-      "build_head": "4138a3641a89dea1f61dc1096bd880346137c646",
       "state": "BLOCKED",
+      "artifact_sha256": null,
+      "linux_version": null,
       "abi_symbols": 8912,
       "missing": null,
       "changed_crc": null,
       "qemu": "NOT_RUN",
-      "artifact_sha256": null,
-      "reason": "Real compile failed fs/susfs.c:78,155: undeclared SUSFS_LOGI_RL with CONFIG_KSU_SUSFS_ENABLE_LOG=n. Full stock ABI, QEMU and package jobs skipped. Independent strict Google-config LTO mismatch remains unrelaxed.",
-      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46217722232",
-      "log_sha256": "cc2d4be53e865fa97707d31ad785ea5533d35aeece6b66096c4672e9ab8eee57",
+      "build_run": 46221628477,
+      "build_head": "95ec5d917b4c97be63fa3f18def20fc9ee6378b2",
+      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46221628477",
+      "log_sha256": "0ce87bd5da2ee5917559f0c1870623250bcc720268cf651dcc4012424df8cc0e",
       "conclusion": "failure",
       "failed_steps": [
         {
@@ -30,31 +30,30 @@
         }
       ],
       "log_excerpts": [
-        "build\tBuild GKI\t2026-11-29T02:58:43.7566930Z /home/runner/work/bakasu-gki-kernel/bakasu-gki-kernel/.tmp/multi-gki-build/common/fs/susfs.c:78:2: error: call to undeclared function 'SUSFS_LOGI_RL'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
-        "build\tBuild GKI\t2026-11-29T02:58:44.1767004Z /home/runner/work/bakasu-gki-kernel/bakasu-gki-kernel/.tmp/multi-gki-build/common/fs/susfs.c:155:2: error: call to undeclared function 'SUSFS_LOGI_RL'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]"
-      ]
+        "build\tBuild GKI\t2026-11-29T03:47:06.1093697Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN",
+        "build\tBuild GKI\t2026-11-29T03:47:06.1209765Z ##[error]Process completed with exit code 1."
+      ],
+      "reason": "Real qualification pipeline failed at [{'job': 'build', 'step': 'Build GKI'}]. build\tBuild GKI\t2026-11-29T03:47:06.1093697Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN | build\tBuild GKI\t2026-11-29T03:47:06.1209765Z ##[error]Process completed with exit code 1."
     },
     {
       "kmi": "android15-6.6",
       "source_commit": "3cd1706664f344d49a9e203497481f40873e7b92",
       "state": "BLOCKED",
       "artifact_sha256": null,
+      "linux_version": null,
       "abi_symbols": 9593,
       "missing": null,
       "changed_crc": null,
       "qemu": "NOT_RUN",
-      "enrollment_run": 46218613412,
-      "enrollment_head": "7e69e98548e705c742a651d58f2e4726d2c3a2ed",
-      "build_run": 46219032542,
-      "build_head": "596e777f3163b496967a8f2528904cec02c34fe2",
-      "reason": "Actual Actions source-integration gate rejected missing disabled SUSFS_LOGI_RL fallback. No Image compile/ABI/QEMU/package performed.",
-      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46219032542",
-      "log_sha256": "561f7c2ed031f8ac557cf85f37048852ac6d97d278b5914958997dd7f90ca019",
+      "build_run": 46221954617,
+      "build_head": "95ec5d917b4c97be63fa3f18def20fc9ee6378b2",
+      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46221954617",
+      "log_sha256": "4e95af5678003b3a50b3b3c9f0b4549b40d992069cfe03cf200d1eb8f51308ff",
       "conclusion": "failure",
       "failed_steps": [
         {
           "job": "build",
-          "step": "Integrate only branch-specific BakaSU/SUSFS (no Oplus patches)"
+          "step": "Build GKI"
         }
       ],
       "qemu_jobs": [
@@ -64,31 +63,30 @@
         }
       ],
       "log_excerpts": [
-        "build\tIntegrate only branch-specific BakaSU/SUSFS (no Oplus patches)\t2026-11-29T03:15:34.3903545Z AOSP STACK: FAIL: upstream SUSFS no-log build unsupported: missing disabled macro(s): SUSFS_LOGI_RL"
-      ]
+        "build\tBuild GKI\t2026-11-29T03:53:09.5686008Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN",
+        "build\tBuild GKI\t2026-11-29T03:53:09.5747328Z ##[error]Process completed with exit code 1."
+      ],
+      "reason": "Real qualification pipeline failed at [{'job': 'build', 'step': 'Build GKI'}]. build\tBuild GKI\t2026-11-29T03:53:09.5686008Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN | build\tBuild GKI\t2026-11-29T03:53:09.5747328Z ##[error]Process completed with exit code 1."
     },
     {
       "kmi": "android16-6.12",
       "source_commit": "5a9b268fa91d4a7dd6501b35be8cd969e4cff1fd",
       "state": "BLOCKED",
       "artifact_sha256": null,
+      "linux_version": null,
       "abi_symbols": 10719,
       "missing": null,
       "changed_crc": null,
       "qemu": "NOT_RUN",
-      "build_run": 46219595504,
-      "build_head": "1b5f8f8602da0da1f6700655564c58049e1dc95a",
-      "reason": [
-        "upstream SUSFS no-log build unsupported: missing disabled macro(s): SUSFS_LOGI_RL",
-        "Changing upstream kernel C or enabling SUSFS logging is excluded by the rollout preservation contract"
-      ],
-      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46219595504",
-      "log_sha256": "52050bbe057563f45a9cfd378f0a1f412a1f7ee47789b54bdddb77f7122272a2",
+      "enrollment_run": 46221960719,
+      "enrollment_head": "95ec5d917b4c97be63fa3f18def20fc9ee6378b2",
+      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46222578603",
+      "log_sha256": "c6a215542620bfc819ff5edea39e1a9cbc09fee8846438d2ae1d5c4cf9a565fb",
       "conclusion": "failure",
       "failed_steps": [
         {
           "job": "build",
-          "step": "Profile readiness (before network/build)"
+          "step": "Build GKI"
         }
       ],
       "qemu_jobs": [
@@ -97,48 +95,33 @@
           "conclusion": "skipped"
         }
       ],
-      "source_preflight": {
-        "kmi": "android16-6.12",
-        "source_commit": "5a9b268fa91d4a7dd6501b35be8cd969e4cff1fd",
-        "susfs_commit": "936738f95f99304812a1a6056ee89a30edefb247",
-        "susfs_url": "https://gitlab.com/api/v4/projects/simonpunk%2Fsusfs4ksu/repository/files/kernel_patches%2Ffs%2Fsusfs.c/raw?ref=936738f95f99304812a1a6056ee89a30edefb247",
-        "susfs_sha256": "f1b98afa02dea7f512ee947307d7d514d894775762361ae4aaed817a2d554dbf",
-        "command": [
-          "integrate_gki_stack.verify_nolog_compat",
-          "upstream fs/susfs.c"
-        ],
-        "input": "CONFIG_KSU_SUSFS_ENABLE_LOG=n (unchanged Golden Stack)",
-        "stdout": "",
-        "stderr": "upstream SUSFS no-log build unsupported: missing disabled macro(s): SUSFS_LOGI_RL\n",
-        "exit": 1,
-        "decision": "BLOCKED; preserve source bytes and logging policy; do not misreport an Image build"
-      },
       "log_excerpts": [
-        "build\tProfile readiness (before network/build)\t2026-11-29T03:16:39.0024949Z PROFILE CHECK: FAIL: BLOCKED: upstream SUSFS no-log build unsupported: missing disabled macro(s): SUSFS_LOGI_RL; Changing upstream kernel C or enabling SUSFS logging is excluded by the rollout preservation contract"
-      ]
+        "build\tBuild GKI\t2026-11-29T04:05:23.3950428Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN",
+        "build\tBuild GKI\t2026-11-29T04:05:23.4033862Z ##[error]Process completed with exit code 1."
+      ],
+      "build_run": 46222578603,
+      "build_head": "0053da2c06533882979fce0c516e3998ef289009",
+      "reason": "Real qualification pipeline failed at [{'job': 'build', 'step': 'Build GKI'}]. build\tBuild GKI\t2026-11-29T04:05:23.3950428Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN | build\tBuild GKI\t2026-11-29T04:05:23.4033862Z ##[error]Process completed with exit code 1."
     },
     {
       "kmi": "android13-5.15",
       "source_commit": "7f10d301a2991079a8f0cdae012be88fd43f939c",
       "state": "BLOCKED",
       "artifact_sha256": null,
+      "linux_version": null,
       "abi_symbols": 8714,
       "missing": null,
       "changed_crc": null,
       "qemu": "NOT_RUN",
-      "build_run": 46219680910,
-      "build_head": "1cb6693fb356cd86172c628061559e3b91bc53fa",
-      "reason": [
-        "upstream SUSFS no-log build unsupported: missing disabled macro(s): SUSFS_LOGI_RL",
-        "Changing upstream kernel C or enabling SUSFS logging is excluded by the rollout preservation contract"
-      ],
-      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46219680910",
-      "log_sha256": "c93840344a6bff89272994304a4d744e56222331eb3a92a13a81987b319a0536",
+      "enrollment_run": 46223293198,
+      "enrollment_head": "0053da2c06533882979fce0c516e3998ef289009",
+      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46223546882",
+      "log_sha256": "b17362993ab22b310790e817eb763a060703e88d9314a3f3a1f819e0f8eab930",
       "conclusion": "failure",
       "failed_steps": [
         {
           "job": "build",
-          "step": "Profile readiness (before network/build)"
+          "step": "Build GKI"
         }
       ],
       "qemu_jobs": [
@@ -147,48 +130,33 @@
           "conclusion": "skipped"
         }
       ],
-      "source_preflight": {
-        "kmi": "android13-5.15",
-        "source_commit": "7f10d301a2991079a8f0cdae012be88fd43f939c",
-        "susfs_commit": "3bd8b4511c580bd4f956e301cc8841a7324202be",
-        "susfs_url": "https://gitlab.com/api/v4/projects/simonpunk%2Fsusfs4ksu/repository/files/kernel_patches%2Ffs%2Fsusfs.c/raw?ref=3bd8b4511c580bd4f956e301cc8841a7324202be",
-        "susfs_sha256": "f1b98afa02dea7f512ee947307d7d514d894775762361ae4aaed817a2d554dbf",
-        "command": [
-          "integrate_gki_stack.verify_nolog_compat",
-          "upstream fs/susfs.c"
-        ],
-        "input": "CONFIG_KSU_SUSFS_ENABLE_LOG=n (unchanged Golden Stack)",
-        "stdout": "",
-        "stderr": "upstream SUSFS no-log build unsupported: missing disabled macro(s): SUSFS_LOGI_RL\n",
-        "exit": 1,
-        "decision": "BLOCKED; preserve source bytes and logging policy; do not misreport an Image build"
-      },
       "log_excerpts": [
-        "build\tProfile readiness (before network/build)\t2026-11-29T03:17:39.5327135Z PROFILE CHECK: FAIL: BLOCKED: upstream SUSFS no-log build unsupported: missing disabled macro(s): SUSFS_LOGI_RL; Changing upstream kernel C or enabling SUSFS logging is excluded by the rollout preservation contract"
-      ]
+        "build\tBuild GKI\t2026-11-29T04:12:01.9466790Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN",
+        "build\tBuild GKI\t2026-11-29T04:12:01.9516981Z ##[error]Process completed with exit code 1."
+      ],
+      "build_run": 46223546882,
+      "build_head": "19df4b90399087fc7d9cfd4426d26af621f797b6",
+      "reason": "Real qualification pipeline failed at [{'job': 'build', 'step': 'Build GKI'}]. build\tBuild GKI\t2026-11-29T04:12:01.9466790Z PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN | build\tBuild GKI\t2026-11-29T04:12:01.9516981Z ##[error]Process completed with exit code 1."
     },
     {
       "kmi": "android12-5.10",
       "source_commit": "4c7c54d5282535632ad82a459d9a58e130a0452c",
       "state": "BLOCKED",
       "artifact_sha256": null,
+      "linux_version": null,
       "abi_symbols": 7298,
       "missing": null,
       "changed_crc": null,
       "qemu": "NOT_RUN",
-      "build_run": 46219740678,
-      "build_head": "95f5bd7e7668d429f593c969f2bc956516c851bd",
-      "reason": [
-        "upstream SUSFS no-log build unsupported: missing disabled macro(s): SUSFS_LOGI_RL",
-        "Changing upstream kernel C or enabling SUSFS logging is excluded by the rollout preservation contract"
-      ],
-      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46219740678",
-      "log_sha256": "00241f0377a070b539e4715a971d1efce290287b7e86809e7b411ff8fb141176",
+      "enrollment_run": 46223802605,
+      "enrollment_head": "19df4b90399087fc7d9cfd4426d26af621f797b6",
+      "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46224064057",
+      "log_sha256": "35e14fd16ff2a27a5dd771fd4b5615f3ef9662914d2d9f23c01b4d31f899efec",
       "conclusion": "failure",
       "failed_steps": [
         {
           "job": "build",
-          "step": "Profile readiness (before network/build)"
+          "step": "Build GKI"
         }
       ],
       "qemu_jobs": [
@@ -197,25 +165,13 @@
           "conclusion": "skipped"
         }
       ],
-      "source_preflight": {
-        "kmi": "android12-5.10",
-        "source_commit": "4c7c54d5282535632ad82a459d9a58e130a0452c",
-        "susfs_commit": "6205b1e5c24710b3b07505a2e6984dbba7dcf6a6",
-        "susfs_url": "https://gitlab.com/api/v4/projects/simonpunk%2Fsusfs4ksu/repository/files/kernel_patches%2Ffs%2Fsusfs.c/raw?ref=6205b1e5c24710b3b07505a2e6984dbba7dcf6a6",
-        "susfs_sha256": "f1b98afa02dea7f512ee947307d7d514d894775762361ae4aaed817a2d554dbf",
-        "command": [
-          "integrate_gki_stack.verify_nolog_compat",
-          "upstream fs/susfs.c"
-        ],
-        "input": "CONFIG_KSU_SUSFS_ENABLE_LOG=n (unchanged Golden Stack)",
-        "stdout": "",
-        "stderr": "upstream SUSFS no-log build unsupported: missing disabled macro(s): SUSFS_LOGI_RL\n",
-        "exit": 1,
-        "decision": "BLOCKED; preserve source bytes and logging policy; do not misreport an Image build"
-      },
       "log_excerpts": [
-        "build\tProfile readiness (before network/build)\t2026-11-29T03:18:22.9766596Z PROFILE CHECK: FAIL: BLOCKED: upstream SUSFS no-log build unsupported: missing disabled macro(s): SUSFS_LOGI_RL; Changing upstream kernel C or enabling SUSFS logging is excluded by the rollout preservation contract"
-      ]
+        "build\tBuild GKI\t2026-11-29T04:19:34.5451166Z PRECOMPILE KCONFIG/KMI: FAIL: CONFIG_LTO_CLANG_THIN: expected=y actual=None",
+        "build\tBuild GKI\t2026-11-29T04:19:34.5508566Z ##[error]Process completed with exit code 1."
+      ],
+      "build_run": 46224064057,
+      "build_head": "94d9d5935203d096397fa9d65e69651b4cf28b04",
+      "reason": "Real qualification pipeline failed at [{'job': 'build', 'step': 'Build GKI'}]. build\tBuild GKI\t2026-11-29T04:19:34.5451166Z PRECOMPILE KCONFIG/KMI: FAIL: CONFIG_LTO_CLANG_THIN: expected=y actual=None | build\tBuild GKI\t2026-11-29T04:19:34.5508566Z ##[error]Process completed with exit code 1."
     },
     {
       "kmi": "android17-6.18",
@@ -249,7 +205,8 @@
       ],
       "log_excerpts": [
         "build\tProfile readiness (before network/build)\t2026-11-29T03:19:05.5606297Z PROFILE CHECK: FAIL: BLOCKED: Upstream SUSFS branch gki-android17-6.18 absent in API branch inventory (2026-11-29); Pinned kernel-build-tools uses Bazel prebuilts: linux-x86/bin/pahole returns HTTP 404; legacy make toolchain not qualified"
-      ]
+      ],
+      "retained_from_previous_campaign": true
     }
   ]
 }

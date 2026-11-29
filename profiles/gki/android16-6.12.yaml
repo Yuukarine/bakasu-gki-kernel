@@ -8,7 +8,7 @@
     "RedMagic",
     "Lenovo"
   ],
-  "qualification": "source-qualified-pending-real-build",
+  "qualification": "blocked-real-qualification",
   "release": "6.12.97-android16-7-g5a9b268fa91d",
   "localversion": "-android16-7-g5a9b268fa91d",
   "source": {
@@ -37,7 +37,7 @@
   },
   "patches": {
     "oplus": false,
-    "qualified": true,
+    "qualified": false,
     "qualification_note": "Exact-SHA source patch apply verified; AOSP-only signature-matched no-log fallbacks audited for all four logging macros and compiled with -Werror. Build/ABI/QEMU qualification remains mandatory.",
     "bakasu": {
       "url": "https://github.com/Baka-SU/BakaSU.git",
@@ -112,7 +112,13 @@
   "provenance": {
     "susfs_url": "https://gitlab.com/api/v4/projects/simonpunk%2Fsusfs4ksu/repository/files/kernel_patches%2Ffs%2Fsusfs.c/raw?ref=936738f95f99304812a1a6056ee89a30edefb247",
     "susfs_sha256": "f1b98afa02dea7f512ee947307d7d514d894775762361ae4aaed817a2d554dbf",
-    "source_url": "https://android.googlesource.com/kernel/common/+/5a9b268fa91d4a7dd6501b35be8cd969e4cff1fd"
+    "source_url": "https://android.googlesource.com/kernel/common/+/5a9b268fa91d4a7dd6501b35be8cd969e4cff1fd",
+    "run": 46222578603,
+    "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46222578603",
+    "log_sha256": "c6a215542620bfc819ff5edea39e1a9cbc09fee8846438d2ae1d5c4cf9a565fb"
   },
-  "status": "candidate"
+  "status": "blocked",
+  "blockers": [
+    "PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN"
+  ]
 }

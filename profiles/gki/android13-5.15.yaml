@@ -8,7 +8,7 @@
     "RedMagic",
     "Lenovo"
   ],
-  "qualification": "source-qualified-pending-real-build",
+  "qualification": "blocked-real-qualification",
   "release": "5.15.223-android13-8-g7f10d301a299",
   "localversion": "-android13-8-g7f10d301a299",
   "source": {
@@ -37,7 +37,7 @@
   },
   "patches": {
     "oplus": false,
-    "qualified": true,
+    "qualified": false,
     "qualification_note": "Exact-SHA source patch apply verified; AOSP-only signature-matched no-log fallbacks audited for all four logging macros and compiled with -Werror. Build/ABI/QEMU qualification remains mandatory.",
     "bakasu": {
       "url": "https://github.com/Baka-SU/BakaSU.git",
@@ -109,10 +109,16 @@
     }
   },
   "runtime_evidence": null,
-  "status": "candidate",
+  "status": "blocked",
   "provenance": {
     "susfs_url": "https://gitlab.com/api/v4/projects/simonpunk%2Fsusfs4ksu/repository/files/kernel_patches%2Ffs%2Fsusfs.c/raw?ref=3bd8b4511c580bd4f956e301cc8841a7324202be",
     "susfs_sha256": "f1b98afa02dea7f512ee947307d7d514d894775762361ae4aaed817a2d554dbf",
-    "source_url": "https://android.googlesource.com/kernel/common/+/7f10d301a2991079a8f0cdae012be88fd43f939c"
-  }
+    "source_url": "https://android.googlesource.com/kernel/common/+/7f10d301a2991079a8f0cdae012be88fd43f939c",
+    "run": 46223546882,
+    "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46223546882",
+    "log_sha256": "b17362993ab22b310790e817eb763a060703e88d9314a3f3a1f819e0f8eab930"
+  },
+  "blockers": [
+    "PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN"
+  ]
 }
