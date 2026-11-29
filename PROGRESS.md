@@ -539,3 +539,9 @@ Phase C exact-source Google ABI references successfully enrolled: 5.10 XML7298,
 All five supported SUSFS patch dry-runs now PASS on complete exact-SHA target
 files (HTTP429 partial input errors corrected; not misreported as patch rejects).
 Pristine6.1 config Actions enrollment underway, with no candidate accepted yet.
+Qualification optimization: exact config/hash/KMI checks now shared by the
+precompile and final evidence gates. Fail immediately on dropped olddefconfig
+flags or baseline mismatch instead of wasting compilation time; all existing
+Rust Golden Stack and final release gates remain intact. Oplus builder unchanged.
+Pristine make gki_defconfig is a source-generated reference recipe, not a claim
+that it is a downloaded production Google .config. Conflicting LTO remains FAIL.

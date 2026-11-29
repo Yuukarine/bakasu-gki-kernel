@@ -103,6 +103,16 @@ def config_gate(p, path):
     return cfg
 
 
+
+def config_baseline_gate(p, path, baseline):
+    require(sha(baseline) == p['abi']['config_sha256'], 'baseline config not pinned')
+    cfg = config_gate(p, path)
+    reference = parse_config(baseline)
+    for key in p['safety']['match_baseline']:
+        require(cfg.get(key, 'n') == reference.get(key, 'n'), 'struct/KMI baseline change: ' + key)
+    return cfg
+
+
 def local_path(base, name):
     path = (pathlib.Path(base) / name).resolve()
     require(path.is_relative_to(pathlib.Path(base).resolve()) and path.is_file(), 'missing/escaped evidence: ' + name)

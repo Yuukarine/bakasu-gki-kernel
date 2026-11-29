@@ -7,7 +7,7 @@ import pathlib
 import shutil
 import sys
 import zipfile
-from gki_profiles import ROOT, config_gate, parse_config, profile, require, sha, run
+from gki_profiles import ROOT, config_baseline_gate, profile, require, sha, run
 from verify_qemu_log import check as qemu_check
 
 
@@ -49,10 +49,7 @@ def verify(ns):
     end = data.find(b'IKCFG_ED', start + 8)
     require(end > start, 'IKCONFIG end marker missing')
     require(gzip.decompress(data[start + 8:end]) == config.read_bytes(), 'Image/config mismatch')
-    cfg = config_gate(p, config)
-    reference = parse_config(stock_config)
-    for key in p['safety']['match_baseline']:
-        require(cfg.get(key, 'n') == reference.get(key, 'n'), 'struct/KMI baseline change: ' + key)
+    config_baseline_gate(p, config, stock_config)
     ktool = pathlib.Path(ns.ktool).resolve()
     banner = command(ktool, 'inspect-image', image, '--expected-uts', p['release'],
                      '--expected-timestamp', p['source']['timestamp'])

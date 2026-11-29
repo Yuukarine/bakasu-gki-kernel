@@ -178,6 +178,23 @@ class MultiGki(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'escaped'):
             release_gate(p, r, self.d, 'beta')
 
+    def test_precompile_config_gate_preserves_exact_baseline(self):
+        from gki_profiles import config_baseline_gate
+        p = profile(self.aosp)
+        rows = dict(p['safety']['required'])
+        rows.update(CONFIG_CLANG_VERSION='170002', CONFIG_LLD_VERSION='170002', CONFIG_PAHOLE_VERSION='123')
+        cfg = self.write('candidate.config', ''.join(k + '=' + v + '\n' for k, v in rows.items()))
+        baseline = self.write('stock.config', cfg.read_text())
+        p['abi']['config_sha256'] = sha(baseline)
+        config_baseline_gate(p, cfg, baseline)
+        baseline.write_text(baseline.read_text().replace('CONFIG_LTO_CLANG_THIN=y', '# CONFIG_LTO_CLANG_THIN is not set'))
+        p['abi']['config_sha256'] = sha(baseline)
+        with self.assertRaisesRegex(ValueError, 'struct/KMI baseline change'):
+            config_baseline_gate(p, cfg, baseline)
+        baseline.write_text('tampered')
+        with self.assertRaisesRegex(ValueError, 'not pinned'):
+            config_baseline_gate(p, cfg, baseline)
+
     def test_branch_kconfig_safety(self):
         p = profile(self.op)
         rows = dict(p['safety']['required'])
