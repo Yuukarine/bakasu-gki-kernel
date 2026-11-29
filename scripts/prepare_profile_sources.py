@@ -26,6 +26,11 @@ def fetch(item, dest, subtree=None):
     run('git', '-C', dest, 'diff', '--exit-code', 'HEAD')
 
 
+def native_rust_path(rust, bindgen):
+    # Kbuild assigns BINDGEN=bindgen, overriding environment-only values.
+    return f"{rust / 'bin'}:{bindgen.parent}:"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('profile')
@@ -62,9 +67,10 @@ def main():
         require('release: 1.82.0' in version and 'LLVM version: 19.' in version, 'wrong pinned Rust/LLVM')
         require('bindgen 0.' in run(bindgen, '--version'), 'invalid pinned bindgen')
         extra = dict(KBUILD_GENDWARFKSYMS_STABLE='1', KCFLAGS='-D__ANDROID_COMMON_KERNEL__',
+                     RUSTC_FORCE_RUSTC_VERSION='rustc-android',
                      RUSTC=str(rust / 'bin/rustc'), HOSTRUSTC=str(rust / 'bin/rustc'),
                      BINDGEN=str(bindgen), LIBCLANG_PATH=str(clang.parent / 'lib'))
-        rust_path = str(rust / 'bin') + ':'
+        rust_path = native_rust_path(rust, bindgen)
         print('NATIVE CRC TOOLS: PASS ' + version.replace('\n', '; '))
     values = dict(LD_LIBRARY_PATH=os.environ['LD_LIBRARY_PATH'], PATH=f"{rust_path}{clang}:{tools}:{os.environ['PATH']}", PAHOLE=str(tools / 'pahole'),
                   ARCH='arm64', LLVM='1', LLVM_IAS='1', CC='clang', LD='ld.lld', CROSS_COMPILE='aarch64-linux-gnu-',

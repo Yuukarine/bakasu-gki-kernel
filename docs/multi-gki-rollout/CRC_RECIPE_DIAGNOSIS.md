@@ -36,3 +36,7 @@ Full SUSFS patch ghim trong profile không sửa các tệp định nghĩa struc
 ## Phương án có giới hạn
 
 Chỉ android16-6.12 dùng native lto_mode=none + gendwarfksyms + pinned Rust1.82.0.p2/bindgen + stable dwarf flag/common KCFLAGS. Bốn nhánh trước vẫn ThinLTO; profile6.18 vẫn BLOCKED; Oplus nguyên vẹn. Kiểm tra equality mọi CONFIG_LTO*, GENKSYMS/GENDWARFKSYMS/Rust và mọi cờ struct/KMI giữ nguyên. Enroll pristine chưa vá trước khi build candidate. Không cấp ci-verified nếu bất kỳ build/Google ABI/QEMU active UAPI/package gate nào chưa PASS.
+
+## Pristine retry phát hiện thêm
+
+Run46256341647 dùng đúng Rust1.82.0-dev/LLVM19.0.1 nhưng RUST bị Kconfig loại. Makefile common:524 gán `BINDGEN = bindgen`, ghi đè biến môi trường BINDGEN tuyệt đối; PATH thiếu clang-tools/bin. Sửa PATH bằng đúng binary đã ghim, kiểm chứng bằng GNU make fixture (environment cố tình sai nhưng recipe phải tìm đúng pinned binary), thêm `rustavailable` trước cấu hình. Không ép Kconfig. Đồng thời tái hiện `kernel_env.bzl:352` của kernel/build exact pin: `RUSTC_FORCE_RUSTC_VERSION=rustc-android` bảo toàn tên symbol Rust qua respin compiler.

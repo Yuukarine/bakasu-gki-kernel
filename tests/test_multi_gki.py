@@ -606,6 +606,21 @@ class MultiGki(unittest.TestCase):
         with self.assertRaises(ValueError):
             profile(self.write('bad-mode.yaml', bad))
 
+    def test_native_bindgen_survives_kbuild_environment_override(self):
+        import os
+        from prepare_profile_sources import native_rust_path
+        rust = self.d / 'pinned-rust'
+        bindgen = self.d / 'pinned-clang-tools/bin/bindgen'
+        bindgen.parent.mkdir(parents=True)
+        bindgen.write_text('#!/bin/sh\necho pinned-native-bindgen\n')
+        bindgen.chmod(0o755)
+        makefile = self.write('native-tool.mk', 'BINDGEN = bindgen\nall:\n\t@$(BINDGEN) --version\n')
+        env = dict(os.environ, BINDGEN='/wrong/environment-only-bindgen',
+                   PATH=native_rust_path(rust, bindgen) + os.environ['PATH'])
+        result = subprocess.run(['make', '-f', str(makefile)], env=env, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, 'pinned-native-bindgen\n')
+
     def test_workflow_gate_order_and_no_oplus_leak(self):
         import yaml
         gki = yaml.safe_load((ROOT / '.github/workflows/build-gki.yml').read_text())

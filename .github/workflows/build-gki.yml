@@ -172,6 +172,9 @@ jobs:
         run: |
           set -euo pipefail
           test -z "$(git -C "$KERNEL_SOURCE_DIR" status --porcelain)"
+          if [[ "$GKI_PROFILE" == profiles/gki/android16-6.12.yaml ]]; then
+            make -C "$KERNEL_SOURCE_DIR" O="$GITHUB_WORKSPACE/out-stock" LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld rustavailable
+          fi
           make -C "$KERNEL_SOURCE_DIR" O="$GITHUB_WORKSPACE/out-stock" LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_COMPAT=arm-linux-gnueabi- gki_defconfig
           python3 scripts/normalize_aosp_lto.py --config out-stock/.config --profile "$GKI_PROFILE"
           mode=$(python3 -c 'import json,os; print(json.load(open(os.environ["GKI_PROFILE"]))["lto_mode"])')
@@ -196,3 +199,11 @@ jobs:
           name: google-pristine-config
           path: artifacts/baseline/
           if-no-files-found: error
+      - name: Retain failed pristine config (not an ABI baseline)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failed-pristine-diagnostics
+          include-hidden-files: true
+          path: out-stock/.config
+          if-no-files-found: warn
