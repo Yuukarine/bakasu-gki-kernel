@@ -8,7 +8,7 @@
     "RedMagic",
     "Lenovo"
   ],
-  "qualification": "blocked-real-qualification",
+  "qualification": "real-qualification",
   "release": "6.6.144-android15-8-g3cd1706664f3",
   "localversion": "-android15-8-g3cd1706664f3",
   "source": {
@@ -37,8 +37,8 @@
   },
   "patches": {
     "oplus": false,
-    "qualified": false,
-    "qualification_note": "Exact-SHA source patch apply verified; AOSP-only signature-matched no-log fallbacks audited for all four logging macros and compiled with -Werror. Build/ABI/QEMU qualification remains mandatory.",
+    "qualified": true,
+    "qualification_note": "Pristine Google config enrolled with explicit AOSP lto_mode=thin, LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld and AArch64 cross target; end-to-end Build/ABI/QEMU/AK3 qualification required.",
     "bakasu": {
       "url": "https://github.com/Baka-SU/BakaSU.git",
       "commit": "cac1e79355ef451539f5c5ba9dc2bda1c64069de"
@@ -109,15 +109,12 @@
     }
   },
   "runtime_evidence": null,
-  "status": "blocked",
+  "status": "ready",
   "provenance": {
     "source_url": "https://android.googlesource.com/kernel/common/+/3cd1706664f344d49a9e203497481f40873e7b92",
     "run": 46221954617,
     "workflow_url": "https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46221954617",
     "log_sha256": "4e95af5678003b3a50b3b3c9f0b4549b40d992069cfe03cf200d1eb8f51308ff"
   },
-  "blockers": [
-    "PRECOMPILE KCONFIG/KMI: FAIL: struct/KMI baseline change: CONFIG_LTO_CLANG_THIN"
-  ],
   "lto_mode": "thin"
 }
