@@ -569,6 +569,7 @@ class MultiGki(unittest.TestCase):
         qemu_deps = next(step['run'] for step in gki['jobs']['qemu-arm64']['steps']
                          if step.get('name') == 'QEMU host dependencies')
         self.assertIn('libc6-dev-arm64-cross', qemu_deps)
+        self.assertIn('ipxe-qemu', qemu_deps)
         text = (ROOT / '.github/workflows/build-gki.yml').read_text()
         self.assertNotIn('faster-sdp', text)
         self.assertNotIn('prepare_rom_module_exports', text)

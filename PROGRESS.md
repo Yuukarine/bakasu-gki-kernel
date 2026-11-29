@@ -616,3 +616,5 @@ hashes unchanged. Four-role copy/patch/rollback probe recorded and reopened.
 - 6.6 retry46242211904 attempt2 still failed signed Ubuntu HTTP downloads before compile. New139349e run46244231777 hung24min at HTTPS APT (EAGAIN/select plus per-package timeouts); canceled only the stalled infrastructure run to retain logs. Switch AOSP-only provisioning to Ubuntu Azure HTTPS mirror, IPv4, bounded signed index/install deadlines; fail on stale metadata/update errors. Kernel/toolchain/ABI gates unchanged.
 
 - 6.6 run46246285921 actual kernel build/Google ABI9593 refs0/0 PASS. QEMU initramfs compile failed missing bits/wordsize.h because --no-install-recommends no longer pulled cross libc headers. Add explicit libc6-dev-arm64-cross to QEMU dependencies and fixture assertion; no Image/probe/gate bypass.
+
+- 6.6 run46248758390 again built Image/Google9593refs0/0, compiled initramfs, then QEMU host exited1: missing efi-virtio.rom (no kernel boot occurred). Add explicit ipxe-qemu, retaining unchanged QEMU invocation/probe and no optional dependency assumptions under no-install-recommends.
