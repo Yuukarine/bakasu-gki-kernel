@@ -1,0 +1,16 @@
+[
+  {
+    "device": "panther",
+    "url": "https://dl.google.com/dl/android/aosp/panther-ota-cp1a.260405.005-fb128c07.zip",
+    "sha256": "fb128c070f6a901eacbd8b753179897195e29e11d6fd9d0678f3c25db9bd1742",
+    "bytes": 2916461483,
+    "published_checksum_verified": true
+  },
+  {
+    "device": "shiba",
+    "url": "https://dl.google.com/dl/android/aosp/shiba-ota-cp1a.260505.005-a604326e.zip",
+    "sha256": "a604326e921f4c2614625f3b6d8fd509da2b464f91e7aa4fd5fe99de00515277",
+    "bytes": 2996713333,
+    "published_checksum_verified": true
+  }
+]

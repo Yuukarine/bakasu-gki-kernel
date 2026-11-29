@@ -1,0 +1,37 @@
+[
+  {
+    "path": "artifacts/partial-gaps/oplus-final-access.json",
+    "bytes": 699,
+    "sha256": "4d690406ed61c31bff48954f62afb7fd3f792fd709b22a930e2dbae988085fda"
+  },
+  {
+    "path": "artifacts/partial-gaps/oplus-public-links.log",
+    "bytes": 1395,
+    "sha256": "851c59b011f322a96aeb82a07f8c5825c7a65720139e62094bcea359b4de31c3"
+  },
+  {
+    "path": "artifacts/partial-gaps/ou-v210-all.json",
+    "bytes": 154575,
+    "sha256": "6c9b4f2b337703ad738738dc3b1ddd916b3ea70b1d580292ab0d7d28aba6ef10"
+  },
+  {
+    "path": "artifacts/partial-gaps/ou-recent-128-1.json",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "artifacts/partial-gaps/ou-recent-128-2.json",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "artifacts/partial-gaps/ou-recent-131-1.json",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "artifacts/partial-gaps/ou-recent-131-2.json",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

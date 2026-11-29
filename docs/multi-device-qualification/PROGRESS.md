@@ -77,3 +77,36 @@ and sim_debug retained under.tmp. All64 preserved files and remote tag/release/m
 inventory rechecked unchanged. Final report and staging manifests reopened.
 Campaign remains PARTIAL: Phase2 Pixel, Phase3 Oplus and Phase4 SUSFS6.18 require
 qualification evidence; no completion sentinel appended.
+
+## Partial-gap continuation from af6be6a
+
+Mũi1 RUNNING: restore pinned native6.18 source for complete API/ABI port trial;
+prior pristine run46265263820 and negative control reused, not relabelled PASS.
+Mũi2 RUNNING: fetched Google official OTA inventory; selected Pixel7/panther and
+Pixel8/shiba Android16 public dl.google.com full OTAs. HTTP Range206 confirmed;
+extract selected partitions and validate payload/partition hashes before ABI claims.
+Mũi3 RUNNING: query public OTA indexes and official download provenance for
+OnePlus12/12R, without inheriting Ace3V consumer/protected allowlist.
+CHƯA RELEASE and ZERO-SAMSUNG remain mandatory. All prior5 staging bundles immutable.
+
+Checkpoint Pixel firmware: full official Google OTA streams SHA256 matched published
+checksums for panther/shiba; all5 selected partitions verified operation+partition
+hashes. Local recheck of exact parent build46263541526 passed all5 gates; fresh
+QEMU init+Active SUSFS PASS. Pixel7 34555imports/591modules and Pixel8
+20027imports/331active4K modules:0missing/0CRC, nine Samsung/KMI guard cases PASS.
+Pixel8 additionally inventories320alternate16K modules, explicitly not qualified.
+Added pinned firmware-qualified descriptors and8 hostile/positive consumer tests.
+Independent CI workflow pending; no claim of Tensor hardware runtime.
+
+Checkpoint6.18 DOCUMENTED_PARTIAL: exact apply trial exit1/eight rejected paths;
+source-line/hash audit records XArray vs IDA/counter ownership, mount hlist,
+namei/readdir/statx/GUP changes. No complete BakaSU+SUSFS port, no integrated
+CRC result inferred from pristine10029/0/0, no qualified ZIP issued. Existing
+no-log fallback repair verified on temporary source. Remaining work explicitly
+listed in05-partial-gap-followup.md; no gate/profile/baseline weakened.
+
+Checkpoint Oplus DOCUMENTED_BLOCKED: OnePlus12EU128/12REU131 official-source
+candidates checked. OxygenUpdaterv2.10 inventory200 but methods/recent403
+(after131522retry), OnePlus repair API DNS failure; public Telegram Oplus-CDN
+link HTTP200 returns responseCode2306/body:null, not a valid OTA. No invented
+baseline/build/consumer count and no Ace allowlist copied to new SoCs.

@@ -1,0 +1,15 @@
+{
+  "device": "shiba",
+  "modules_inventory": 651,
+  "active_4k_modules": 331,
+  "alternate_16k_modules": 320,
+  "consumer_imports": 20027,
+  "missing_imports": 0,
+  "missing_symbols": [],
+  "changed_crc": 0,
+  "changed_symbols": 0,
+  "candidate": "android14-6.1 run46263541526",
+  "candidate_symvers_sha256": "5dd3f1cf8821fc7f2f76a1e65f77a314c3985ee66de586acaa95d7abad36c021",
+  "state": "CONSUMER_ABI_PASS_NOT_YET_PROFILE_QUALIFIED",
+  "note": "All partitions inventoried; shiba vendor_boot 16K recovery variant excluded from 4K boot matching, separately retained with vermagic"
+}

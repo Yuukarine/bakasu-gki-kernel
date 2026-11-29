@@ -1,0 +1,32 @@
+{
+  "schema": "pixel-consumer-qualification-1",
+  "id": "pixel/panther-cp1a-4k",
+  "device": "panther",
+  "kmi": "android14-6.1",
+  "page_size": 4096,
+  "parent_profile": "profiles/gki/android14-6.1.yaml",
+  "parent_build_run_id": "46263541526",
+  "parent_image_sha256": "bf30027212b46ac3dada917c06e4f52aeb927af937dbecc4d422b8e33ce0f2e7",
+  "parent_zip_sha256": "22939401653be42786b49e6d81229854e2354c1ca22ea2aaacb080e40eb43911",
+  "candidate_symvers_sha256": "5dd3f1cf8821fc7f2f76a1e65f77a314c3985ee66de586acaa95d7abad36c021",
+  "linux_release": "6.1.182-android14-11-gdd2874e8da55",
+  "inventory": "configs/abi/pixel-public/panther",
+  "inventory_hashes": {
+    "imports.tsv": "7e8226b84b3df21be421769649711eac4e35ce9ef0e75d157269ee329d418336",
+    "modules-provenance.json": "4ec653f596354a993e451b96ee29acac2adaf5dd0f48a2b27c39de5f5c73d3f4",
+    "changed-crc.tsv": "bfe430a095c4f81bb08c22e2658ac57dd85e3489099891c6ea00b8942c1f54fc",
+    "firmware-provenance.json": "89a13b4e2574f4ea330a088d31c7711e78b72fc0c5b55a85357e3c8cf888849b",
+    "comparison.json": "b54cfdf2e3da1012f59155684b340cc97e613f56f65996ca242e94af37696b05",
+    "unresolved.tsv": "51df86e9b3c91ab94c49757df38ee4febadc2caa873a703f5643e1dcb62781b7",
+    "exports.tsv": "5cba2be58a19e6559f3e4a3795a3e57b20c08e3d28591a4035a2ad74dc7374fc"
+  },
+  "expected_modules": 591,
+  "expected_imports": 34555,
+  "runtime_verified": false,
+  "exclusions": [
+    "Samsung",
+    "16K page-size boot/recovery variants"
+  ],
+  "compatibility": "Exact firmware 4K module consumer CRC closure only; QEMU virt does not validate Tensor hardware or guaranteed device boot",
+  "publication": "STAGING ONLY"
+}

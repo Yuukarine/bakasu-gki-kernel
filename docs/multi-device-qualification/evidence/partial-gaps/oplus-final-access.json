@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://storeapi-na.oneplus.com/xman/send-in-repair/find-phone-models",
+    "error": "HTTPSConnectionPool(host='storeapi-na.oneplus.com', port=443): Max retries exceeded with url: /xman/send-in-repair/find-phone-models (Caused by NameResolutionError(\"HTTPSConnection(host='storeapi-na.oneplus.com', port=443): Failed to resolve 'storeapi-na.oneplus.com' ([Errno -2] Name or service not known)\"))"
+  },
+  {
+    "url": "https://t.me/ryu_discussion/641568?embed=1",
+    "request": null,
+    "status": 200,
+    "bytes": 15758,
+    "sha256": "76a4ff2f7d75b212513ee17dab8f3d81794fd3970fa1c9016c4d5b05fd2f023c",
+    "body_path": "artifacts/partial-gaps/oplus-telegram-embed.html"
+  }
+]

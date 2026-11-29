@@ -1,0 +1,32 @@
+{
+  "schema": "pixel-consumer-qualification-1",
+  "id": "pixel/shiba-cp1a-4k",
+  "device": "shiba",
+  "kmi": "android14-6.1",
+  "page_size": 4096,
+  "parent_profile": "profiles/gki/android14-6.1.yaml",
+  "parent_build_run_id": "46263541526",
+  "parent_image_sha256": "bf30027212b46ac3dada917c06e4f52aeb927af937dbecc4d422b8e33ce0f2e7",
+  "parent_zip_sha256": "22939401653be42786b49e6d81229854e2354c1ca22ea2aaacb080e40eb43911",
+  "candidate_symvers_sha256": "5dd3f1cf8821fc7f2f76a1e65f77a314c3985ee66de586acaa95d7abad36c021",
+  "linux_release": "6.1.182-android14-11-gdd2874e8da55",
+  "inventory": "configs/abi/pixel-public/shiba",
+  "inventory_hashes": {
+    "imports.tsv": "fcbd7bdde000c07e7c1ade6dfe080d33abd7c3c658f09dcc359775767d0baccc",
+    "modules-provenance.json": "c8f160a3767280974bbbc0017c1f9b2446ce41c4aa656370f690560bc83cd0c8",
+    "changed-crc.tsv": "bfe430a095c4f81bb08c22e2658ac57dd85e3489099891c6ea00b8942c1f54fc",
+    "firmware-provenance.json": "5d887667331fdd80193deb312f44c82b839d2b99421a3bbe624235dc1f3344fe",
+    "comparison.json": "53b8035f11a25b1620a35eb325e0bd0466612081aa0d6dff61306933dd96cc98",
+    "unresolved.tsv": "51df86e9b3c91ab94c49757df38ee4febadc2caa873a703f5643e1dcb62781b7",
+    "exports.tsv": "5d95e62fe2795a68ff73c6665a53789a1a41827e8dc98b5c1c54dae590848e87"
+  },
+  "expected_modules": 331,
+  "expected_imports": 20027,
+  "runtime_verified": false,
+  "exclusions": [
+    "Samsung",
+    "16K page-size boot/recovery variants"
+  ],
+  "compatibility": "Exact firmware 4K module consumer CRC closure only; QEMU virt does not validate Tensor hardware or guaranteed device boot",
+  "publication": "STAGING ONLY"
+}

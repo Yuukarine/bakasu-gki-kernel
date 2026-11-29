@@ -1,0 +1,66 @@
+name: qualify-pixel-consumers
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/multi-gki-architecture]
+    paths:
+      - .github/workflows/qualify-pixel-consumers.yml
+      - scripts/verify_pixel_consumers.py
+      - profiles/pixel/qualified/**
+      - configs/abi/pixel-public/**
+      - tests/test_pixel_consumers.py
+permissions: {contents: read, actions: read}
+jobs:
+  firmware-consumer-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install signed distro host tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-arm gcc-aarch64-linux-gnu cpio lz4 python3-yaml
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: tools/ktool
+      - name: Locked host gate and negative fixtures
+        run: |
+          cargo build --release --locked --manifest-path tools/ktool/Cargo.toml
+          python3 tests/test_pixel_consumers.py
+      - name: Reuse exact already built and qualified AOSP Image (not a new kernel build)
+        run: |
+          mkdir -p artifacts/pixel-qualification/parent
+          gh run view 46263541526 --json conclusion,status,workflowName,headSha,url > artifacts/pixel-qualification/parent-ci.json
+          python3 - <<'PY'
+          import json
+          x=json.load(open('artifacts/pixel-qualification/parent-ci.json'))
+          assert x['status']=='completed' and x['conclusion']=='success' and x['workflowName']=='build-gki'
+          PY
+          gh run download 46263541526 --name release-evidence --dir artifacts/pixel-qualification/parent
+          b=artifacts/pixel-qualification/parent
+          python3 scripts/verify_build_profile.py --profile profiles/gki/android14-6.1.yaml \
+            --image "$b/Image" --config "$b/kernel.config" --stock "$b/stock.symvers" \
+            --stock-config "$b/stock.config" --built "$b/built.symvers" --qemu-log "$b/qemu.log" \
+            --zip "$b/kernel.zip" --output artifacts/pixel-qualification/rechecked
+      - name: Fresh QEMU ARM64 init and Active SUSFS UAPI then firmware consumer CRC and AK3 guards
+        run: |
+          scripts/make_qemu_initramfs.sh artifacts/pixel-qualification/initramfs.cpio.gz
+          scripts/qemu_arm64_smoke.sh artifacts/pixel-qualification/parent/Image \
+            artifacts/pixel-qualification/initramfs.cpio.gz artifacts/pixel-qualification/qemu-fresh.log
+          for d in panther shiba; do
+            python3 scripts/verify_pixel_consumers.py --descriptor "profiles/pixel/qualified/$d-cp1a-4k.json" \
+              --bundle artifacts/pixel-qualification/parent --qemu-log artifacts/pixel-qualification/qemu-fresh.log \
+              --output "artifacts/pixel-qualification/$d.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pixel-consumer-qualification
+          path: |
+            artifacts/pixel-qualification/*.json
+            artifacts/pixel-qualification/*.log
+            artifacts/pixel-qualification/rechecked/*.json
+          if-no-files-found: error

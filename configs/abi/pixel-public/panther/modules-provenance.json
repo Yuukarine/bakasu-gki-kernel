@@ -1,0 +1,4730 @@
+[
+  {
+    "path": "system-tree/lib/modules/6lowpan.ko",
+    "sha256": "5ebd3edfcfc8b37b51abec30d268ed2cf6f8292f2e625f8401255d595f70415e",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 29,
+    "exports": 8
+  },
+  {
+    "path": "system-tree/lib/modules/8021q.ko",
+    "sha256": "5e721855a1e64d31364868ba09fe2fe0f1bc4088d3930aebcf0f1e3a2fe8fdf4",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 97,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/aqc111.ko",
+    "sha256": "520d3e9bb835a83ed918a481781338c9d829c60ba9132f69a9c5433179452ff1",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 53,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/asix.ko",
+    "sha256": "557b326fe91df4be96262c4fe6a91e4b56eb2ba2142b05ea6fdad2b36a56ea45",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 98,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/ax88179_178a.ko",
+    "sha256": "856e6af2d5d8643cb5c61b170a1760b42602c0c661eddb1a3902ae7f8bc53e2b",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 57,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/bluetooth.ko",
+    "sha256": "03e6d30e34d4ecf3b8d0569b46f4f7c241e1d728355058cab019ee8b5c7b5c44",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 217,
+    "exports": 77
+  },
+  {
+    "path": "system-tree/lib/modules/bsd_comp.ko",
+    "sha256": "82c918b932d4bb79daa9b210abb5ba926808377dd9795f257c8328dcdef148cf",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 9,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/btbcm.ko",
+    "sha256": "3824c3105ab123a67297a3b3e7d8481a68267d3668f015eb0471a831bac3371a",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 21,
+    "exports": 9
+  },
+  {
+    "path": "system-tree/lib/modules/btqca.ko",
+    "sha256": "2a567caedfdfe07d87e4092508f5e3fb12187b4a3b23f334b7a12c0a9b545697",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 29,
+    "exports": 5
+  },
+  {
+    "path": "system-tree/lib/modules/btsdio.ko",
+    "sha256": "3d8c6b93b7924b6f610b11ec3d58f00a97f76b84b7d3001fdf593fc0e57874cd",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 33,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/can-bcm.ko",
+    "sha256": "4ead330b8612215ec76209ad25538602f7b66a4ef55df2ab4cca95c68a5c898b",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 77,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/can-dev.ko",
+    "sha256": "3bf82ef07cf4cf6d3baf0280e3abbc2831a0ac380a853fd221218d71c6c7f44e",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 61,
+    "exports": 37
+  },
+  {
+    "path": "system-tree/lib/modules/can-gw.ko",
+    "sha256": "dad5897aba878bbc7273dc29010108e5f3ec301e943b49fdad353097f4db34d9",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 43,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/can-raw.ko",
+    "sha256": "e4b47225ab725039c1c81f006d4b41f4418bf397d3f5185690927681ca05ef89",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 61,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/can.ko",
+    "sha256": "a1e888949730f3def984c35a32f7e792b5c833c07cc3c0d1aeea4e165360f14b",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 57,
+    "exports": 6
+  },
+  {
+    "path": "system-tree/lib/modules/cdc-acm.ko",
+    "sha256": "e17f248b8999ba7d8d4ca4762e7dd80997af1752f2a565bb187c231b5a7375b1",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 92,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/cdc_eem.ko",
+    "sha256": "6dd0d97aad842dfcc783eca1e1b5566efcaa2145e460b2b036de0c9f575c980c",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 24,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/cdc_ether.ko",
+    "sha256": "005b06b462a7e671e2bf55a2897610f93b7f7cc9471f751d85e0c5cbf0119bae",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 30,
+    "exports": 7
+  },
+  {
+    "path": "system-tree/lib/modules/cdc_ncm.ko",
+    "sha256": "9160706381854a6e23adbf071d1394217bd10b88513aa20c0c7dd6a7fd2685fe",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 71,
+    "exports": 11
+  },
+  {
+    "path": "system-tree/lib/modules/diag.ko",
+    "sha256": "b3f3a4be773dc97a261128696a4089d2b1d45e24fded7a577de8ee593d5266a7",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 11,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/ftdi_sio.ko",
+    "sha256": "7f44adbb2506eec3aba74af27816641354870c940fc3c2e860a4f8606193faa1",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 50,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/gzvm.ko",
+    "sha256": "f371cd7d217346596780719b43cf1987624022a53d15a0f5aff2baffd133d4e8",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 72,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/hci_uart.ko",
+    "sha256": "6b81c19ddef0dff41c78c934530eb35bec43c37c0796a53da08bdbbeb1e091fe",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 169,
+    "exports": 4
+  },
+  {
+    "path": "system-tree/lib/modules/hidp.ko",
+    "sha256": "ea7caf73752b7b7f0beff34b6f0084b9971f03a5421d2f4d94db8b3747b9a27d",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 106,
+    "exports": 1
+  },
+  {
+    "path": "system-tree/lib/modules/ieee802154.ko",
+    "sha256": "2c8db6406c1723261505c5efe753914bc92944c0a9930940716961c0a26e3711",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 86,
+    "exports": 11
+  },
+  {
+    "path": "system-tree/lib/modules/ieee802154_6lowpan.ko",
+    "sha256": "a58aaeabe4b49ad8fe6a9aed3c9974b7a45ae503f6f2d4545cc95ca90b3a4de3",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 64,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/ieee802154_socket.ko",
+    "sha256": "e7df988a678bb630b8ec3d386fb733d510a3c785eeb8901e95e373dd8d3609ca",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 76,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/kheaders.ko",
+    "sha256": "4011b2c83b18f9a3f83e285703a810d444083f1b59c6b85033377a8c9d8eb687",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 5,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/l2tp_core.ko",
+    "sha256": "95bac84886a0bfe2282627157e87bb4c9cda1c5b811691594e4bd74c42d8ab98",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 80,
+    "exports": 21
+  },
+  {
+    "path": "system-tree/lib/modules/l2tp_ppp.ko",
+    "sha256": "dd2e338a6fb6b165d83f8a31693ed83240d5655f022a4bf1fb1a48143189aafe",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 82,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/libarc4.ko",
+    "sha256": "ed89b652decd43606a7170695e85e3ec8afd6d8d703bbba4a1558c3722d0f60a",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 1,
+    "exports": 2
+  },
+  {
+    "path": "system-tree/lib/modules/mac802154.ko",
+    "sha256": "04e61f33628328501ca36a9c1d607042e49d33030a036d915d02867d464ff88b",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 108,
+    "exports": 11
+  },
+  {
+    "path": "system-tree/lib/modules/mii.ko",
+    "sha256": "0c436c64b70697bd4f7a24d6912182bce9844175de194defe85fe0d597c23083",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 7,
+    "exports": 10
+  },
+  {
+    "path": "system-tree/lib/modules/nfc.ko",
+    "sha256": "3d8b5d92089cf7a58b254490b4883ccfa7dc9d175c70f9a32faa8f39698cca43",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 129,
+    "exports": 25
+  },
+  {
+    "path": "system-tree/lib/modules/nhc_dest.ko",
+    "sha256": "2353fc08a4312984ab50611a9acc8a52ff2be855991c11a2586bb00608480f26",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 3,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/nhc_fragment.ko",
+    "sha256": "a11fb135a96c00409f4cf7ec2810478f05ab5c6aed9c195c7c43390a54eac817",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 3,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/nhc_hop.ko",
+    "sha256": "c3b14dae806d8700ba8811a387a106e5658be354e880106d5a41c28c0bdc049a",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 3,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/nhc_ipv6.ko",
+    "sha256": "9832e1b5d334623ad439f1ad9d0ad019064e60706463b050de924c19de8486a1",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 3,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/nhc_mobility.ko",
+    "sha256": "0bc9563dc4afe0164947edf798decf4eabeef1310b2de08096365ee7ea647ae5",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 3,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/nhc_routing.ko",
+    "sha256": "c41f8afb9ff96ab85e410d26834143b53ccd1abee65eec23a4cb24522090c3e8",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 3,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/nhc_udp.ko",
+    "sha256": "74c68c85dc556bb11dfc93856510ebd35d8eb49d5616811a1fee3b41e1c50147",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 7,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/ppp_deflate.ko",
+    "sha256": "49912bea111fc3286740b813b5ea32d8bc21735bf436d207e2f869fac1fad721",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 20,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/ppp_generic.ko",
+    "sha256": "8c2dbd513f104ee914b48c20ee861224ca50e843779f2837cb5e8f52db00a698",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 112,
+    "exports": 11
+  },
+  {
+    "path": "system-tree/lib/modules/ppp_mppe.ko",
+    "sha256": "94adf5d47c52610a847703c0abb0055438fabd1c9866b24e6e12ae899bdf0250",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 18,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/pppox.ko",
+    "sha256": "df1fd421f386a8ca848d9730eff996a71e75e5386ef74027606817ece7b2452d",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 13,
+    "exports": 5
+  },
+  {
+    "path": "system-tree/lib/modules/pptp.ko",
+    "sha256": "a92729e2df892c0d35bbcb6e2ce03df18eaf8d70baaeacab66ef28d7a0713fd3",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 59,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/r8152.ko",
+    "sha256": "ddb61ef0e19e0822a190065968d3196e2ecaaf57b2cef9313dfbc4d263b49dd3",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 128,
+    "exports": 1
+  },
+  {
+    "path": "system-tree/lib/modules/r8153_ecm.ko",
+    "sha256": "472b56ec126e8756b62c526694ab503e181c263af5a79f57fff38c8c7effd9a9",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 15,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/rfcomm.ko",
+    "sha256": "03587030f4945de711c8eeff7f9bdb7adecf885220e37896fc2e1f1bbf5cbce7",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 141,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/rfkill.ko",
+    "sha256": "13638978025f20652cdadbd36e6942d5390316bf456635d710e0aef305cbc2e7",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 58,
+    "exports": 15
+  },
+  {
+    "path": "system-tree/lib/modules/rtl8150.ko",
+    "sha256": "74a54708c3e57099e68156234432351afaf7e54fa076e49f00ed69ff68774d29",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 53,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/slcan.ko",
+    "sha256": "e9c273c1c12b05219b31602c0857d1c8034743a4e7368023f107d98be09d003d",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 55,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/slhc.ko",
+    "sha256": "3867874cc059e0b4702f272c6ec10100bafa6568f83913f90ee597b2bd7430ca",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 11,
+    "exports": 6
+  },
+  {
+    "path": "system-tree/lib/modules/tipc.ko",
+    "sha256": "dac436a1383c6834a1fd44932fe0af2dc011c39f0ad4446bf95a312a6a20c341",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 251,
+    "exports": 4
+  },
+  {
+    "path": "system-tree/lib/modules/usbnet.ko",
+    "sha256": "c513d83621ce86d66b1a7b69fdbf38e70b8a31920257c59c707f7c5cb6539b4d",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 98,
+    "exports": 37
+  },
+  {
+    "path": "system-tree/lib/modules/usbserial.ko",
+    "sha256": "d5bc24697bd1063c6b0eb6950690d9b946436c611e382f2a99b7649ca870a846",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 107,
+    "exports": 22
+  },
+  {
+    "path": "system-tree/lib/modules/vcan.ko",
+    "sha256": "6097f25b3ab814c504f1e4fb4434b6b531179bc83e100fde2fcb7b0da3c3a67a",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 16,
+    "exports": 0
+  },
+  {
+    "path": "system-tree/lib/modules/wwan.ko",
+    "sha256": "37778f7b5c1f32651251d183c867c30ab3262b47372cf4bf83c5c7cf047589bc",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 76,
+    "exports": 8
+  },
+  {
+    "path": "system-tree/lib/modules/zsmalloc.ko",
+    "sha256": "f37ceb972384cb33ab7916a5c573a1917d09b3dbf9f258b50425e4043ec3afac",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 43,
+    "exports": 10
+  },
+  {
+    "path": "vendor-tree/lib/modules/6lowpan.ko",
+    "sha256": "aacdcdeb528a6c63574137e6707303aad5198b1050e03f4e1dcb16dfa5d61a63",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 29,
+    "exports": 8
+  },
+  {
+    "path": "vendor-tree/lib/modules/8021q.ko",
+    "sha256": "8bba1da9657ea5cfd1b95836b266644814dafd1b499fdb0b4685822d7808fd62",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 97,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/acpm_flexpmu_dbg.ko",
+    "sha256": "a125edca051f6f1599be279fd98a9eabfdbd58d4e23c458ae90e997fc327e518",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 19,
+    "exports": 4
+  },
+  {
+    "path": "vendor-tree/lib/modules/acpm_mbox_test.ko",
+    "sha256": "9f80ee6b623d82d99fe1fe3960b81eddd468b13b0558ef3d83b62585a9f6eca3",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 59,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/aoc_alsa_dev.ko",
+    "sha256": "179a2002712128dacc62086f534dd4712ade515d6379e49a627f01d59e39fe66",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 55,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/aoc_alsa_dev_util.ko",
+    "sha256": "6713d933953426eeccbd3531b125c525038cf62ed99c487c9e0bf1dddde21cf5",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 103,
+    "exports": 13
+  },
+  {
+    "path": "vendor-tree/lib/modules/aoc_channel_dev.ko",
+    "sha256": "9ed1aa5c753a271d0e82fdaae41402bd2d5dcdf568d6b1c19db7e0a6af9d5a02",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 55,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/aoc_char_dev.ko",
+    "sha256": "977ea75a64c2a742d2d1214a4bdb3f72db9179aea11e62cb2ff16d0a00ee3fe0",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 37,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/aoc_control_dev.ko",
+    "sha256": "39af2d0ba14c60a91afd0456d1114f671c86db1d9a1d351ace19a1a4ae68ca3f",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 27,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/aoc_core.ko",
+    "sha256": "8d5d0a62f4292b432969c71dbd3eab70fe2eaf0bf6a9aeb67e4c9072ca0fbfad",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 166,
+    "exports": 43
+  },
+  {
+    "path": "vendor-tree/lib/modules/aoc_tbn_service_dev.ko",
+    "sha256": "a1e3f545f53b3cb24b092538ccb4c024a0c234a966e94494d0f2ba821f953ff0",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 5,
+    "exports": 3
+  },
+  {
+    "path": "vendor-tree/lib/modules/aoc_unit_test_dev.ko",
+    "sha256": "f3c20e6b9daffc620fa6982bf9e07a45f60f1637f9343fa738e997177d183c2d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 10,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/aoc_usb_driver.ko",
+    "sha256": "041b505cda2d35f1a0e092e36de09ecb1b305257aa1870c0c95cd63ae11c90c7",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 54,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/aoc_uwb_platform_drv.ko",
+    "sha256": "07534ef64db0cb885bd018d1559637baa9da94ebad5644fc92629ed0b30bab22",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 10,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/aoc_uwb_service_dev.ko",
+    "sha256": "db937bbc909b71296ebd7e67b768916b1dcd918dfe5d33321a83780ab879f473",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 6,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/aqc111.ko",
+    "sha256": "d6a084022262cb8b9d872f4f89eb19be9dba3ecf43407dfd891c6c0b7b050791",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 53,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/arm_dsu_pmu.ko",
+    "sha256": "d47d93fd02c9ad71ede2a8276af08b2c98c20e2ab489bb7f7e396cbc7c481a61",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 38,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/asix.ko",
+    "sha256": "56d51b8ff2837266e5e4c990ce9f043e80623c65947364dcd325b4b4f34e2629",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 98,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/at24.ko",
+    "sha256": "34d9af96f0ccd510537bd5fef83dc3571ff1a2866aec0315a997dc7c4f1a65c9",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 43,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/audiometrics.ko",
+    "sha256": "1b8fb0aea13c6f815aa5328aa96a28da6a53908d4d51f2822333ecfde45d0c8e",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 34,
+    "exports": 1
+  },
+  {
+    "path": "vendor-tree/lib/modules/ax88179_178a.ko",
+    "sha256": "6eba6360bc94e445165301eb9c5cf7b3ae966e07794d5e9be583bf4179f9ed82",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 57,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/bbd_pps_gpio.ko",
+    "sha256": "95af26c84d426fd48e1cec4b199da4a88e07db2773f8b92822387b66e4caa7b9",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 17,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/bc_max77759.ko",
+    "sha256": "18aa21ea5c162da025d05f0031052badcbddf13fb911ad5a43b09bd066715112",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 24,
+    "exports": 7
+  },
+  {
+    "path": "vendor-tree/lib/modules/bcm47765.ko",
+    "sha256": "ae930e5ebf7da62b5ee83a826ea7321483b96069d8ff22c837f47d6e0c3f9efd",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 78,
+    "exports": 3
+  },
+  {
+    "path": "vendor-tree/lib/modules/bcm_dbg.ko",
+    "sha256": "82756d26bd44b95561398e49118ddafee64276a093a3b3d895354a1265b24819",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 69,
+    "exports": 16
+  },
+  {
+    "path": "vendor-tree/lib/modules/bcmdhd4389.ko",
+    "sha256": "b8dc5cdd88666bb855a5f3bb3f732de70e05a26c8623eafa36f3635be085d01e",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 348,
+    "exports": 12
+  },
+  {
+    "path": "vendor-tree/lib/modules/bigwave.ko",
+    "sha256": "c485bde804bc545b8bc13342f1a75a137c36fe0aa26d44d8d845d384a03461b1",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 108,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/bluetooth.ko",
+    "sha256": "7e1c74cf38ffb417e95d76d023a5c0d1ef45f85f78166f6c55da24e898003ff6",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 217,
+    "exports": 77
+  },
+  {
+    "path": "vendor-tree/lib/modules/bsd_comp.ko",
+    "sha256": "ad962580871ab9b7c18833f91083611c0a82fde4efc57cd4fff9a83786e2dfd8",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 9,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/btbcm.ko",
+    "sha256": "1a8ca5b90604c52980db4bad5b5318abcc153be4102bf3aa2117f9bbd09f65f2",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 21,
+    "exports": 9
+  },
+  {
+    "path": "vendor-tree/lib/modules/btqca.ko",
+    "sha256": "1399fd82136aff39d56d6e706962cd1007ff6dd5714f1a3933659816f11215fb",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 29,
+    "exports": 5
+  },
+  {
+    "path": "vendor-tree/lib/modules/bts.ko",
+    "sha256": "65fc187025e2b6f807befc71bc2717cd54d7c138289af17a4a0cfc211eae2a67",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 51,
+    "exports": 7
+  },
+  {
+    "path": "vendor-tree/lib/modules/btsdio.ko",
+    "sha256": "1580d3ed75aabbfaf89b559a76300fcec874b56fa8c2b7f3e9fb766eea0e8880",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 33,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/can-bcm.ko",
+    "sha256": "ca58c539d9ba8ada4621a7f25a7f9f633e7962bbca3c1942588dbd2261dc9254",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 77,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/can-dev.ko",
+    "sha256": "d12533bf31ad198a461fda76b4176067e278cd0f71339ce682f34d603d58a716",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 61,
+    "exports": 37
+  },
+  {
+    "path": "vendor-tree/lib/modules/can-gw.ko",
+    "sha256": "18d7c0efeab5b22cdb469b46b12d517a5ee03f3e58a80c8daec390301fed69fc",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 43,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/can-raw.ko",
+    "sha256": "b2428a098c7477f8f47dbceba51d950a6d4c41f3a2a5af43dd822c01fe4d90ba",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 61,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/can.ko",
+    "sha256": "a28c72512ad32ca35810ab22215324f8befaa1d03247124dd3f09e4994585400",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 57,
+    "exports": 6
+  },
+  {
+    "path": "vendor-tree/lib/modules/cdc-acm.ko",
+    "sha256": "2e8775342075c7e2f5662e3697377f646f432c09c6d51c4906ae5cbddeea05b2",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 92,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/cdc_eem.ko",
+    "sha256": "adec584f8aa9ef04ce110827e60740210d417a6a03694fcd2041d509777d2a5c",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 24,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/cdc_ether.ko",
+    "sha256": "a2f18da382214bc06d0e4917fe91ae92eac56ecdf9c24998b3fbf58282937ff6",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 30,
+    "exports": 7
+  },
+  {
+    "path": "vendor-tree/lib/modules/cdc_ncm.ko",
+    "sha256": "e0e6a791196423d3670e8dec6f71926600aa4a7172d79391e2b73b46abaa940b",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 71,
+    "exports": 11
+  },
+  {
+    "path": "vendor-tree/lib/modules/cfg80211.ko",
+    "sha256": "974a7b0e9052278f246d77325edc381bf00a528c13e4201bc33f735ccb56fa44",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 194,
+    "exports": 147
+  },
+  {
+    "path": "vendor-tree/lib/modules/cl_dsp-core.ko",
+    "sha256": "f2faa7f85ed612e7e5c261ec895ee3d252b0ce251df3b22ba8ef565520677699",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 41,
+    "exports": 20
+  },
+  {
+    "path": "vendor-tree/lib/modules/clk_exynos_gs.ko",
+    "sha256": "233b795e398df6f4924bb623aaa3f24a93ced5f3d1ef367880c5bd0f60ae5e4d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 57,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/cmupmucal.ko",
+    "sha256": "8068deb341736a7f46fb097f2bf205406b1db9ee851f755c0fe9665fcb742a88",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 86,
+    "exports": 76
+  },
+  {
+    "path": "vendor-tree/lib/modules/cp_thermal_zone.ko",
+    "sha256": "ca0c032f37b3fd3be72effad498b346258e126748545574fc802dab229fb126a",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 15,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/cpif.ko",
+    "sha256": "bb3de295339cc54099b83596189f2e89d87b1bf002c9d0f4ce513ca6a94ffb1b",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 279,
+    "exports": 12
+  },
+  {
+    "path": "vendor-tree/lib/modules/cpif_page.ko",
+    "sha256": "1546404ebbf4d743a94b290b809bf60f9ee35377677424989d79728e97a4d783",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 9,
+    "exports": 6
+  },
+  {
+    "path": "vendor-tree/lib/modules/cs35l45-cs-dsp.ko",
+    "sha256": "c2bc69bba660a1846e07ad613d7f3e9cbc01739ca166c1b3f2973e57f5d447c6",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 42,
+    "exports": 29
+  },
+  {
+    "path": "vendor-tree/lib/modules/cs40l26-core.ko",
+    "sha256": "c3e41e46629fc565f90665141b5a9df9295d289c40985722d028ad491ac6e4d3",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 127,
+    "exports": 41
+  },
+  {
+    "path": "vendor-tree/lib/modules/cs40l26-i2c.ko",
+    "sha256": "a29415c73d227009d12182752599ee992c48a92a8336a64f0c6f4015ce4a42a2",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 11,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/dbgcore-dump.ko",
+    "sha256": "ae1704e1ffd054845a8b847422d3efaefd830c8d78d248b79b7c7b35aea6c147",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 28,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/debug-reboot.ko",
+    "sha256": "97c92359fa41b80b173933883132c7d198263c3a3e5a0919f81843108cd0b1a2",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 15,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/debug-snapshot-debug-kinfo.ko",
+    "sha256": "d6a8904727fa611c3a21e2b41b885ada6ff725ec5c56468aaa0ea8a8aea41307",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 25,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/diag.ko",
+    "sha256": "23691bab34244f340a42437f64acad0f41a9e0bb2a23838c7e3de961359bb647",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 11,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/drm_display_helper.ko",
+    "sha256": "deac1df217bdd12ed27dbfcdd24a58ab3be51b89fe74e988e0abcd4018eea8ed",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 95,
+    "exports": 143
+  },
+  {
+    "path": "vendor-tree/lib/modules/dss.ko",
+    "sha256": "41c45f579c9c4f2d729b50b1b47579ae4c06b26093460abdc928ff2497af0050",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 81,
+    "exports": 68
+  },
+  {
+    "path": "vendor-tree/lib/modules/dw3000-core-tests.ko",
+    "sha256": "39eebdfcf2a984ea29d832f28b148c23075f75e2b12c128c339099d864d20a8e",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 6,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/dw3000.ko",
+    "sha256": "c7135f1b4ce5a314056cc88be5ca825bc76906ab2ce422b7ea4aae89aa9d1d19",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 150,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/dwc3-exynos-usb.ko",
+    "sha256": "5f004397d74e04841e5dd0dcdb2cfae503bf4869ec0d8774611a63cd1bc35b5c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 110,
+    "exports": 7
+  },
+  {
+    "path": "vendor-tree/lib/modules/ect_parser.ko",
+    "sha256": "10f59c9d777057c1642feab090c56e0c95ed364120d09d4fc619540229206b93",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 26,
+    "exports": 14
+  },
+  {
+    "path": "vendor-tree/lib/modules/eh.ko",
+    "sha256": "16fafb356b43210ee04e64dbdaeabbfc687c1d19a3080cc2c4296d8785515360",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 76,
+    "exports": 4
+  },
+  {
+    "path": "vendor-tree/lib/modules/ehld.ko",
+    "sha256": "3f404ffefcea994ba7b4ada3f524464d809505444adcdaa40ea0f0f30d817e0e",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 64,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/etm2dram.ko",
+    "sha256": "7528ef2aa6d21cc6ed640883494b7857f0683646822e1411012b40d48f05342d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 30,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-acme.ko",
+    "sha256": "eb5707d3aa5175038195ea849294ccea2760dbd6cdef50061d4792095a0c6dfb",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 96,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-adv-tracer-s2d.ko",
+    "sha256": "a2f27d898f906b9b7ee1328f9feb27163045b5eb0b1b802d2e4fc71ddd5da4aa",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 25,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-adv-tracer.ko",
+    "sha256": "09ff6969a440a56275f204444c841425421504b55752e5b4cbf32f23ed408152",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 38,
+    "exports": 9
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-bcm_dbg-dump.ko",
+    "sha256": "be745197a325592dbd944fa78bfc32f54adf3bcaf69ccf046c26ebc1b443fa5c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 9,
+    "exports": 3
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-coresight-etm.ko",
+    "sha256": "c83cb6423105a805fd6f06c40a5c0cabbab2cc80e2b77736a927e9300846e23c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 42,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-coresight.ko",
+    "sha256": "81fd522d3cb840bdd751db4bdf11a212767e2778b54bcefb9e48110e772a2f7b",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 33,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-cpuhp.ko",
+    "sha256": "6a3814134ddfbaa776f59571c5c6493cfdebc51d06161d7c3381969e83b97da4",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 35,
+    "exports": 3
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-cpupm.ko",
+    "sha256": "00df462712f725a6f46e3dece92852f9032b33cd0d1d1501eb9c7ec399ecab32",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 84,
+    "exports": 6
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-debug-test.ko",
+    "sha256": "645dfe10cd0bde6cbc892abbc4c04b02c65d9f08ada998fd6495d50ee0de2787",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 59,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-dm.ko",
+    "sha256": "9527cd28e0479c0158aecb9a1af8643bec96cbaf3cda0ebdb7e479771b3c92cb",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 36,
+    "exports": 7
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-drm-audio.ko",
+    "sha256": "c7225ffd90be7533ca34b4e0fdd914696fe1016f7c0050f0d98ecdbbaa79dbac",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 51,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-drm.ko",
+    "sha256": "ba78f9110f06534f0bd270e37aea7bd2bae5e6140890e7d51dd50e51942be7e6",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 437,
+    "exports": 26
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-ecc-handler.ko",
+    "sha256": "e477f72fce0b76f1ecb39b6469030a62b13e743ea23b65177472bc8c1dd2735d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 39,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-pcie-iommu.ko",
+    "sha256": "1dc10bdcf357b80434f835475cc5c64bc4bbda05e1a3add9c6bafbaa454e15e7",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 51,
+    "exports": 10
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-pd-dbg.ko",
+    "sha256": "17a738353664539de1c33050de21498ccc46466cf95a048d8de584a3d74a5637",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 17,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-pd.ko",
+    "sha256": "5b48c29f4472d61764d5c171c2b7edfff34a6cbc62b043ef7159cd092f64f34b",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 40,
+    "exports": 5
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-pd_el3.ko",
+    "sha256": "9cf10fa46215c7691bdb682e45a96db35f94d09daf77b750584c2e67050dd5b3",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 3,
+    "exports": 5
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-pd_hsi0.ko",
+    "sha256": "276fb6e36e8b49517e5a9b001cc9ff2fff52bea4294870db2ad0587b53b889d7",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 14,
+    "exports": 3
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-pm.ko",
+    "sha256": "827134e61c7d7523ae659ffaefa1a6e607eb4768921383774f07714c2ba8b868",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 46,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-pmu-if.ko",
+    "sha256": "d8cc653d0c45bd6aef042cd69240a49cdfebe4c6630765898641c67d5bef327c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 21,
+    "exports": 4
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos-seclog.ko",
+    "sha256": "bad5ee4da40994f5861cd3247ebe6c28fd9f41b928f7706f841858eff9cb334e",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 27,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos_devfreq.ko",
+    "sha256": "c3aa7249f5444667958495cceb2d5c6036a3243115110fae4d189bfb728e0525",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 132,
+    "exports": 5
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos_mct.ko",
+    "sha256": "f7d6bbc189c56ad5bf9ab1e5333e250aca067fa04a9869bfbb856bb3a6acbddd",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 40,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos_mfc.ko",
+    "sha256": "eb1669b090ad31fd29174ed00caeaeb93f8141be6fdb0630463b405ab5124628",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 196,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos_pm_qos.ko",
+    "sha256": "a41f3c87b7572a959afab64ef05f874ccbcc48ed91c7766182f37233deef0fbf",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 37,
+    "exports": 10
+  },
+  {
+    "path": "vendor-tree/lib/modules/exynos_tty.ko",
+    "sha256": "3f4b769c88bd9c43cd76be8910e7af3421e5b3d95dde0f925b5b2e08436a07af",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 102,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/fips140.ko",
+    "sha256": "31570c8e479dd9356992b6354dcd18c2ee2dd2959146a94ea080b07b783e00bc",
+    "vermagic": "6.1.75-android14-11-g5dc2bc296647-ab11690398 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 136,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/focal_touch.ko",
+    "sha256": "6edc3163eb6fbc99e7dde4fa7886afe5556d7b3bf3c5cf0cb98233519e41e97f",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 121,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/fps_touch_handler.ko",
+    "sha256": "e720e79f44f18e6817a520dc5730744a67a790d9333536e2183ea0086b3ffae9",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 55,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/ftdi_sio.ko",
+    "sha256": "9b661ee05cb4035378f467b222a121a3f747fe84e6c71738828d5bfe666634ae",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 50,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/g2d.ko",
+    "sha256": "edd1f764f64710c3d6469e3cb671e0db98b15f2d48f98f737df7d157de3aca52",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 168,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/goodixfp.ko",
+    "sha256": "650e35212eb1845ef88332525b27dfc541568272e91b15662c547bc919df3dbe",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 53,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/goog_touch_interface.ko",
+    "sha256": "b3820e42b39de191e964d550c39af793a6811a3bf47084561e16e435af6704dc",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 121,
+    "exports": 32
+  },
+  {
+    "path": "vendor-tree/lib/modules/google-battery.ko",
+    "sha256": "2105c3c744772ad7f1f5f7faba9d417223ec80bad8eace2a564fa2e91ed98ab1",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 152,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/google-bms.ko",
+    "sha256": "5e4824173c068ca4d1d3f8b81dff8565eed61f585e5ac43e55573e75d7ba0def",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 76,
+    "exports": 52
+  },
+  {
+    "path": "vendor-tree/lib/modules/google-charger.ko",
+    "sha256": "2df1c986da4369bf8622f21a345560eff7a718c8afd53a8d6980ebac49ca74ef",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 110,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/google-cpm.ko",
+    "sha256": "4de139befaa1fdc31389cbaf65a09b3e142b4a0d8bb77e2a02a09da5b5413a28",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 108,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/google_bcl.ko",
+    "sha256": "b52c651c42e1638063735a619b5d4d57a4f7dad2d7f032648cb761c40170efa5",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 151,
+    "exports": 6
+  },
+  {
+    "path": "vendor-tree/lib/modules/google_ccd.ko",
+    "sha256": "07c03d5588a2505124854482c0cd754a0bce00e59a1ac05e0b78bed99089167e",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 43,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/google_dock.ko",
+    "sha256": "12873dd26039110ab8d1a6ba23bd2087b27d045a2616830a07380094a4dd06cc",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 52,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/google_dual_batt_gauge.ko",
+    "sha256": "4075e680810c48f3fac4d74d9ae89bc76b7998e7869fb40972cb08a375ca002a",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 53,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/google_modemctl.ko",
+    "sha256": "e0c0b621ab3a33caeccb437801e18008c907ddd39669312b08063a1b5478ac58",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 4,
+    "exports": 8
+  },
+  {
+    "path": "vendor-tree/lib/modules/google_tcpci_shim.ko",
+    "sha256": "b89696fccc51a752f4d7d79ecfd5415bd01a0673b114bd85e577e54ea64f6be8",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 27,
+    "exports": 4
+  },
+  {
+    "path": "vendor-tree/lib/modules/gpu_cooling.ko",
+    "sha256": "c42d46624e9d8eb1ae9033d68864c8af003fa9c86c9e3e2ed07af810f7ed63dd",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 49,
+    "exports": 4
+  },
+  {
+    "path": "vendor-tree/lib/modules/gs-chipid.ko",
+    "sha256": "b83c8d34cda2246c6f3beb97e425a1819e0f01134065303dcb01370ddfd13ee7",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 21,
+    "exports": 5
+  },
+  {
+    "path": "vendor-tree/lib/modules/gs-drm-connector.ko",
+    "sha256": "27a92fbfecc0714dfcfa824172b05fb72679017e6fce5e5184b576abbe937022",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 42,
+    "exports": 8
+  },
+  {
+    "path": "vendor-tree/lib/modules/gs-panel.ko",
+    "sha256": "ebd07840528eb14705dff81a25fbddb8a85782f9b74f9bb5ec5f88adb31c880c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 176,
+    "exports": 43
+  },
+  {
+    "path": "vendor-tree/lib/modules/gs_acpm.ko",
+    "sha256": "1bda4a332d1fb558fd562468094220e7075476500f94fa62b40f95e3b63aae64",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 72,
+    "exports": 20
+  },
+  {
+    "path": "vendor-tree/lib/modules/gs_governor_memlat.ko",
+    "sha256": "15ab9ba7a1a0bf5f1d21cf6d1ff8d0b99ee1ca33e4358d23d1484a20b0816afd",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 35,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/gs_governor_utils.ko",
+    "sha256": "c5e67e109276801267320aee6eda5b0f323ec9322e6dbc74f81bc0a9ef215731",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 28,
+    "exports": 6
+  },
+  {
+    "path": "vendor-tree/lib/modules/gs_perf_mon.ko",
+    "sha256": "fbfe3adfbe6e7523475c9b5b2b3c17334b0942371ddbb9fe6425be3a84a958e6",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 59,
+    "exports": 6
+  },
+  {
+    "path": "vendor-tree/lib/modules/gs_thermal.ko",
+    "sha256": "65130ef70ddf0a73521ceb850c7eae14e6d675a8e9485c08efd6cbde3c704393",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 154,
+    "exports": 7
+  },
+  {
+    "path": "vendor-tree/lib/modules/gsa.ko",
+    "sha256": "bb0671418dd5d057aeaeaca27f779ec3fddd7fb45fdc4b02ec1f976bb0f9afdb",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 71,
+    "exports": 27
+  },
+  {
+    "path": "vendor-tree/lib/modules/gsa_gsc.ko",
+    "sha256": "e83264a2d340c52c4f93a55aa8720cda4361b23eb479e8abaad67c4cbb52f9df",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 43,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/gvotable.ko",
+    "sha256": "84481fd6f2196a28ac1d8e0f7185f89295044f05110014072db184e1257d243f",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 32,
+    "exports": 32
+  },
+  {
+    "path": "vendor-tree/lib/modules/gxp.ko",
+    "sha256": "7c5ad0b0b976b2ae5f78ba73051823cc053af7c174ab8458c8d3899699ce1066",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 295,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/gzvm.ko",
+    "sha256": "399c214addf9417dd0bcd6c7ffbcdb47462306eb68209ce8556546f851943ac3",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 72,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/hardlockup-debug.ko",
+    "sha256": "316039c072245402408c68d158e5075ac107259670f7dc24077efe01bd8372b0",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 60,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/hardlockup-watchdog.ko",
+    "sha256": "f46fd7ed1ce078f2db178500f1f1f61df71e69086699eb10f3ebd98e63b5d89e",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 37,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/hci_uart.ko",
+    "sha256": "1115032f12c91157884c4192a80f172999ade2e42e37b5289556482a9d8a5ef3",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 169,
+    "exports": 4
+  },
+  {
+    "path": "vendor-tree/lib/modules/heatmap.ko",
+    "sha256": "f92996d431ef099e21a013b7db1069dd1310eecab5aecc7aa91ea2511adfbc85",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 46,
+    "exports": 3
+  },
+  {
+    "path": "vendor-tree/lib/modules/hidp.ko",
+    "sha256": "ba98ad194d864ca4ff37da72432400c5698a1f2f054cfdf965ad08361a09dd80",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 106,
+    "exports": 1
+  },
+  {
+    "path": "vendor-tree/lib/modules/hl7132.ko",
+    "sha256": "9127dce578c71595a99fc20d1611b4ecb03616f981dd23900725fd3543675633",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 86,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/i2c-acpm.ko",
+    "sha256": "02cd06cd6da2d5679b326a007e889510ce7a25c101f55fc0a54d6b443fc02461",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 7,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/i2c-dev.ko",
+    "sha256": "a37a77f52191990b54f71fa54c3b1d94bf11d7e53b20d5c93e8d0e14a4e0932b",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 44,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/i2c-exynos5.ko",
+    "sha256": "0a4e3fb4662595eb810220e4da32952e10323d6a8fad194b7c9647f2b1e17534",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 62,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/ieee802154.ko",
+    "sha256": "9582f799ac33fa82d2cf6ed67051c968e4c831ea476e59e5c5b41e10164461cf",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 86,
+    "exports": 11
+  },
+  {
+    "path": "vendor-tree/lib/modules/ieee802154_6lowpan.ko",
+    "sha256": "92e60a8c68fa4b252407346141adf9613b16a5eafb803396ca2646c06c7c13ee",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 64,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/ieee802154_socket.ko",
+    "sha256": "b999762c9f02a3e9375cbbe65e55a6cda1fef7a494a71adbf8edcf8ee0607015",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 76,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/iovad-vendor-hooks.ko",
+    "sha256": "2969cc722aa1e6d0ce0f2ac439e72ff5bb94f084ffa8b9574b57bb1a706693ed",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 14,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/itmon.ko",
+    "sha256": "3755f592980389609568dc27b500f9ca4815cc0d84e6c22faa72894abf4f5376",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 41,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/janeiro.ko",
+    "sha256": "128220d883058d55184376ea8a577bdfc13a80fbbaf30d08f0c15a795bcdd105",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 260,
+    "exports": 1
+  },
+  {
+    "path": "vendor-tree/lib/modules/kernel-top.ko",
+    "sha256": "80dddc37d4df9c939b812177c91773285d9ca2fa05b6cd221badc797ee66dbe9",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 24,
+    "exports": 4
+  },
+  {
+    "path": "vendor-tree/lib/modules/keycombo.ko",
+    "sha256": "414ad2881c0abf946be567706c5984f1f3e9d1840363a1a835a50408cb249111",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 27,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/keydebug.ko",
+    "sha256": "160ddfe164a4786952b8b5b8af9cbdd19951e8038afc6b0fafa610a7c9ff1dca",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 24,
+    "exports": 1
+  },
+  {
+    "path": "vendor-tree/lib/modules/kheaders.ko",
+    "sha256": "336712eaad9d1d6f8cd9b2a7ca29d1a3664ddb99c3b9ccbf11777b8c17fcd087",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 5,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/l2tp_core.ko",
+    "sha256": "42fcf2e5905f33756d305535607efd478248b2f50c2d3ecce6c69a312711ee5a",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 80,
+    "exports": 21
+  },
+  {
+    "path": "vendor-tree/lib/modules/l2tp_ppp.ko",
+    "sha256": "0f8f4257f6285c6f499b30ed9a2782d9302d1e3dbdbb09b0cea5ae8d4984cbe5",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 82,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/libarc4.ko",
+    "sha256": "a9269690abee784e95822f7cbd40b7ac89d99959600f47fb75aa058c794e0942",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 1,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/ln8411.ko",
+    "sha256": "9cd7076029d17f28c8e1a4662561e7de6cca49215d2c1e74106439ab6d955818",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 90,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/logbuffer.ko",
+    "sha256": "868ca0bf4e1ec66e545fbbf88c53b2fe877febb5e3a4063bd72d60bf0478d444",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 34,
+    "exports": 6
+  },
+  {
+    "path": "vendor-tree/lib/modules/lwis.ko",
+    "sha256": "1223fe15f777a81ec1d53cda747ba76589984f1c879eee50242dd7bd6d9ff185",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 218,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/mac80211.ko",
+    "sha256": "3aa3affb4b36f4fc2bf1d1a52406a66da2c7341791074c0c269f9cdd304fa292",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 319,
+    "exports": 132
+  },
+  {
+    "path": "vendor-tree/lib/modules/mac802154.ko",
+    "sha256": "0bb6ef1c098f687c6db84e6cf0914a34cf0b83eb8cf4073b024b4dcc8cd17f13",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 108,
+    "exports": 11
+  },
+  {
+    "path": "vendor-tree/lib/modules/mailbox-wc.ko",
+    "sha256": "2b062534ebb8d8562ede2e75137709c42751acfd08883a5ff5bc33823d51c034",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 22,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/mali_kbase.ko",
+    "sha256": "2c37a9528b833b4750c084e51d9ea7c7d1165c43cebad5aaa4834309aa3975d7",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 412,
+    "exports": 213
+  },
+  {
+    "path": "vendor-tree/lib/modules/mali_kutf.ko",
+    "sha256": "b2902b8d16dbebbd187e3ed66cf01240e75cd0a671d4073cd44685e0dd117408",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 62,
+    "exports": 41
+  },
+  {
+    "path": "vendor-tree/lib/modules/mali_kutf_clk_rate_trace_test_portal.ko",
+    "sha256": "c4a5e2318f46def8f203ecbfb07cf4503daa94b1094fcd2c61666ff42334eafe",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 34,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/mali_pixel.ko",
+    "sha256": "c992a1349354800c2727e2f30beae66c1c3e8eb700c287241663be96824fd35c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 59,
+    "exports": 3
+  },
+  {
+    "path": "vendor-tree/lib/modules/max1720x-battery.ko",
+    "sha256": "4a843fc8d04a7a673e0792cdf6ef19dc8e76f8f36577d5a87d761bacea61e843",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 120,
+    "exports": 7
+  },
+  {
+    "path": "vendor-tree/lib/modules/max20339.ko",
+    "sha256": "5e6e0e74a64dd16d7bd7e8035a98d123ad9f2906e788f792afb214a34d2b4b9e",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 29,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77729-pmic.ko",
+    "sha256": "5e5564d8681613eab03631c84cdd644b12132088536f55e6c12206a22d37d9dd",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 65,
+    "exports": 15
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77729_charger.ko",
+    "sha256": "54d4d3c1593fd0900e549e5d6fc21025ad544a1fa381abc1ff21c9a8510748ff",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 50,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77729_uic.ko",
+    "sha256": "ade97fee772cdfea3d39a90261288c57655aabe9076fdf6e99a2228188aca8b0",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 42,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77759-charger.ko",
+    "sha256": "ee85ef0836e2a2e4eb7ded55a42d87d4ef4ddd23e04d469023bb422757c80d2f",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 105,
+    "exports": 16
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77759_contaminant.ko",
+    "sha256": "41c56fbfba0d2bb03709df2e41f44a3a97cb25dcfc96c6d979f8f947c5c9aa72",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 8,
+    "exports": 7
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77759_helper.ko",
+    "sha256": "f90289131d3193357ceef033c3db1cca5d8bb4c94e363ca803aeb9c170cf3d1c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 6,
+    "exports": 6
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77779-charger-i2c.ko",
+    "sha256": "e2fa776d4397e4847d83d4b2d3a3a25710fff0fc25ad0cb78eab0e95977db8f5",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 11,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77779-charger.ko",
+    "sha256": "3e11a8f8f34684fc3ccc498046442f4a53f3fb3fddc8dd0a10c9f149787d1d6c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 105,
+    "exports": 12
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77779-fg-i2c.ko",
+    "sha256": "3c18d5708afb8f380da534ba7c7f201933e7c4d690e384bfc45fced5bfda23ef",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 12,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77779-fg.ko",
+    "sha256": "e7cb79cafc49703691397595d281b7c27b91f57dc6f9b53f47cfa895a69c6d12",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 98,
+    "exports": 8
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77779-fwupdate.ko",
+    "sha256": "ff3414524a20a6e763f356a80ef3130d32bde3bb80090aa9d6ee614fc708e44d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 63,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77779-sp-i2c.ko",
+    "sha256": "17b261daeddc20b5c2955a833034cbd15907066af8a4c18e905ce01052ad7c22",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 9,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77779-sp.ko",
+    "sha256": "d3e6f4bce84838b3865e303f17fdba792d52a62c9956ce7e905cc84fd4a43b62",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 24,
+    "exports": 3
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77779-vimon-i2c.ko",
+    "sha256": "b9aac262cbe1fad15836cbe19206e51e5705c3d25e0e0dd4288513b19726fbfb",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 13,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77779-vimon.ko",
+    "sha256": "a8252133de7494a0840e413ded277a4a824bf5ea3810826479caf9767b733477",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 56,
+    "exports": 9
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77779_contaminant.ko",
+    "sha256": "64f11309fba5cb7b38ace564147a2205707fc089517c3e512cb4ee4a06522ef6",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 8,
+    "exports": 7
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77779_i2cm.ko",
+    "sha256": "dfc5905e27e0aa5e96cfbd439334bc04fb819a46e5f4c768e5d05170d2b5c89d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 17,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77779_i2cm_i2c.ko",
+    "sha256": "d70ed7cc4dd3fc257dcdae776828e9e8eee6c21ed268ffcbf42f24043eba1850",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 7,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77779_pmic.ko",
+    "sha256": "ffc0ba13d038e4f9592df3e394c47a5d2f15e51e713ad414fc308724b655c646",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 26,
+    "exports": 6
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77779_pmic_i2c.ko",
+    "sha256": "c6f7a458309566e8cc92889b3972d701a42a7469ac25d813c11e66f3665b1a62",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 9,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77779_pmic_irq.ko",
+    "sha256": "f2a0c6c13c20ef82df226b25475ae81573872046d5f414eab100fdd7f3d510c9",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 32,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77779_pmic_pinctrl.ko",
+    "sha256": "eab837a3a171f6097a7116947da04ef9f2821b04fa85f6a16b8f77b70d4c08f2",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 13,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/max77779_pmic_sgpio.ko",
+    "sha256": "c8a1de05e7bd73e704ba0d8e19c146fd501929eb0ba77f8b347ed6ec44bf8ee0",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 26,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/max777x9_contaminant.ko",
+    "sha256": "06d0f1112854625a263a54e81a00fb91db10710b33b989e5330894a14f85a173",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 22,
+    "exports": 7
+  },
+  {
+    "path": "vendor-tree/lib/modules/mcps802154.ko",
+    "sha256": "830145357acb13c4708fa6edc41c6e5ba11072ddea0cd1179078db05af154f79",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 76,
+    "exports": 55
+  },
+  {
+    "path": "vendor-tree/lib/modules/mcps802154_region_fira.ko",
+    "sha256": "899dfff0b5dcc88cf75537a7072f49bf962dd57536e982ec8e85c5dfd1bb5067",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 88,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/mcps802154_region_nfcc_coex.ko",
+    "sha256": "ceee4bfb2b978503d528b89645e4b9eecf9a6377f3b8ae16f130400abbd168dc",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 37,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/mcps802154_region_pctt.ko",
+    "sha256": "80e8ab7ec0203ddc15a1afe3b0871f1deea191b66fb73bf014f10885b625f160",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 43,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/mii.ko",
+    "sha256": "7bf02547741a11eaecbc3c6a301a5e458d935783012d5af4c722f74d6e94d0b7",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 7,
+    "exports": 10
+  },
+  {
+    "path": "vendor-tree/lib/modules/nfc.ko",
+    "sha256": "b876a59575adbd910bd043bf0eda40086da10026585278430c26eabad24c53e6",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 129,
+    "exports": 25
+  },
+  {
+    "path": "vendor-tree/lib/modules/nhc_dest.ko",
+    "sha256": "0dec59bc6729803a9b3f81765432162617781cac5e7321add3384819de7bd1fb",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 3,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/nhc_fragment.ko",
+    "sha256": "87a89cdb20c2a23961c0c24b607bdb4cdab499a870a04b00beb2840ed71a17f0",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 3,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/nhc_hop.ko",
+    "sha256": "3d9b0a22ab39bef27887b3aa74be43084197adfacf0d4a408d177098dbdaa4fd",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 3,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/nhc_ipv6.ko",
+    "sha256": "9919b7cf3993dc3569ed8c579f2f671d723b0c51a3a3523010b1fcbd10366057",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 3,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/nhc_mobility.ko",
+    "sha256": "440a822ce6cde79f510eba2448b23273cd9473e9e872692ef589087d50743b75",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 3,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/nhc_routing.ko",
+    "sha256": "87d5145fb96b7f7f3bc033030eddc11a7e72352cc594b1d0432348316a96a6be",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 3,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/nhc_udp.ko",
+    "sha256": "3151eed9e2ebf81916afc7cae0955ed547a066aa2dd095d153c4f10ca1750880",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 7,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/nitrous.ko",
+    "sha256": "f884195a092fd082561509a8597247a4f8f1bc1aff5958a81aaf7e88b1eb4d73",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 91,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/odpm-whi.ko",
+    "sha256": "dfd4323f61b17259e039f6d99b82c8c87896f39e46c4f1e0c71f94527134bc6b",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 60,
+    "exports": 1
+  },
+  {
+    "path": "vendor-tree/lib/modules/p9221.ko",
+    "sha256": "af6806b95c729b25f21408ef945e85e229530afce3fcb3e3ed9ac1cf4b2ddd64",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 135,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/panel-boe-nt37290.ko",
+    "sha256": "9b34f2abd39f9aef8267e4d9287411a0a62e7504d3cbdf4481108d3b06f1f751",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 55,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/panel-common.ko",
+    "sha256": "3b6aba489cd635b9b730a7904b3331b956450822fd3c8aee6ffe53dc4ee92ec4",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 1,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/panel-samsung-drv.ko",
+    "sha256": "f9825ad859eb548602fde1e057cefada8ec42cb7a2ea2c0990c35fe8d47baeb8",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 185,
+    "exports": 34
+  },
+  {
+    "path": "vendor-tree/lib/modules/panel-samsung-emul.ko",
+    "sha256": "15ce2812a1de5bfd882a7575e0e3ea7eafba74faff102e1b024de906413a8490",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 13,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/panel-samsung-s6e3fc3-p10.ko",
+    "sha256": "af26bd47658e1bc89de6d35ef87eba90e939c6d21a9b789fe527a4f211c1494c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 43,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/panel-samsung-s6e3fc3.ko",
+    "sha256": "b8383a17a64f4036dc9de7d3ec62238af70cd9b414a15935e6811f630c75f484",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 36,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/panel-samsung-s6e3hc2.ko",
+    "sha256": "1db9066e76544c40b8db926f550679404079e718bfda76d599c936884300df83",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 42,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/panel-samsung-s6e3hc3-c10.ko",
+    "sha256": "d50f175abb49e0b74f54ca206d8d4393d670eea37f6977035782a6601ce5cfe8",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 49,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/panel-samsung-s6e3hc3.ko",
+    "sha256": "1ad29ae378671f46f1d81418f9bd2b39c828666261fb321e16ceaa3f9a616aaf",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 46,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/panel-samsung-s6e3hc4.ko",
+    "sha256": "1136d9f7ddb38769e24f53e8bad40067c5e16c462a38d61559c16e4914ad9456",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 52,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/panel-samsung-sofef01.ko",
+    "sha256": "667114aedd5f7b71929b0c79c0cfeb23e654d3221abc7dbd9eebf62aad8cbd0c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 18,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/pca9468.ko",
+    "sha256": "04a449c42bb7afe79254664dbbf48b5cc2708dd55a9c7c26b31eb228659a7fa3",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 88,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/pcie-exynos-gs.ko",
+    "sha256": "46a02efae2867b389d191ba8600fe7f58ba86c7ac97beaec96c6cb70e7ac627b",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 119,
+    "exports": 26
+  },
+  {
+    "path": "vendor-tree/lib/modules/pcie-exynos-gs201-rc-cal.ko",
+    "sha256": "2cd40d159105bfd012521657d3ddffa6a700cc87a1973426e2a929323affd6dd",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 15,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/phy-exynos-mipi-dsim.ko",
+    "sha256": "5c6c382582fdb520e3ec3fb9cbe1782ba54d641135a84b6e677610a26dd2520d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 22,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/phy-exynos-mipi.ko",
+    "sha256": "3c3a8b70e59f00efa2c60082d4a1736f901a6710945cee8a19c6c31944220c67",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 20,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/phy-exynos-usbdrd-super.ko",
+    "sha256": "1b9d954c9e10b931aeaa5c0a24536e34f20d3462ed6abc3f5a025c688685c2ac",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 73,
+    "exports": 11
+  },
+  {
+    "path": "vendor-tree/lib/modules/pinctrl-exynos-gs.ko",
+    "sha256": "0876138949824c3c77470cd1005fc3f32685f96ee87a9c77997166d69eb50cd1",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 66,
+    "exports": 1
+  },
+  {
+    "path": "vendor-tree/lib/modules/pinctrl-slg51000.ko",
+    "sha256": "0c2d35dc3c93a3792f5c89e11b1fb59029022ee13169e742139cc06351cd2709",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 21,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/pinctrl-slg51002.ko",
+    "sha256": "d411ae838c5a95e4e6726893cb417a63d2297f84526da1ce6b97f53f27c438fc",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 20,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/pixel-boot-metrics.ko",
+    "sha256": "b74bdf8815f12794b5849feade2ebbb17a8aa11b9d1dac1fe0179d81f720be5f",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 14,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/pixel-debug-test.ko",
+    "sha256": "654e736960e9722094fc14dd098aaddd16964c5efb658367a0f60c1bf07bd83d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 42,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/pixel-reboot.ko",
+    "sha256": "4f00a194bae93bc89250608d339c27f0661c3fe5f77baea363deb87654d37825",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 20,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/pixel-suspend-diag.ko",
+    "sha256": "903d39b11e1ed5da0ffc250ab25c4f07349a658c3b427c70c8f9d39a4781b591",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 21,
+    "exports": 3
+  },
+  {
+    "path": "vendor-tree/lib/modules/pixel_em.ko",
+    "sha256": "25212c208af0ae198eb2720fc6d94a322c0911158ea24c5664307063d7b99876",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 61,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/pixel_metrics.ko",
+    "sha256": "ce8b708f955f1b4043d92c7e9037f4221dd87dad5dd8d10fee96e210fc80bc09",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 73,
+    "exports": 8
+  },
+  {
+    "path": "vendor-tree/lib/modules/pixel_stat_mm.ko",
+    "sha256": "d09b703d7ba672eab8723519fc767cadda525a4d2cc038e02766d4c4e2d08736",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 86,
+    "exports": 4
+  },
+  {
+    "path": "vendor-tree/lib/modules/pixel_stat_sysfs.ko",
+    "sha256": "f87cae0110fa5138648bb7f48df39023d47cfb872f56558e7e32b20618c63851",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 3,
+    "exports": 1
+  },
+  {
+    "path": "vendor-tree/lib/modules/pkvm-s2mpu.ko",
+    "sha256": "d6faad7e6245ee4166628178b68595f7f320f49bd0d5efb55249ba4580e19cba",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 46,
+    "exports": 7
+  },
+  {
+    "path": "vendor-tree/lib/modules/pl330.ko",
+    "sha256": "f6d5db2c0971a0375f0b0b591765001d444efc47e3c71999c8e5ba9f0425351b",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 58,
+    "exports": 3
+  },
+  {
+    "path": "vendor-tree/lib/modules/pmic_class.ko",
+    "sha256": "249d9b52d886992da8885fc0d8495ac6998e2ffbe0e2a40ecc5e52cf1dd0c549",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 8,
+    "exports": 3
+  },
+  {
+    "path": "vendor-tree/lib/modules/power_stats.ko",
+    "sha256": "a8576b524e514b3bcecbb8591a8894058013280c1ecc2ae468ab2d65ab7d5101",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 23,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/ppp_deflate.ko",
+    "sha256": "eb78a1313fe29a59f8090f4d3468f6ac65639b2d41c4e0dc212c202dfc10ba04",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 20,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/ppp_generic.ko",
+    "sha256": "01c95da292274382ca41f1f5505b32f3f4f4b2dc7447a406a2113f584ddedced",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 112,
+    "exports": 11
+  },
+  {
+    "path": "vendor-tree/lib/modules/ppp_mppe.ko",
+    "sha256": "30a943c22b7f01f5227c739994dd0aef4901b5aa608f163dab2ee2a26ae971a4",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 18,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/pppox.ko",
+    "sha256": "7f56a37394e98d731f93e50857f452dfcd159e21fa9d8c8b7af5d1540f83dafd",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 13,
+    "exports": 5
+  },
+  {
+    "path": "vendor-tree/lib/modules/pptp.ko",
+    "sha256": "56087e477e393ef5e9e3edf929e19efcfc492a001c1a94519036f69ed33ff885",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 59,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/pwm-exynos.ko",
+    "sha256": "39e60ec5ba0008c1f28a156ea90b920528dc2b8d7d8fcaad0590d72671a567ee",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 35,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/r8152.ko",
+    "sha256": "1a630837d9f09040eb3fb98baa9fa89c75d8d27f592c3958c027dd4e409674aa",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 128,
+    "exports": 1
+  },
+  {
+    "path": "vendor-tree/lib/modules/r8153_ecm.ko",
+    "sha256": "4375efc56fdcfab553dbb37311fb1007c1fa4d47d1794336173ba540fd681273",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 15,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/rfcomm.ko",
+    "sha256": "846d4ff0263a65c3dda180d21e84c088c355f58152150bdfb60d674ee7347a5f",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 141,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/rfkill.ko",
+    "sha256": "db8a23f904066439d391c9b2748e4cc59fcbd8a083a424aab20bac21b57711a5",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 58,
+    "exports": 15
+  },
+  {
+    "path": "vendor-tree/lib/modules/rt4539_bl.ko",
+    "sha256": "9b5baa6bbe6035f80a30901df640909017d61e915ff3f71d18a3b4cd55d02071",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 22,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/rt9471_charger.ko",
+    "sha256": "8170614a84993993c5acbe4530a55bba4a7e8f39ff4100c4ef2fff95f0cdc599",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 60,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/rtc-s2mpg12.ko",
+    "sha256": "77aea161e285fcf1badbd2243d34f92d0354b80f81a8cf653b136a88113e1094",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 33,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/rtl8150.ko",
+    "sha256": "54a2bb8525b8dafa629bfedee1a870fff825e4bfc5da1f1a9ad3f00e95100bb2",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 53,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/s2mpg12-key.ko",
+    "sha256": "a0de1bbede2eaaa01140bc92d8442590355850721645e5edb37f8fe7fb68da12",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 34,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/s2mpg12-mfd.ko",
+    "sha256": "8c772f1945b3c36e519dd1879d8b7e6220724c7e405a0a820c91bdfc1f7f689c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 59,
+    "exports": 8
+  },
+  {
+    "path": "vendor-tree/lib/modules/s2mpg12-powermeter.ko",
+    "sha256": "ec69e18aaf4ac54c96735921a28c65b594dc81509c8fc32fec597ae89ed8f537",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 23,
+    "exports": 5
+  },
+  {
+    "path": "vendor-tree/lib/modules/s2mpg12-regulator.ko",
+    "sha256": "befb5a1e544706324c5fa024dea088be43e8cc3d9beab6da8924fe014599cc6d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 37,
+    "exports": 1
+  },
+  {
+    "path": "vendor-tree/lib/modules/s2mpg13-mfd.ko",
+    "sha256": "c50fc7ab3359a5edf4415167e85946e0c6d6504caca830f412e02035f8e4481c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 43,
+    "exports": 7
+  },
+  {
+    "path": "vendor-tree/lib/modules/s2mpg13-powermeter.ko",
+    "sha256": "7e9276d48cfdcc873b186a73a8fca68780e3c0b6007706f7e61602f4d36bdcdf",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 23,
+    "exports": 5
+  },
+  {
+    "path": "vendor-tree/lib/modules/s2mpg13-regulator.ko",
+    "sha256": "0b61e70db8b1295248e73a17dabfa0fc1e279632b837f329a3e769425345080f",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 32,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/s2mpg13_spmic_thermal.ko",
+    "sha256": "df7d4cb8fadc5c5f1d23444a4754105a696fbb2581eec3ef44397e22b92d2e14",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 43,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/s2mpg1x-gpio.ko",
+    "sha256": "c5304105339ee6df0eff77f0b8e1666f71c32b73cbfc9a62216897779e1ae696",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 23,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/s3c2410_wdt.ko",
+    "sha256": "af1786ae2b259a380e42b6780b959a98c05c32aa500ce463c5abb8eb44599188",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 77,
+    "exports": 6
+  },
+  {
+    "path": "vendor-tree/lib/modules/samsung-dma.ko",
+    "sha256": "6e5e9f806f99ac5972c5a3816a9377efb4a32e68a6c401ef2dd667d5e1f322f3",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 12,
+    "exports": 1
+  },
+  {
+    "path": "vendor-tree/lib/modules/samsung-iommu-group.ko",
+    "sha256": "3077026830480a18c3a58af24fb306c4ed82c48ebe120fa667bb9f55a6737294",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 6,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/samsung-secure-iova.ko",
+    "sha256": "222e4fea82a89f354772c8b6a568f2c61af06323021763cc83ab3c40078bddde",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 11,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/samsung_dma_heap.ko",
+    "sha256": "47873b723d90b0a68b43984e911296a12bf5eed2bfc42f48de8170bcdecb3625",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 102,
+    "exports": 5
+  },
+  {
+    "path": "vendor-tree/lib/modules/samsung_iommu.ko",
+    "sha256": "a637b1f194d5c5c9988f4b296c73b316a88a9e94ccf57e1d3aabf80c0cccc558",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 82,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/sbb-mux.ko",
+    "sha256": "a8c2c11c9c10b354b0ebc73f08b2b9c0ec6c6b63a3a355b99c07eda9489e1437",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 32,
+    "exports": 1
+  },
+  {
+    "path": "vendor-tree/lib/modules/sched_tp.ko",
+    "sha256": "6eb59a179d05f06612000cf1e4a9121db2d3e6564329fd843ca67141c7242ff5",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 43,
+    "exports": 39
+  },
+  {
+    "path": "vendor-tree/lib/modules/sec_touch.ko",
+    "sha256": "839896cd1462ac7806acd63eeb137bd666c44372294bc5d94293e2990f2f69c6",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 146,
+    "exports": 4
+  },
+  {
+    "path": "vendor-tree/lib/modules/sg.ko",
+    "sha256": "b19451cecf62eb857f3288679f39cee9bad207a896ef8c14802a4b56d63e3387",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 95,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/shm_ipc.ko",
+    "sha256": "cc63baee3e9e781b9cf292517b3b08c99bb19b861ab7f294b250b821c7114da3",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 22,
+    "exports": 14
+  },
+  {
+    "path": "vendor-tree/lib/modules/sjtag-driver.ko",
+    "sha256": "7020afcbbfacebdc4d03b0ad08809fbb07e83cceed4bf51d36df8d73418642e8",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 33,
+    "exports": 1
+  },
+  {
+    "path": "vendor-tree/lib/modules/slc_acpm.ko",
+    "sha256": "980bdf8fca824ea2d0ec6c9ba87a74835b680a2bc49dc309ea9c9068c68c3962",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 27,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/slc_dummy.ko",
+    "sha256": "8ecdf6d532a89f6fc325daa29f3f0520f3d47f82bdd2f2ff354de1746d1c910d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 9,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/slc_pmon.ko",
+    "sha256": "330a054c91f128b9cb5119fcfc448dda3a3ef86dc7db9607c2a329b9358c7deb",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 23,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/slc_pt.ko",
+    "sha256": "ab831454f199d6c6f75ddaf6b495016030d4289fb17ce375275bb299a5d56138",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 57,
+    "exports": 16
+  },
+  {
+    "path": "vendor-tree/lib/modules/slcan.ko",
+    "sha256": "79593416b114f105fd0e5d395c358f9e8c1621a3145311202cea3f3b6f2ca117",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 55,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/slg51000-core.ko",
+    "sha256": "716a7bf1154881204b98bb9cdc39e2d605fdad9630ca43288b468f75126ce423",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 46,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/slg51000-regulator.ko",
+    "sha256": "4e865208bc86333c8d692de32bec23b46f8bb5edfd22a05f0cb27562a7db4a4f",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 26,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/slg51002-core.ko",
+    "sha256": "1fc730ee647edc5c87b67b886439d098d33225092e13ff0698127d82dd0227a3",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 45,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/slg51002-regulator.ko",
+    "sha256": "8b3276ca46b0fda3b81e52579f9b0a5c04132e90d434ad0198abf765ff6af196",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 26,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/slhc.ko",
+    "sha256": "a4d9460b2bf8b91f9a85d4b3c3b21f17cf2c98cf6d6ba633c64f02b0d2203d99",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 11,
+    "exports": 6
+  },
+  {
+    "path": "vendor-tree/lib/modules/smfc.ko",
+    "sha256": "949e52375180a45b479c2e584d36e833f40366440275b1ef73c48b333b51298a",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 115,
+    "exports": 1
+  },
+  {
+    "path": "vendor-tree/lib/modules/smra.ko",
+    "sha256": "1f64e23416b1655cc86ff7aa670e5a1212512e648db7f996c647fff1dad14a97",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 42,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/snd-soc-cs35l41-i2c.ko",
+    "sha256": "14afdae8d0730972ba9b65661e347f1b6e8a5ed32605e6a3bd03cc192836ca37",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 12,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/snd-soc-cs35l41-spi.ko",
+    "sha256": "8ccfea94e5a9f6995046180c555b56e19a2bc4e70d433bc4b58ba027b51d85f8",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 12,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/snd-soc-cs35l41.ko",
+    "sha256": "987b2213a8734184d40826ef432dcbf9bd04570e23ea52558233059ce6d549d3",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 95,
+    "exports": 6
+  },
+  {
+    "path": "vendor-tree/lib/modules/snd-soc-cs35l45-i2c.ko",
+    "sha256": "840494a7705af3cd81f7dbdc67bfb07639ffc0b5d389497bf7e9ada964a83ed0",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 11,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/snd-soc-cs35l45-spi.ko",
+    "sha256": "e78c8e6048d9c0f73b7de0981a3c2fbbcc2114ba1b64b9be04b2d1fc86a07cdd",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 12,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/snd-soc-cs35l45-wm-adsp.ko",
+    "sha256": "1f5310037d69c68345fff0031560bf6bfeae0759c0fc5e53c43cf4dbe457d824",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 73,
+    "exports": 28
+  },
+  {
+    "path": "vendor-tree/lib/modules/snd-soc-cs35l45.ko",
+    "sha256": "d0233ce2692c6c4a53c0d9f53ef5dcad098f58d912e8f1a4fe3d271ea99079c4",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 118,
+    "exports": 9
+  },
+  {
+    "path": "vendor-tree/lib/modules/snd-soc-cs40l26.ko",
+    "sha256": "b3da92b6da28b047fa56d95b5004a5cb0e66e1a6ff58856e3ada520628081f13",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 42,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/snd-soc-wm-adsp.ko",
+    "sha256": "0fa85092c697b4bc21c9c31992542924101c4f82bad931f7534041c6bb039084",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 69,
+    "exports": 29
+  },
+  {
+    "path": "vendor-tree/lib/modules/softdog.ko",
+    "sha256": "69db7fa0f9edf9def2bbf33ab1e073e0bc3fb95a6672cb99dc0123057ae3a68d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 23,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/spi-s3c64xx.ko",
+    "sha256": "18e357d80014b1af860d72c8dd5c5924a3a17131ff0085df9d9f919bb669734d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 80,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/spidev.ko",
+    "sha256": "caf278a3b3dcf408fdf5b4d1d46f7b9d07234faa4384f739e790bb8b539d6aa9",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 39,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/sscoredump.ko",
+    "sha256": "945c10c73bfee9e505060ef407fecfa461c232a00f0e7c08beb73749bb2d2e2a",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 49,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/sscoredump_sample_test.ko",
+    "sha256": "0a7f276524861344ddd2d2babd7e970a19727b3611cc309d3cbc574e8b0942e4",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 9,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/sscoredump_test.ko",
+    "sha256": "34a969f18297f38f0a67a5b19f1e009d9c63d5a151cb8632a5983814ec1fbaae",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 36,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/st21nfc.ko",
+    "sha256": "e7eb4955c5fc185107f67ca0039942d7a1b99b00c96e7ac6156827bdb3c541c6",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 64,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/st33spi.ko",
+    "sha256": "f941d96fb42eb4ee2b0d64fa0a8f98380f4ccec965f97959f989d2f3fdd63e33",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 52,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/st54spi.ko",
+    "sha256": "3a683032de07dfeab9ca6a1486f55d78bfa9aa257f40112ef4e96eb7cc422ea2",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 45,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/stmvl53l1.ko",
+    "sha256": "96013fd823894ad0b31fb13251031dd557cd78ab1d7d202a6155928bb1ee79ec",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 86,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/syna_touch.ko",
+    "sha256": "5e8bf3e8fc072d966bcdfba374b6e708bc52706350ca212ebcdec5867798658a",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 155,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/sysrq-hook.ko",
+    "sha256": "43ab2789970c7d5ee7c0c86f5eda58b11c653510526e7c6e4dc9bb06aa21c2b3",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 4,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/systrace.ko",
+    "sha256": "c4ab1bf130c197a896dcb0751a0ee0ecdf5a5c77c66b58215ed786e7846a1729",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 16,
+    "exports": 3
+  },
+  {
+    "path": "vendor-tree/lib/modules/tcpci_max77759.ko",
+    "sha256": "7fa3bdf781d8391fc12f8f73366d22f96009dfa270ba090a12a0b697770ad22a",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 167,
+    "exports": 6
+  },
+  {
+    "path": "vendor-tree/lib/modules/tipc.ko",
+    "sha256": "d3845c22f9410fa6c3c8a23cdb42175855212df0c1635a68a594d70c1e50b816",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 251,
+    "exports": 4
+  },
+  {
+    "path": "vendor-tree/lib/modules/touch_bus_negotiator.ko",
+    "sha256": "b43a3406f1d1e0b893790849cef9eecc7b42bb84db7de79b72d80273661c1cb7",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 28,
+    "exports": 6
+  },
+  {
+    "path": "vendor-tree/lib/modules/touch_offload.ko",
+    "sha256": "e03731a310ca4354b51f704f60ac27e2145cf77831ffbbc3d51e9f2d31277f75",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 44,
+    "exports": 4
+  },
+  {
+    "path": "vendor-tree/lib/modules/trusty-core.ko",
+    "sha256": "abd7a1190aae9f84db16ca8a36619180568af4570f80cb79c846f33295ee23fd",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 107,
+    "exports": 14
+  },
+  {
+    "path": "vendor-tree/lib/modules/trusty-ipc.ko",
+    "sha256": "19c028e17da14f04191d82c57fe2b78f68a9a3c5c8872b53bc6f3538d8b7b774",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 107,
+    "exports": 10
+  },
+  {
+    "path": "vendor-tree/lib/modules/trusty-log.ko",
+    "sha256": "17c3264bf1f1f74b02aa11b35ef62127be676162ee84d7fb2060ee515db7bfaa",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 48,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/trusty-test.ko",
+    "sha256": "f5f16832587b30981b21164a904ee6523d30959bd70b34d3c775722800d3e4db",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 25,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/trusty-virtio.ko",
+    "sha256": "95a6fa340a6520392f1edde44a0f50e9cdec2236c98fc2f6a2e4acfeca7fa032",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 42,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/ufs-exynos-gs.ko",
+    "sha256": "e93c2c4cb5c021002e60e186cf1b16dfb102aa15729ab1dfee97449de5d02d9b",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 132,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/ufs-pixel-fips140.ko",
+    "sha256": "e846d27dc29bda701713685b670dc6b98063f49e49e6ed6cb39e7fd940a0bc6d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 28,
+    "exports": 6
+  },
+  {
+    "path": "vendor-tree/lib/modules/usb_f_dm.ko",
+    "sha256": "5587ec5af2bfd6b6ef026a1c52801c12965059f0c6a301c10c7513148dd7c059",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 20,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/usb_f_dm1.ko",
+    "sha256": "40bf179d9fe14cb19130c980cde35825b0bedffb06180afb015cd7698c3c2615",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 20,
+    "exports": 2
+  },
+  {
+    "path": "vendor-tree/lib/modules/usb_f_etr_miu.ko",
+    "sha256": "a7385db3fab87b7c56b8ead2755bcc4b0769e24f4969c7368c91542434cc2bfa",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 31,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/usb_psy.ko",
+    "sha256": "87d1741bef0ce5ae45aea9d7798ab54ca219f9ec6796a63d1b661cff43e6121d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 50,
+    "exports": 8
+  },
+  {
+    "path": "vendor-tree/lib/modules/usbc_cooling_dev.ko",
+    "sha256": "4fca3ed0192ced52b1c4a349d6e5c0b45b12cc8fa0e9e567126c354f85521b19",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 36,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/usbnet.ko",
+    "sha256": "b3064a64907bc288a8f046cfb2d3559a6df916ae9dc057ca905b06fc9aba2c20",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 98,
+    "exports": 37
+  },
+  {
+    "path": "vendor-tree/lib/modules/usbserial.ko",
+    "sha256": "0ba5b43c312d39af30457779ace23dc9a047793532f2cb319f03773542ca6609",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 107,
+    "exports": 22
+  },
+  {
+    "path": "vendor-tree/lib/modules/vcan.ko",
+    "sha256": "119cef07ff64ce4cf487d715b31f06b47c4317e12b50f5e80f50d665e7262d79",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 16,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/vh_cgroup.ko",
+    "sha256": "2af5ebcc43977a5f144dbfcd33be80db6c92f383b335f431f541987562745362",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 3,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/vh_fs.ko",
+    "sha256": "921c111106d5be30d8c31cf6d7db446a19e9b4142986a3825b15688f7680f127",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 11,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/vh_mm.ko",
+    "sha256": "62613e48a35012df193421c6c5d718c7e0400259bd89d3ab538e4adb819c5e1a",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 52,
+    "exports": 8
+  },
+  {
+    "path": "vendor-tree/lib/modules/vh_preemptirq_long.ko",
+    "sha256": "71f081fbd3e4f0f5951255d14a445fc05b5d8e315706a202717ed1258638b6b8",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 30,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/vh_sched.ko",
+    "sha256": "145bdc1af52e5bb6d1bd8463d780a2a19f5a2fcb1932289c658255998128062c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 255,
+    "exports": 11
+  },
+  {
+    "path": "vendor-tree/lib/modules/vh_thermal.ko",
+    "sha256": "1e2815cf106e33fef565ca130495617ef683d14178cffd26b96918d3773236b2",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 4,
+    "exports": 1
+  },
+  {
+    "path": "vendor-tree/lib/modules/wwan.ko",
+    "sha256": "8e2309156a8ac63dd117ad623a64b961dae7bad1d0eabd75bab956e7af2e9ff9",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 76,
+    "exports": 8
+  },
+  {
+    "path": "vendor-tree/lib/modules/xhci-exynos.ko",
+    "sha256": "2c401d5e1b39f4a1e11783f3837c711f7f65d7ea5c510bf239796ad5bd677cdf",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 74,
+    "exports": 3
+  },
+  {
+    "path": "vendor-tree/lib/modules/zcomp_cpu.ko",
+    "sha256": "2d8052fa3442a5f1d8ab0ae242f801836526cfee54f7aba78bb944fc23152fd8",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 23,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/zcomp_eh.ko",
+    "sha256": "583aacffe09f49a0195eeddbfb140691af3c5f8a2fa70bdd5c8e17d126af3073",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 10,
+    "exports": 0
+  },
+  {
+    "path": "vendor-tree/lib/modules/zram_gs.ko",
+    "sha256": "dadbdd8de607cbd0854654678726ca94187c7c5608d8ca56bd6ffe6c20d83cdc",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 126,
+    "exports": 3
+  },
+  {
+    "path": "vendor-tree/lib/modules/zsmalloc.ko",
+    "sha256": "bf1790d3806514210269b1f40f30a115ac48a74e5d40683ff72586502dc7c117",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 43,
+    "exports": 10
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/acpm_flexpmu_dbg.ko",
+    "sha256": "a125edca051f6f1599be279fd98a9eabfdbd58d4e23c458ae90e997fc327e518",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 19,
+    "exports": 4
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/acpm_mbox_test.ko",
+    "sha256": "9f80ee6b623d82d99fe1fe3960b81eddd468b13b0558ef3d83b62585a9f6eca3",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 59,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/aoc_alsa_dev.ko",
+    "sha256": "179a2002712128dacc62086f534dd4712ade515d6379e49a627f01d59e39fe66",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 55,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/aoc_alsa_dev_util.ko",
+    "sha256": "6713d933953426eeccbd3531b125c525038cf62ed99c487c9e0bf1dddde21cf5",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 103,
+    "exports": 13
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/aoc_channel_dev.ko",
+    "sha256": "9ed1aa5c753a271d0e82fdaae41402bd2d5dcdf568d6b1c19db7e0a6af9d5a02",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 55,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/aoc_char_dev.ko",
+    "sha256": "977ea75a64c2a742d2d1214a4bdb3f72db9179aea11e62cb2ff16d0a00ee3fe0",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 37,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/aoc_control_dev.ko",
+    "sha256": "39af2d0ba14c60a91afd0456d1114f671c86db1d9a1d351ace19a1a4ae68ca3f",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 27,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/aoc_core.ko",
+    "sha256": "8d5d0a62f4292b432969c71dbd3eab70fe2eaf0bf6a9aeb67e4c9072ca0fbfad",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 166,
+    "exports": 43
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/aoc_tbn_service_dev.ko",
+    "sha256": "a1e3f545f53b3cb24b092538ccb4c024a0c234a966e94494d0f2ba821f953ff0",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 5,
+    "exports": 3
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/aoc_usb_driver.ko",
+    "sha256": "041b505cda2d35f1a0e092e36de09ecb1b305257aa1870c0c95cd63ae11c90c7",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 54,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/aoc_uwb_platform_drv.ko",
+    "sha256": "07534ef64db0cb885bd018d1559637baa9da94ebad5644fc92629ed0b30bab22",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 10,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/aoc_uwb_service_dev.ko",
+    "sha256": "db937bbc909b71296ebd7e67b768916b1dcd918dfe5d33321a83780ab879f473",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 6,
+    "exports": 2
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/arm_dsu_pmu.ko",
+    "sha256": "d47d93fd02c9ad71ede2a8276af08b2c98c20e2ab489bb7f7e396cbc7c481a61",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 38,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/at24.ko",
+    "sha256": "34d9af96f0ccd510537bd5fef83dc3571ff1a2866aec0315a997dc7c4f1a65c9",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 43,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/audiometrics.ko",
+    "sha256": "1b8fb0aea13c6f815aa5328aa96a28da6a53908d4d51f2822333ecfde45d0c8e",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 34,
+    "exports": 1
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/bc_max77759.ko",
+    "sha256": "18aa21ea5c162da025d05f0031052badcbddf13fb911ad5a43b09bd066715112",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 24,
+    "exports": 7
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/bcm47765.ko",
+    "sha256": "ae930e5ebf7da62b5ee83a826ea7321483b96069d8ff22c837f47d6e0c3f9efd",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 78,
+    "exports": 3
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/bcm_dbg.ko",
+    "sha256": "82756d26bd44b95561398e49118ddafee64276a093a3b3d895354a1265b24819",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 69,
+    "exports": 16
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/bts.ko",
+    "sha256": "65fc187025e2b6f807befc71bc2717cd54d7c138289af17a4a0cfc211eae2a67",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 51,
+    "exports": 7
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/clk_exynos_gs.ko",
+    "sha256": "233b795e398df6f4924bb623aaa3f24a93ced5f3d1ef367880c5bd0f60ae5e4d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 57,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/cmupmucal.ko",
+    "sha256": "8068deb341736a7f46fb097f2bf205406b1db9ee851f755c0fe9665fcb742a88",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 86,
+    "exports": 76
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/cp_thermal_zone.ko",
+    "sha256": "ca0c032f37b3fd3be72effad498b346258e126748545574fc802dab229fb126a",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 15,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/cpif.ko",
+    "sha256": "bb3de295339cc54099b83596189f2e89d87b1bf002c9d0f4ce513ca6a94ffb1b",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 279,
+    "exports": 12
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/cpif_page.ko",
+    "sha256": "1546404ebbf4d743a94b290b809bf60f9ee35377677424989d79728e97a4d783",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 9,
+    "exports": 6
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/cs35l45-cs-dsp.ko",
+    "sha256": "c2bc69bba660a1846e07ad613d7f3e9cbc01739ca166c1b3f2973e57f5d447c6",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 42,
+    "exports": 29
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/dbgcore-dump.ko",
+    "sha256": "ae1704e1ffd054845a8b847422d3efaefd830c8d78d248b79b7c7b35aea6c147",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 28,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/debug-reboot.ko",
+    "sha256": "97c92359fa41b80b173933883132c7d198263c3a3e5a0919f81843108cd0b1a2",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 15,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/debug-snapshot-debug-kinfo.ko",
+    "sha256": "d6a8904727fa611c3a21e2b41b885ada6ff725ec5c56468aaa0ea8a8aea41307",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 25,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/drm_display_helper.ko",
+    "sha256": "deac1df217bdd12ed27dbfcdd24a58ab3be51b89fe74e988e0abcd4018eea8ed",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 95,
+    "exports": 143
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/dss.ko",
+    "sha256": "41c45f579c9c4f2d729b50b1b47579ae4c06b26093460abdc928ff2497af0050",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 81,
+    "exports": 68
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/dwc3-exynos-usb.ko",
+    "sha256": "5f004397d74e04841e5dd0dcdb2cfae503bf4869ec0d8774611a63cd1bc35b5c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 110,
+    "exports": 7
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/ect_parser.ko",
+    "sha256": "10f59c9d777057c1642feab090c56e0c95ed364120d09d4fc619540229206b93",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 26,
+    "exports": 14
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/eh.ko",
+    "sha256": "16fafb356b43210ee04e64dbdaeabbfc687c1d19a3080cc2c4296d8785515360",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 76,
+    "exports": 4
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/ehld.ko",
+    "sha256": "3f404ffefcea994ba7b4ada3f524464d809505444adcdaa40ea0f0f30d817e0e",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 64,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/etm2dram.ko",
+    "sha256": "7528ef2aa6d21cc6ed640883494b7857f0683646822e1411012b40d48f05342d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 30,
+    "exports": 2
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-acme.ko",
+    "sha256": "eb5707d3aa5175038195ea849294ccea2760dbd6cdef50061d4792095a0c6dfb",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 96,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-adv-tracer-s2d.ko",
+    "sha256": "a2f27d898f906b9b7ee1328f9feb27163045b5eb0b1b802d2e4fc71ddd5da4aa",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 25,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-adv-tracer.ko",
+    "sha256": "09ff6969a440a56275f204444c841425421504b55752e5b4cbf32f23ed408152",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 38,
+    "exports": 9
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-bcm_dbg-dump.ko",
+    "sha256": "be745197a325592dbd944fa78bfc32f54adf3bcaf69ccf046c26ebc1b443fa5c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 9,
+    "exports": 3
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-coresight-etm.ko",
+    "sha256": "c83cb6423105a805fd6f06c40a5c0cabbab2cc80e2b77736a927e9300846e23c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 42,
+    "exports": 2
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-coresight.ko",
+    "sha256": "81fd522d3cb840bdd751db4bdf11a212767e2778b54bcefb9e48110e772a2f7b",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 33,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-cpuhp.ko",
+    "sha256": "6a3814134ddfbaa776f59571c5c6493cfdebc51d06161d7c3381969e83b97da4",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 35,
+    "exports": 3
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-cpupm.ko",
+    "sha256": "00df462712f725a6f46e3dece92852f9032b33cd0d1d1501eb9c7ec399ecab32",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 84,
+    "exports": 6
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-debug-test.ko",
+    "sha256": "645dfe10cd0bde6cbc892abbc4c04b02c65d9f08ada998fd6495d50ee0de2787",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 59,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-dm.ko",
+    "sha256": "9527cd28e0479c0158aecb9a1af8643bec96cbaf3cda0ebdb7e479771b3c92cb",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 36,
+    "exports": 7
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-drm-audio.ko",
+    "sha256": "c7225ffd90be7533ca34b4e0fdd914696fe1016f7c0050f0d98ecdbbaa79dbac",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 51,
+    "exports": 2
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-drm.ko",
+    "sha256": "ba78f9110f06534f0bd270e37aea7bd2bae5e6140890e7d51dd50e51942be7e6",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 437,
+    "exports": 26
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-ecc-handler.ko",
+    "sha256": "e477f72fce0b76f1ecb39b6469030a62b13e743ea23b65177472bc8c1dd2735d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 39,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-pcie-iommu.ko",
+    "sha256": "1dc10bdcf357b80434f835475cc5c64bc4bbda05e1a3add9c6bafbaa454e15e7",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 51,
+    "exports": 10
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-pd-dbg.ko",
+    "sha256": "17a738353664539de1c33050de21498ccc46466cf95a048d8de584a3d74a5637",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 17,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-pd.ko",
+    "sha256": "5b48c29f4472d61764d5c171c2b7edfff34a6cbc62b043ef7159cd092f64f34b",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 40,
+    "exports": 5
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-pd_el3.ko",
+    "sha256": "9cf10fa46215c7691bdb682e45a96db35f94d09daf77b750584c2e67050dd5b3",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 3,
+    "exports": 5
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-pd_hsi0.ko",
+    "sha256": "276fb6e36e8b49517e5a9b001cc9ff2fff52bea4294870db2ad0587b53b889d7",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 14,
+    "exports": 3
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-pm.ko",
+    "sha256": "827134e61c7d7523ae659ffaefa1a6e607eb4768921383774f07714c2ba8b868",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 46,
+    "exports": 2
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-pmu-if.ko",
+    "sha256": "d8cc653d0c45bd6aef042cd69240a49cdfebe4c6630765898641c67d5bef327c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 21,
+    "exports": 4
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos-seclog.ko",
+    "sha256": "bad5ee4da40994f5861cd3247ebe6c28fd9f41b928f7706f841858eff9cb334e",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 27,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos_devfreq.ko",
+    "sha256": "c3aa7249f5444667958495cceb2d5c6036a3243115110fae4d189bfb728e0525",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 132,
+    "exports": 5
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos_mct.ko",
+    "sha256": "f7d6bbc189c56ad5bf9ab1e5333e250aca067fa04a9869bfbb856bb3a6acbddd",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 40,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos_mfc.ko",
+    "sha256": "eb1669b090ad31fd29174ed00caeaeb93f8141be6fdb0630463b405ab5124628",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 196,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos_pm_qos.ko",
+    "sha256": "a41f3c87b7572a959afab64ef05f874ccbcc48ed91c7766182f37233deef0fbf",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 37,
+    "exports": 10
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/exynos_tty.ko",
+    "sha256": "3f4b769c88bd9c43cd76be8910e7af3421e5b3d95dde0f925b5b2e08436a07af",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 102,
+    "exports": 2
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/fips140.ko",
+    "sha256": "31570c8e479dd9356992b6354dcd18c2ee2dd2959146a94ea080b07b783e00bc",
+    "vermagic": "6.1.75-android14-11-g5dc2bc296647-ab11690398 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 136,
+    "exports": 2
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/g2d.ko",
+    "sha256": "edd1f764f64710c3d6469e3cb671e0db98b15f2d48f98f737df7d157de3aca52",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 168,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/goodixfp.ko",
+    "sha256": "650e35212eb1845ef88332525b27dfc541568272e91b15662c547bc919df3dbe",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 53,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/google-battery.ko",
+    "sha256": "2105c3c744772ad7f1f5f7faba9d417223ec80bad8eace2a564fa2e91ed98ab1",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 152,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/google-bms.ko",
+    "sha256": "5e4824173c068ca4d1d3f8b81dff8565eed61f585e5ac43e55573e75d7ba0def",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 76,
+    "exports": 52
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/google-charger.ko",
+    "sha256": "2df1c986da4369bf8622f21a345560eff7a718c8afd53a8d6980ebac49ca74ef",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 110,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/google-cpm.ko",
+    "sha256": "4de139befaa1fdc31389cbaf65a09b3e142b4a0d8bb77e2a02a09da5b5413a28",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 108,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/google_bcl.ko",
+    "sha256": "b52c651c42e1638063735a619b5d4d57a4f7dad2d7f032648cb761c40170efa5",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 151,
+    "exports": 6
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/google_dual_batt_gauge.ko",
+    "sha256": "4075e680810c48f3fac4d74d9ae89bc76b7998e7869fb40972cb08a375ca002a",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 53,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/google_modemctl.ko",
+    "sha256": "e0c0b621ab3a33caeccb437801e18008c907ddd39669312b08063a1b5478ac58",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 4,
+    "exports": 8
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/google_tcpci_shim.ko",
+    "sha256": "b89696fccc51a752f4d7d79ecfd5415bd01a0673b114bd85e577e54ea64f6be8",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 27,
+    "exports": 4
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/gpu_cooling.ko",
+    "sha256": "c42d46624e9d8eb1ae9033d68864c8af003fa9c86c9e3e2ed07af810f7ed63dd",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 49,
+    "exports": 4
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/gs-chipid.ko",
+    "sha256": "b83c8d34cda2246c6f3beb97e425a1819e0f01134065303dcb01370ddfd13ee7",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 21,
+    "exports": 5
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/gs-drm-connector.ko",
+    "sha256": "27a92fbfecc0714dfcfa824172b05fb72679017e6fce5e5184b576abbe937022",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 42,
+    "exports": 8
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/gs_acpm.ko",
+    "sha256": "1bda4a332d1fb558fd562468094220e7075476500f94fa62b40f95e3b63aae64",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 72,
+    "exports": 20
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/gs_governor_memlat.ko",
+    "sha256": "15ab9ba7a1a0bf5f1d21cf6d1ff8d0b99ee1ca33e4358d23d1484a20b0816afd",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 35,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/gs_governor_utils.ko",
+    "sha256": "c5e67e109276801267320aee6eda5b0f323ec9322e6dbc74f81bc0a9ef215731",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 28,
+    "exports": 6
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/gs_perf_mon.ko",
+    "sha256": "fbfe3adfbe6e7523475c9b5b2b3c17334b0942371ddbb9fe6425be3a84a958e6",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 59,
+    "exports": 6
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/gs_thermal.ko",
+    "sha256": "65130ef70ddf0a73521ceb850c7eae14e6d675a8e9485c08efd6cbde3c704393",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 154,
+    "exports": 7
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/gsa.ko",
+    "sha256": "bb0671418dd5d057aeaeaca27f779ec3fddd7fb45fdc4b02ec1f976bb0f9afdb",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 71,
+    "exports": 27
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/gsa_gsc.ko",
+    "sha256": "e83264a2d340c52c4f93a55aa8720cda4361b23eb479e8abaad67c4cbb52f9df",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 43,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/gvotable.ko",
+    "sha256": "84481fd6f2196a28ac1d8e0f7185f89295044f05110014072db184e1257d243f",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 32,
+    "exports": 32
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/hardlockup-debug.ko",
+    "sha256": "316039c072245402408c68d158e5075ac107259670f7dc24077efe01bd8372b0",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 60,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/hardlockup-watchdog.ko",
+    "sha256": "f46fd7ed1ce078f2db178500f1f1f61df71e69086699eb10f3ebd98e63b5d89e",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 37,
+    "exports": 2
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/heatmap.ko",
+    "sha256": "f92996d431ef099e21a013b7db1069dd1310eecab5aecc7aa91ea2511adfbc85",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 46,
+    "exports": 3
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/i2c-acpm.ko",
+    "sha256": "02cd06cd6da2d5679b326a007e889510ce7a25c101f55fc0a54d6b443fc02461",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 7,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/i2c-dev.ko",
+    "sha256": "a37a77f52191990b54f71fa54c3b1d94bf11d7e53b20d5c93e8d0e14a4e0932b",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 44,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/i2c-exynos5.ko",
+    "sha256": "0a4e3fb4662595eb810220e4da32952e10323d6a8fad194b7c9647f2b1e17534",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 62,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/itmon.ko",
+    "sha256": "3755f592980389609568dc27b500f9ca4815cc0d84e6c22faa72894abf4f5376",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 41,
+    "exports": 2
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/kernel-top.ko",
+    "sha256": "80dddc37d4df9c939b812177c91773285d9ca2fa05b6cd221badc797ee66dbe9",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 24,
+    "exports": 4
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/keycombo.ko",
+    "sha256": "414ad2881c0abf946be567706c5984f1f3e9d1840363a1a835a50408cb249111",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 27,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/keydebug.ko",
+    "sha256": "160ddfe164a4786952b8b5b8af9cbdd19951e8038afc6b0fafa610a7c9ff1dca",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 24,
+    "exports": 1
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/logbuffer.ko",
+    "sha256": "868ca0bf4e1ec66e545fbbf88c53b2fe877febb5e3a4063bd72d60bf0478d444",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 34,
+    "exports": 6
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/mailbox-wc.ko",
+    "sha256": "2b062534ebb8d8562ede2e75137709c42751acfd08883a5ff5bc33823d51c034",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 22,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/max1720x-battery.ko",
+    "sha256": "4a843fc8d04a7a673e0792cdf6ef19dc8e76f8f36577d5a87d761bacea61e843",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 120,
+    "exports": 7
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/max20339.ko",
+    "sha256": "5e6e0e74a64dd16d7bd7e8035a98d123ad9f2906e788f792afb214a34d2b4b9e",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 29,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/max77729-pmic.ko",
+    "sha256": "5e5564d8681613eab03631c84cdd644b12132088536f55e6c12206a22d37d9dd",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 65,
+    "exports": 15
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/max77729_charger.ko",
+    "sha256": "54d4d3c1593fd0900e549e5d6fc21025ad544a1fa381abc1ff21c9a8510748ff",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 50,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/max77729_uic.ko",
+    "sha256": "ade97fee772cdfea3d39a90261288c57655aabe9076fdf6e99a2228188aca8b0",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 42,
+    "exports": 2
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/max77759-charger.ko",
+    "sha256": "ee85ef0836e2a2e4eb7ded55a42d87d4ef4ddd23e04d469023bb422757c80d2f",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 105,
+    "exports": 16
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/max77759_contaminant.ko",
+    "sha256": "41c56fbfba0d2bb03709df2e41f44a3a97cb25dcfc96c6d979f8f947c5c9aa72",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 8,
+    "exports": 7
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/max77759_helper.ko",
+    "sha256": "f90289131d3193357ceef033c3db1cca5d8bb4c94e363ca803aeb9c170cf3d1c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 6,
+    "exports": 6
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/max77779-charger.ko",
+    "sha256": "3e11a8f8f34684fc3ccc498046442f4a53f3fb3fddc8dd0a10c9f149787d1d6c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 105,
+    "exports": 12
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/max77779-fg.ko",
+    "sha256": "e7cb79cafc49703691397595d281b7c27b91f57dc6f9b53f47cfa895a69c6d12",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 98,
+    "exports": 8
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/max77779_contaminant.ko",
+    "sha256": "64f11309fba5cb7b38ace564147a2205707fc089517c3e512cb4ee4a06522ef6",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 8,
+    "exports": 7
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/max77779_pmic.ko",
+    "sha256": "ffc0ba13d038e4f9592df3e394c47a5d2f15e51e713ad414fc308724b655c646",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 26,
+    "exports": 6
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/max777x9_contaminant.ko",
+    "sha256": "06d0f1112854625a263a54e81a00fb91db10710b33b989e5330894a14f85a173",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 22,
+    "exports": 7
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/p9221.ko",
+    "sha256": "af6806b95c729b25f21408ef945e85e229530afce3fcb3e3ed9ac1cf4b2ddd64",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 135,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/panel-boe-nt37290.ko",
+    "sha256": "9b34f2abd39f9aef8267e4d9287411a0a62e7504d3cbdf4481108d3b06f1f751",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 55,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/panel-samsung-drv.ko",
+    "sha256": "f9825ad859eb548602fde1e057cefada8ec42cb7a2ea2c0990c35fe8d47baeb8",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 185,
+    "exports": 34
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/panel-samsung-emul.ko",
+    "sha256": "15ce2812a1de5bfd882a7575e0e3ea7eafba74faff102e1b024de906413a8490",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 13,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/panel-samsung-s6e3fc3-p10.ko",
+    "sha256": "af26bd47658e1bc89de6d35ef87eba90e939c6d21a9b789fe527a4f211c1494c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 43,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/panel-samsung-s6e3fc3.ko",
+    "sha256": "b8383a17a64f4036dc9de7d3ec62238af70cd9b414a15935e6811f630c75f484",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 36,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/panel-samsung-s6e3hc2.ko",
+    "sha256": "1db9066e76544c40b8db926f550679404079e718bfda76d599c936884300df83",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 42,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/panel-samsung-s6e3hc3-c10.ko",
+    "sha256": "d50f175abb49e0b74f54ca206d8d4393d670eea37f6977035782a6601ce5cfe8",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 49,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/panel-samsung-s6e3hc3.ko",
+    "sha256": "1ad29ae378671f46f1d81418f9bd2b39c828666261fb321e16ceaa3f9a616aaf",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 46,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/panel-samsung-s6e3hc4.ko",
+    "sha256": "1136d9f7ddb38769e24f53e8bad40067c5e16c462a38d61559c16e4914ad9456",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 52,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/panel-samsung-sofef01.ko",
+    "sha256": "667114aedd5f7b71929b0c79c0cfeb23e654d3221abc7dbd9eebf62aad8cbd0c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 18,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/pca9468.ko",
+    "sha256": "04a449c42bb7afe79254664dbbf48b5cc2708dd55a9c7c26b31eb228659a7fa3",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 88,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/pcie-exynos-gs.ko",
+    "sha256": "46a02efae2867b389d191ba8600fe7f58ba86c7ac97beaec96c6cb70e7ac627b",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 119,
+    "exports": 26
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/pcie-exynos-gs201-rc-cal.ko",
+    "sha256": "2cd40d159105bfd012521657d3ddffa6a700cc87a1973426e2a929323affd6dd",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 15,
+    "exports": 2
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/phy-exynos-mipi-dsim.ko",
+    "sha256": "5c6c382582fdb520e3ec3fb9cbe1782ba54d641135a84b6e677610a26dd2520d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 22,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/phy-exynos-mipi.ko",
+    "sha256": "3c3a8b70e59f00efa2c60082d4a1736f901a6710945cee8a19c6c31944220c67",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 20,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/phy-exynos-usbdrd-super.ko",
+    "sha256": "1b9d954c9e10b931aeaa5c0a24536e34f20d3462ed6abc3f5a025c688685c2ac",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 73,
+    "exports": 11
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/pinctrl-exynos-gs.ko",
+    "sha256": "0876138949824c3c77470cd1005fc3f32685f96ee87a9c77997166d69eb50cd1",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 66,
+    "exports": 1
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/pixel-boot-metrics.ko",
+    "sha256": "b74bdf8815f12794b5849feade2ebbb17a8aa11b9d1dac1fe0179d81f720be5f",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 14,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/pixel-debug-test.ko",
+    "sha256": "654e736960e9722094fc14dd098aaddd16964c5efb658367a0f60c1bf07bd83d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 42,
+    "exports": 2
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/pixel-reboot.ko",
+    "sha256": "4f00a194bae93bc89250608d339c27f0661c3fe5f77baea363deb87654d37825",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 20,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/pixel-suspend-diag.ko",
+    "sha256": "903d39b11e1ed5da0ffc250ab25c4f07349a658c3b427c70c8f9d39a4781b591",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 21,
+    "exports": 3
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/pixel_em.ko",
+    "sha256": "25212c208af0ae198eb2720fc6d94a322c0911158ea24c5664307063d7b99876",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 61,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/pixel_metrics.ko",
+    "sha256": "ce8b708f955f1b4043d92c7e9037f4221dd87dad5dd8d10fee96e210fc80bc09",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 73,
+    "exports": 8
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/pixel_stat_mm.ko",
+    "sha256": "d09b703d7ba672eab8723519fc767cadda525a4d2cc038e02766d4c4e2d08736",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 86,
+    "exports": 4
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/pixel_stat_sysfs.ko",
+    "sha256": "f87cae0110fa5138648bb7f48df39023d47cfb872f56558e7e32b20618c63851",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 3,
+    "exports": 1
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/pkvm-s2mpu.ko",
+    "sha256": "d6faad7e6245ee4166628178b68595f7f320f49bd0d5efb55249ba4580e19cba",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 46,
+    "exports": 7
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/pl330.ko",
+    "sha256": "f6d5db2c0971a0375f0b0b591765001d444efc47e3c71999c8e5ba9f0425351b",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 58,
+    "exports": 3
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/pmic_class.ko",
+    "sha256": "249d9b52d886992da8885fc0d8495ac6998e2ffbe0e2a40ecc5e52cf1dd0c549",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 8,
+    "exports": 3
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/power_stats.ko",
+    "sha256": "a8576b524e514b3bcecbb8591a8894058013280c1ecc2ae468ab2d65ab7d5101",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 23,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/rtc-s2mpg12.ko",
+    "sha256": "77aea161e285fcf1badbd2243d34f92d0354b80f81a8cf653b136a88113e1094",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 33,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/s2mpg12-key.ko",
+    "sha256": "a0de1bbede2eaaa01140bc92d8442590355850721645e5edb37f8fe7fb68da12",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 34,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/s2mpg12-mfd.ko",
+    "sha256": "8c772f1945b3c36e519dd1879d8b7e6220724c7e405a0a820c91bdfc1f7f689c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 59,
+    "exports": 8
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/s2mpg12-powermeter.ko",
+    "sha256": "ec69e18aaf4ac54c96735921a28c65b594dc81509c8fc32fec597ae89ed8f537",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 23,
+    "exports": 5
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/s2mpg12-regulator.ko",
+    "sha256": "befb5a1e544706324c5fa024dea088be43e8cc3d9beab6da8924fe014599cc6d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 37,
+    "exports": 1
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/s2mpg13-mfd.ko",
+    "sha256": "c50fc7ab3359a5edf4415167e85946e0c6d6504caca830f412e02035f8e4481c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 43,
+    "exports": 7
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/s2mpg13-powermeter.ko",
+    "sha256": "7e9276d48cfdcc873b186a73a8fca68780e3c0b6007706f7e61602f4d36bdcdf",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 23,
+    "exports": 5
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/s2mpg13-regulator.ko",
+    "sha256": "0b61e70db8b1295248e73a17dabfa0fc1e279632b837f329a3e769425345080f",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 32,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/s2mpg13_spmic_thermal.ko",
+    "sha256": "df7d4cb8fadc5c5f1d23444a4754105a696fbb2581eec3ef44397e22b92d2e14",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 43,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/s2mpg1x-gpio.ko",
+    "sha256": "c5304105339ee6df0eff77f0b8e1666f71c32b73cbfc9a62216897779e1ae696",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 23,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/s3c2410_wdt.ko",
+    "sha256": "af1786ae2b259a380e42b6780b959a98c05c32aa500ce463c5abb8eb44599188",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 77,
+    "exports": 6
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/samsung-dma.ko",
+    "sha256": "6e5e9f806f99ac5972c5a3816a9377efb4a32e68a6c401ef2dd667d5e1f322f3",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 12,
+    "exports": 1
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/samsung-iommu-group.ko",
+    "sha256": "3077026830480a18c3a58af24fb306c4ed82c48ebe120fa667bb9f55a6737294",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 6,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/samsung-secure-iova.ko",
+    "sha256": "222e4fea82a89f354772c8b6a568f2c61af06323021763cc83ab3c40078bddde",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 11,
+    "exports": 2
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/samsung_dma_heap.ko",
+    "sha256": "47873b723d90b0a68b43984e911296a12bf5eed2bfc42f48de8170bcdecb3625",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 102,
+    "exports": 5
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/samsung_iommu.ko",
+    "sha256": "a637b1f194d5c5c9988f4b296c73b316a88a9e94ccf57e1d3aabf80c0cccc558",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 82,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/sbb-mux.ko",
+    "sha256": "a8c2c11c9c10b354b0ebc73f08b2b9c0ec6c6b63a3a355b99c07eda9489e1437",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 32,
+    "exports": 1
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/sched_tp.ko",
+    "sha256": "6eb59a179d05f06612000cf1e4a9121db2d3e6564329fd843ca67141c7242ff5",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 43,
+    "exports": 39
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/sg.ko",
+    "sha256": "b19451cecf62eb857f3288679f39cee9bad207a896ef8c14802a4b56d63e3387",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 95,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/shm_ipc.ko",
+    "sha256": "cc63baee3e9e781b9cf292517b3b08c99bb19b861ab7f294b250b821c7114da3",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 22,
+    "exports": 14
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/sjtag-driver.ko",
+    "sha256": "7020afcbbfacebdc4d03b0ad08809fbb07e83cceed4bf51d36df8d73418642e8",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 33,
+    "exports": 1
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/slc_acpm.ko",
+    "sha256": "980bdf8fca824ea2d0ec6c9ba87a74835b680a2bc49dc309ea9c9068c68c3962",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 27,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/slc_dummy.ko",
+    "sha256": "8ecdf6d532a89f6fc325daa29f3f0520f3d47f82bdd2f2ff354de1746d1c910d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 9,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/slc_pmon.ko",
+    "sha256": "330a054c91f128b9cb5119fcfc448dda3a3ef86dc7db9607c2a329b9358c7deb",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 23,
+    "exports": 2
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/slc_pt.ko",
+    "sha256": "ab831454f199d6c6f75ddaf6b495016030d4289fb17ce375275bb299a5d56138",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 57,
+    "exports": 16
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/smfc.ko",
+    "sha256": "949e52375180a45b479c2e584d36e833f40366440275b1ef73c48b333b51298a",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 115,
+    "exports": 1
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/snd-soc-cs35l41-spi.ko",
+    "sha256": "8ccfea94e5a9f6995046180c555b56e19a2bc4e70d433bc4b58ba027b51d85f8",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 12,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/snd-soc-cs35l41.ko",
+    "sha256": "987b2213a8734184d40826ef432dcbf9bd04570e23ea52558233059ce6d549d3",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 95,
+    "exports": 6
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/snd-soc-cs35l45-spi.ko",
+    "sha256": "e78c8e6048d9c0f73b7de0981a3c2fbbcc2114ba1b64b9be04b2d1fc86a07cdd",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 12,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/snd-soc-cs35l45-wm-adsp.ko",
+    "sha256": "1f5310037d69c68345fff0031560bf6bfeae0759c0fc5e53c43cf4dbe457d824",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 73,
+    "exports": 28
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/snd-soc-cs35l45.ko",
+    "sha256": "d0233ce2692c6c4a53c0d9f53ef5dcad098f58d912e8f1a4fe3d271ea99079c4",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 118,
+    "exports": 9
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/snd-soc-wm-adsp.ko",
+    "sha256": "0fa85092c697b4bc21c9c31992542924101c4f82bad931f7534041c6bb039084",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 69,
+    "exports": 29
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/softdog.ko",
+    "sha256": "69db7fa0f9edf9def2bbf33ab1e073e0bc3fb95a6672cb99dc0123057ae3a68d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 23,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/spi-s3c64xx.ko",
+    "sha256": "18e357d80014b1af860d72c8dd5c5924a3a17131ff0085df9d9f919bb669734d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 80,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/spidev.ko",
+    "sha256": "caf278a3b3dcf408fdf5b4d1d46f7b9d07234faa4384f739e790bb8b539d6aa9",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 39,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/sscoredump.ko",
+    "sha256": "945c10c73bfee9e505060ef407fecfa461c232a00f0e7c08beb73749bb2d2e2a",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 49,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/st21nfc.ko",
+    "sha256": "e7eb4955c5fc185107f67ca0039942d7a1b99b00c96e7ac6156827bdb3c541c6",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 64,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/st33spi.ko",
+    "sha256": "f941d96fb42eb4ee2b0d64fa0a8f98380f4ccec965f97959f989d2f3fdd63e33",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 52,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/st54spi.ko",
+    "sha256": "3a683032de07dfeab9ca6a1486f55d78bfa9aa257f40112ef4e96eb7cc422ea2",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 45,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/sysrq-hook.ko",
+    "sha256": "43ab2789970c7d5ee7c0c86f5eda58b11c653510526e7c6e4dc9bb06aa21c2b3",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 4,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/systrace.ko",
+    "sha256": "c4ab1bf130c197a896dcb0751a0ee0ecdf5a5c77c66b58215ed786e7846a1729",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 16,
+    "exports": 3
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/tcpci_max77759.ko",
+    "sha256": "7fa3bdf781d8391fc12f8f73366d22f96009dfa270ba090a12a0b697770ad22a",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 167,
+    "exports": 6
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/touch_bus_negotiator.ko",
+    "sha256": "b43a3406f1d1e0b893790849cef9eecc7b42bb84db7de79b72d80273661c1cb7",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 28,
+    "exports": 6
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/touch_offload.ko",
+    "sha256": "e03731a310ca4354b51f704f60ac27e2145cf77831ffbbc3d51e9f2d31277f75",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 44,
+    "exports": 4
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/trusty-core.ko",
+    "sha256": "abd7a1190aae9f84db16ca8a36619180568af4570f80cb79c846f33295ee23fd",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 107,
+    "exports": 14
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/trusty-ipc.ko",
+    "sha256": "19c028e17da14f04191d82c57fe2b78f68a9a3c5c8872b53bc6f3538d8b7b774",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 107,
+    "exports": 10
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/trusty-log.ko",
+    "sha256": "17c3264bf1f1f74b02aa11b35ef62127be676162ee84d7fb2060ee515db7bfaa",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 48,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/trusty-test.ko",
+    "sha256": "f5f16832587b30981b21164a904ee6523d30959bd70b34d3c775722800d3e4db",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 25,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/trusty-virtio.ko",
+    "sha256": "95a6fa340a6520392f1edde44a0f50e9cdec2236c98fc2f6a2e4acfeca7fa032",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 42,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/ufs-exynos-gs.ko",
+    "sha256": "e93c2c4cb5c021002e60e186cf1b16dfb102aa15729ab1dfee97449de5d02d9b",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 132,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/ufs-pixel-fips140.ko",
+    "sha256": "e846d27dc29bda701713685b670dc6b98063f49e49e6ed6cb39e7fd940a0bc6d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 28,
+    "exports": 6
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/usb_f_dm.ko",
+    "sha256": "5587ec5af2bfd6b6ef026a1c52801c12965059f0c6a301c10c7513148dd7c059",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 20,
+    "exports": 2
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/usb_f_dm1.ko",
+    "sha256": "40bf179d9fe14cb19130c980cde35825b0bedffb06180afb015cd7698c3c2615",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 20,
+    "exports": 2
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/usb_psy.ko",
+    "sha256": "87d1741bef0ce5ae45aea9d7798ab54ca219f9ec6796a63d1b661cff43e6121d",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 50,
+    "exports": 8
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/usbc_cooling_dev.ko",
+    "sha256": "4fca3ed0192ced52b1c4a349d6e5c0b45b12cc8fa0e9e567126c354f85521b19",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 36,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/vh_cgroup.ko",
+    "sha256": "2af5ebcc43977a5f144dbfcd33be80db6c92f383b335f431f541987562745362",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 3,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/vh_fs.ko",
+    "sha256": "921c111106d5be30d8c31cf6d7db446a19e9b4142986a3825b15688f7680f127",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 11,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/vh_mm.ko",
+    "sha256": "62613e48a35012df193421c6c5d718c7e0400259bd89d3ab538e4adb819c5e1a",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 52,
+    "exports": 8
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/vh_preemptirq_long.ko",
+    "sha256": "71f081fbd3e4f0f5951255d14a445fc05b5d8e315706a202717ed1258638b6b8",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 30,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/vh_sched.ko",
+    "sha256": "145bdc1af52e5bb6d1bd8463d780a2a19f5a2fcb1932289c658255998128062c",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 255,
+    "exports": 11
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/vh_thermal.ko",
+    "sha256": "1e2815cf106e33fef565ca130495617ef683d14178cffd26b96918d3773236b2",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 4,
+    "exports": 1
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/xhci-exynos.ko",
+    "sha256": "2c401d5e1b39f4a1e11783f3837c711f7f65d7ea5c510bf239796ad5bd677cdf",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 74,
+    "exports": 3
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/zcomp_cpu.ko",
+    "sha256": "2d8052fa3442a5f1d8ab0ae242f801836526cfee54f7aba78bb944fc23152fd8",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 23,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/zcomp_eh.ko",
+    "sha256": "583aacffe09f49a0195eeddbfb140691af3c5f8a2fa70bdd5c8e17d126af3073",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 10,
+    "exports": 0
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/zram_gs.ko",
+    "sha256": "dadbdd8de607cbd0854654678726ca94187c7c5608d8ca56bd6ffe6c20d83cdc",
+    "vermagic": "6.1.145-android14-11-g164ae0b804dd-ab14810637 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 126,
+    "exports": 3
+  },
+  {
+    "path": "vendor_kernel_boot-tree/0/lib/modules/zsmalloc.ko",
+    "sha256": "f37ceb972384cb33ab7916a5c573a1917d09b3dbf9f258b50425e4043ec3afac",
+    "vermagic": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759 SMP preempt mod_unload modversions aarch64",
+    "active_4k_variant": true,
+    "imports": 43,
+    "exports": 10
+  }
+]

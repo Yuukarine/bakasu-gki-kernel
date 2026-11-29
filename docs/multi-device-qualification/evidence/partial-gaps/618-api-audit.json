@@ -1,0 +1,364 @@
+{
+  "source_commit": "531718cea1e32dd7cc6c91731f0f6a07c8aae153",
+  "susfs_commit": "936738f95f99304812a1a6056ee89a30edefb247",
+  "bakasu_commit": "cac1e79355ef451539f5c5ba9dc2bda1c64069de",
+  "rejected_paths": [
+    "fs/Makefile.rej",
+    "fs/namei.c.rej",
+    "fs/namespace.c.rej",
+    "fs/open.c.rej",
+    "fs/readdir.c.rej",
+    "fs/stat.c.rej",
+    "mm/memory.c.rej",
+    "security/selinux/hooks.c.rej"
+  ],
+  "nolog_repair_verification": "PASS: every enabled log signature has do {} while (0) disabled definition; temporary source only",
+  "nolog_repaired_source_sha256": "79d67ef26830ab6fd400ed969a50922acd17e3724feab06687f51f4f393a2629",
+  "findings": [
+    {
+      "path": "fs/namespace.c",
+      "pristine_sha256": "851c74dfd142d8b1ff14a007bc33bf1fb7db3616911e753beb4fb0a4a137164b",
+      "matches": [
+        {
+          "line": 80,
+          "text": "static DEFINE_XARRAY_FLAGS(mnt_id_xa, XA_FLAGS_ALLOC);"
+        },
+        {
+          "line": 85,
+          "text": "static u64 mnt_id_ctr = MNT_UNIQUE_ID_OFFSET;"
+        },
+        {
+          "line": 225,
+          "text": "\tres = __xa_alloc(&mnt_id_xa, &mnt->mnt_id, mnt, xa_limit_31b, GFP_KERNEL);"
+        },
+        {
+          "line": 234,
+          "text": "\txa_erase(&mnt_id_xa, mnt->mnt_id);"
+        },
+        {
+          "line": 327,
+          "text": "\t\tINIT_HLIST_HEAD(&mnt->mnt_slave_list);"
+        },
+        {
+          "line": 328,
+          "text": "\t\tINIT_HLIST_NODE(&mnt->mnt_slave);"
+        }
+      ]
+    },
+    {
+      "path": "fs/mount.h",
+      "pristine_sha256": "1b3d78a3f5617c56baff963678c3b0a7428e77aad6d1430843b01008698fcc52",
+      "matches": [
+        {
+          "line": 69,
+          "text": "\tstruct hlist_head mnt_slave_list;/* list of slave mounts */"
+        },
+        {
+          "line": 70,
+          "text": "\tstruct hlist_node mnt_slave;\t/* slave list entry */"
+        },
+        {
+          "line": 71,
+          "text": "\tstruct mount *mnt_master;\t/* slave is on master->mnt_slave_list */"
+        }
+      ]
+    },
+    {
+      "path": "fs/namei.c",
+      "pristine_sha256": "ef0d0dd42df9865cf45fa2028c13fb4c4dabe58523d8b4f84ee59b99c4e4e426",
+      "matches": [
+        {
+          "line": 925,
+          "text": "static inline int d_revalidate(struct inode *dir, const struct qstr *name,"
+        },
+        {
+          "line": 929,
+          "text": "\t\treturn dentry->d_op->d_revalidate(dir, name, dentry, flags);"
+        },
+        {
+          "line": 1448,
+          "text": "\t\t\t   LOOKUP_OPEN | LOOKUP_CREATE | LOOKUP_AUTOMOUNT)) &&"
+        },
+        {
+          "line": 1665,
+          "text": "\t\tint error = d_revalidate(dir->d_inode, name, dentry, flags);"
+        },
+        {
+          "line": 1682,
+          "text": " * Will return -ENOENT if name isn't found and LOOKUP_CREATE wasn't passed."
+        },
+        {
+          "line": 1685,
+          "text": "struct dentry *lookup_one_qstr_excl(const struct qstr *name,"
+        },
+        {
+          "line": 1713,
+          "text": "\tif (d_is_negative(dentry) && !(flags & LOOKUP_CREATE)) {"
+        },
+        {
+          "line": 1723,
+          "text": "EXPORT_SYMBOL(lookup_one_qstr_excl);"
+        },
+        {
+          "line": 1764,
+          "text": "\t\tstatus = d_revalidate(nd->inode, &nd->last, dentry, nd->flags);"
+        },
+        {
+          "line": 1771,
+          "text": "\t\t\tstatus = d_revalidate(nd->inode, &nd->last,"
+        },
+        {
+          "line": 1777,
+          "text": "\t\tstatus = d_revalidate(nd->inode, &nd->last, dentry, nd->flags);"
+        },
+        {
+          "line": 1805,
+          "text": "\t\tint error = d_revalidate(inode, name, dentry, flags);"
+        },
+        {
+          "line": 2785,
+          "text": "\td = lookup_one_qstr_excl(&last, parent_path.dentry, 0);"
+        },
+        {
+          "line": 3725,
+          "text": "\t\terror = d_revalidate(dir_inode, &nd->last, dentry, nd->flags);"
+        },
+        {
+          "line": 3924,
+          "text": "\t\tnd->flags &= ~(LOOKUP_OPEN|LOOKUP_CREATE|LOOKUP_EXCL);"
+        },
+        {
+          "line": 4203,
+          "text": "\tunsigned int create_flags = LOOKUP_CREATE | LOOKUP_EXCL;"
+        },
+        {
+          "line": 4225,
+          "text": "\t\tcreate_flags &= ~LOOKUP_CREATE;"
+        },
+        {
+          "line": 4227,
+          "text": "\tdentry = lookup_one_qstr_excl(&last, path->dentry,"
+        },
+        {
+          "line": 4596,
+          "text": "\tdentry = lookup_one_qstr_excl(&last, path.dentry, lookup_flags);"
+        },
+        {
+          "line": 4725,
+          "text": "\tdentry = lookup_one_qstr_excl(&last, path.dentry, lookup_flags);"
+        },
+        {
+          "line": 5266,
+          "text": "\t\tLOOKUP_RENAME_TARGET | LOOKUP_CREATE;"
+        },
+        {
+          "line": 5317,
+          "text": "\told_dentry = lookup_one_qstr_excl(&old_last, old_path.dentry,"
+        },
+        {
+          "line": 5322,
+          "text": "\tnew_dentry = lookup_one_qstr_excl(&new_last, new_path.dentry,"
+        }
+      ]
+    },
+    {
+      "path": "fs/readdir.c",
+      "pristine_sha256": "1559e74af299c14155eb6d4387ea2ea83ce9f385532aa0da025aee7b3f5d221a",
+      "matches": [
+        {
+          "line": 225,
+          "text": "\t\t.ctx.count = 1, /* Hint to fs: just one entry. */"
+        },
+        {
+          "line": 229,
+          "text": "\tif (fd_empty(f))"
+        },
+        {
+          "line": 271,
+          "text": "\tBUILD_BUG_ON(FILLDIR_FLAG_NOINTR & S_DT_MASK);"
+        },
+        {
+          "line": 286,
+          "text": "\tif (!(flags & FILLDIR_FLAG_NOINTR) && prev_reclen && signal_pending(current))"
+        },
+        {
+          "line": 318,
+          "text": "\t\t.ctx.count = count,"
+        },
+        {
+          "line": 319,
+          "text": "\t\t.ctx.dt_flags_mask = FILLDIR_FLAG_NOINTR,"
+        },
+        {
+          "line": 324,
+          "text": "\tif (fd_empty(f))"
+        },
+        {
+          "line": 337,
+          "text": "\t\t\terror = count - buf.ctx.count;"
+        },
+        {
+          "line": 360,
+          "text": "\tBUILD_BUG_ON(FILLDIR_FLAG_NOINTR & S_DT_MASK);"
+        },
+        {
+          "line": 370,
+          "text": "\tif (!(flags & FILLDIR_FLAG_NOINTR) && prev_reclen && signal_pending(current))"
+        },
+        {
+          "line": 403,
+          "text": "\t\t.ctx.count = count,"
+        },
+        {
+          "line": 404,
+          "text": "\t\t.ctx.dt_flags_mask = FILLDIR_FLAG_NOINTR,"
+        },
+        {
+          "line": 409,
+          "text": "\tif (fd_empty(f))"
+        },
+        {
+          "line": 423,
+          "text": "\t\t\terror = count - buf.ctx.count;"
+        },
+        {
+          "line": 487,
+          "text": "\t\t.ctx.count = 1, /* Hint to fs: just one entry. */"
+        },
+        {
+          "line": 491,
+          "text": "\tif (fd_empty(f))"
+        },
+        {
+          "line": 527,
+          "text": "\tBUILD_BUG_ON(FILLDIR_FLAG_NOINTR & S_DT_MASK);"
+        },
+        {
+          "line": 542,
+          "text": "\tif (!(flags & FILLDIR_FLAG_NOINTR) && prev_reclen && signal_pending(current))"
+        },
+        {
+          "line": 573,
+          "text": "\t\t.ctx.count = count,"
+        },
+        {
+          "line": 574,
+          "text": "\t\t.ctx.dt_flags_mask = FILLDIR_FLAG_NOINTR,"
+        },
+        {
+          "line": 579,
+          "text": "\tif (fd_empty(f))"
+        },
+        {
+          "line": 592,
+          "text": "\t\t\terror = count - buf.ctx.count;"
+        }
+      ]
+    },
+    {
+      "path": "fs/stat.c",
+      "pristine_sha256": "cc57fe42ce25b5f3c50755077c4b4c408d3b4ac3f6293b602562fde11bec80b6",
+      "matches": [
+        {
+          "line": 169,
+          "text": " * vfs_getattr_nosec - getattr without security checks"
+        },
+        {
+          "line": 181,
+          "text": "int vfs_getattr_nosec(const struct path *path, struct kstat *stat,"
+        },
+        {
+          "line": 227,
+          "text": "\t\tbdev_statx(path, stat, request_mask);"
+        },
+        {
+          "line": 231,
+          "text": "EXPORT_SYMBOL(vfs_getattr_nosec);"
+        },
+        {
+          "line": 262,
+          "text": "\treturn vfs_getattr_nosec(path, stat, request_mask, query_flags);"
+        }
+      ]
+    },
+    {
+      "path": "mm/memory.c",
+      "pristine_sha256": "9e5c540531a8d929cef2373fb4439b6e97af38809e0acc8871c8f704219508fa",
+      "matches": [
+        {
+          "line": 44,
+          "text": "#include <linux/ptshare.h>"
+        },
+        {
+          "line": 201,
+          "text": "\tif (ptshare_free_pte_range(tlb, token, addr))"
+        },
+        {
+          "line": 2042,
+          "text": "\tif (unlikely(vma_is_ptshare_client(vma)))"
+        },
+        {
+          "line": 6381,
+          "text": "\tif (unlikely(vma_is_ptshare_client(vma))) {"
+        },
+        {
+          "line": 6382,
+          "text": "\t\tret = ptshare_handle_mm_fault(&vmf);"
+        },
+        {
+          "line": 6922,
+          "text": "static int __access_remote_vm(struct mm_struct *mm, unsigned long addr,"
+        },
+        {
+          "line": 6944,
+          "text": "\t\tstruct page *page = ptshare_get_user_page_vma_remote(mm, addr,"
+        },
+        {
+          "line": 7015,
+          "text": "\treturn __access_remote_vm(mm, addr, buf, len, gup_flags);"
+        },
+        {
+          "line": 7033,
+          "text": "\tret = __access_remote_vm(mm, addr, buf, len, gup_flags);"
+        },
+        {
+          "line": 7072,
+          "text": "\t\tpage = get_user_page_vma_remote(mm, addr, gup_flags, &vma);"
+        }
+      ]
+    },
+    {
+      "path": "include/linux/mount.h",
+      "pristine_sha256": "41cd5e75cec0fc410880c36a25a8dd8f1ecad460b16be54122116de9ef925de0",
+      "matches": [
+        {
+          "line": 65,
+          "text": "\tANDROID_KABI_RESERVE(1);"
+        },
+        {
+          "line": 66,
+          "text": "\tANDROID_KABI_RESERVE(2);"
+        },
+        {
+          "line": 67,
+          "text": "\tANDROID_KABI_RESERVE(3);"
+        },
+        {
+          "line": 68,
+          "text": "\tANDROID_KABI_RESERVE(4);"
+        }
+      ]
+    },
+    {
+      "path": "arch/arm64/include/asm/thread_info.h",
+      "pristine_sha256": "d26fee9532fa9450880a7013676a6d70f9caac38995744692ca908db8231e984",
+      "matches": [
+        {
+          "line": 92,
+          "text": "#define TIF_LAZY_MMU_PENDING\t32\t/* Ops pending for lazy mmu mode exit */"
+        }
+      ]
+    }
+  ],
+  "conclusion": "PARTIAL: port incomplete; native API/lifetime conflicts confirmed, NOT evidence that a correct zero-drift port is impossible; no integrated build/CRC/SUSFS QEMU claim"
+}

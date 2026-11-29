@@ -1,0 +1,72 @@
+{
+  "url": "https://dl.google.com/dl/android/aosp/shiba-ota-cp1a.260505.005-a604326e.zip",
+  "archive_size": 2996713333,
+  "archive_full_sha256_verified": true,
+  "method": "HTTPS HTTP206 range from official/archive URL; each operation SHA256 and partition SHA256 verified against full-OTA payload manifest; not a full archive hash claim; independently streamed whole archive and matched Google published SHA256 (archive not retained)",
+  "downloaded_bytes": 60342281,
+  "etag": "\"5d48547\"",
+  "last_modified": "Fri, 01 May 2026 18:18:00 GMT",
+  "metadata": "ota-property-files=payload_metadata.bin:4506:191291,payload.bin:4506:2996704234,payload_properties.txt:2996708792:156,apex_info.pb:1974:1722,care_map.pb:3737:728,metadata:63:664,metadata.pb:789:1143                        \nota-required-cache=0\nota-streaming-property-files=payload.bin:4506:2996704234,payload_properties.txt:2996708792:156,apex_info.pb:1974:1722,care_map.pb:3737:728,metadata:63:664,metadata.pb:789:1143                          \nota-type=AB\npost-build=google/shiba/shiba:16/CP1A.260505.005/15081906:user/release-keys\npost-build-incremental=15081906\npost-sdk-level=36\npost-security-patch-level=2026-05-05\npost-timestamp=1774395360\npre-device=shiba\n",
+  "payload_manifest_sha256": "54a036d00bfc00cd93166f1dd0106f8808d4b397d0088b6ab592860ed70525c3",
+  "partitions": [
+    {
+      "name": "boot",
+      "size": 67108864,
+      "sha256": "687e8bd54c634c4b04cc5a17fecae84ad530f0f699565a005fa3bf4d619f3679",
+      "payload_expected_sha256": "687e8bd54c634c4b04cc5a17fecae84ad530f0f699565a005fa3bf4d619f3679",
+      "operations": 32,
+      "operation_hashes_verified": true
+    },
+    {
+      "name": "system_dlkm",
+      "size": 11714560,
+      "sha256": "64ca30d626a1db606c130bfc76abb9f917a08cd45d22370378d1f6fe76df0211",
+      "payload_expected_sha256": "64ca30d626a1db606c130bfc76abb9f917a08cd45d22370378d1f6fe76df0211",
+      "operations": 6,
+      "operation_hashes_verified": true
+    },
+    {
+      "name": "vendor_boot",
+      "size": 67108864,
+      "sha256": "dccbffd33576ff1133472d0adcca8870e29f8253a8e02252eb87e0912e2743c7",
+      "payload_expected_sha256": "dccbffd33576ff1133472d0adcca8870e29f8253a8e02252eb87e0912e2743c7",
+      "operations": 32,
+      "operation_hashes_verified": true
+    },
+    {
+      "name": "vendor_dlkm",
+      "size": 25559040,
+      "sha256": "62dfbe45c2f8e882204ae62ba19d0f363d3dfa11aafa9f75727e3b0e48f22bd6",
+      "payload_expected_sha256": "62dfbe45c2f8e882204ae62ba19d0f363d3dfa11aafa9f75727e3b0e48f22bd6",
+      "operations": 13,
+      "operation_hashes_verified": true
+    },
+    {
+      "name": "vendor_kernel_boot",
+      "size": 67108864,
+      "sha256": "f6a0968e3871bbede332563127a3c6181516668b14339318f3ce42741f0b9740",
+      "payload_expected_sha256": "f6a0968e3871bbede332563127a3c6181516668b14339318f3ce42741f0b9740",
+      "operations": 32,
+      "operation_hashes_verified": true
+    }
+  ],
+  "boot": {
+    "header_version": 4,
+    "header_size": 1584,
+    "kernel_size": 16577818,
+    "ramdisk_size": 0,
+    "os_version": 0,
+    "compression": "lz4-legacy",
+    "compression_owner": "native AK3/magiskboot repack",
+    "signature_size": 0
+  },
+  "official_inventory": {
+    "device": "shiba",
+    "url": "https://dl.google.com/dl/android/aosp/shiba-ota-cp1a.260505.005-a604326e.zip",
+    "published_sha256": "a604326e921f4c2614625f3b6d8fd509da2b464f91e7aa4fd5fe99de00515277",
+    "version": "16.0.0 (CP1A.260505.005, May 2026)",
+    "source": "https://developers.google.com/android/ota"
+  },
+  "archive_full_sha256": "a604326e921f4c2614625f3b6d8fd509da2b464f91e7aa4fd5fe99de00515277",
+  "archive_full_stream_bytes": 2996713333
+}

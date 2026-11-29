@@ -1,0 +1,72 @@
+{
+  "url": "https://dl.google.com/dl/android/aosp/panther-ota-cp1a.260405.005-fb128c07.zip",
+  "archive_size": 2916461483,
+  "archive_full_sha256_verified": true,
+  "method": "HTTPS HTTP206 range from official/archive URL; each operation SHA256 and partition SHA256 verified against full-OTA payload manifest; not a full archive hash claim; independently streamed whole archive and matched Google published SHA256 (archive not retained)",
+  "downloaded_bytes": 56611375,
+  "etag": "\"5ae5178\"",
+  "last_modified": "Wed, 01 Apr 2026 17:31:25 GMT",
+  "metadata": "ota-property-files=payload_metadata.bin:4493:188685,payload.bin:4493:2916452396,payload_properties.txt:2916456941:156,apex_info.pb:2022:1636,care_map.pb:3699:753,metadata:63:670,metadata.pb:795:1185                        \nota-required-cache=0\nota-streaming-property-files=payload.bin:4493:2916452396,payload_properties.txt:2916456941:156,apex_info.pb:2022:1636,care_map.pb:3699:753,metadata:63:670,metadata.pb:795:1185                          \nota-type=AB\npost-build=google/panther/panther:16/CP1A.260405.005/15001963:user/release-keys\npost-build-incremental=15001963\npost-sdk-level=36\npost-security-patch-level=2026-04-05\npost-timestamp=1773127480\npre-device=panther\n",
+  "payload_manifest_sha256": "9067371caac76a296aad7862b5871b95c87024382ea669ca5541c836bc84246b",
+  "partitions": [
+    {
+      "name": "boot",
+      "size": 67108864,
+      "sha256": "511fde476b6b7ad6e5f1ddf0eaf6caf18da46d6fbd4e4c230370f7982f0cf79d",
+      "payload_expected_sha256": "511fde476b6b7ad6e5f1ddf0eaf6caf18da46d6fbd4e4c230370f7982f0cf79d",
+      "operations": 32,
+      "operation_hashes_verified": true
+    },
+    {
+      "name": "system_dlkm",
+      "size": 11714560,
+      "sha256": "aef205125589d40a2e84cf7a1bc6224e2be13cb86304c8b88fee660036e2e864",
+      "payload_expected_sha256": "aef205125589d40a2e84cf7a1bc6224e2be13cb86304c8b88fee660036e2e864",
+      "operations": 6,
+      "operation_hashes_verified": true
+    },
+    {
+      "name": "vendor_boot",
+      "size": 67108864,
+      "sha256": "248be165a511f0660853f9e8eefdf31732807b87c9bbddb83edbab59d1b73e7d",
+      "payload_expected_sha256": "248be165a511f0660853f9e8eefdf31732807b87c9bbddb83edbab59d1b73e7d",
+      "operations": 32,
+      "operation_hashes_verified": true
+    },
+    {
+      "name": "vendor_dlkm",
+      "size": 58060800,
+      "sha256": "cc139a2eee5fe8811953b6242500e6664977e6eae38d9f062b427bee47023a72",
+      "payload_expected_sha256": "cc139a2eee5fe8811953b6242500e6664977e6eae38d9f062b427bee47023a72",
+      "operations": 28,
+      "operation_hashes_verified": true
+    },
+    {
+      "name": "vendor_kernel_boot",
+      "size": 67108864,
+      "sha256": "d0ee0ad84c27c808a2cb55cfa6d5d258850dd1253efceb864d762faede9155df",
+      "payload_expected_sha256": "d0ee0ad84c27c808a2cb55cfa6d5d258850dd1253efceb864d762faede9155df",
+      "operations": 32,
+      "operation_hashes_verified": true
+    }
+  ],
+  "boot": {
+    "header_version": 4,
+    "header_size": 1584,
+    "kernel_size": 16577818,
+    "ramdisk_size": 0,
+    "os_version": 0,
+    "compression": "lz4-legacy",
+    "compression_owner": "native AK3/magiskboot repack",
+    "signature_size": 0
+  },
+  "official_inventory": {
+    "device": "panther",
+    "url": "https://dl.google.com/dl/android/aosp/panther-ota-cp1a.260405.005-fb128c07.zip",
+    "published_sha256": "fb128c070f6a901eacbd8b753179897195e29e11d6fd9d0678f3c25db9bd1742",
+    "version": "16.0.0 (CP1A.260405.005, Apr 2026)",
+    "source": "https://developers.google.com/android/ota"
+  },
+  "archive_full_sha256": "fb128c070f6a901eacbd8b753179897195e29e11d6fd9d0678f3c25db9bd1742",
+  "archive_full_stream_bytes": 2916461483
+}
