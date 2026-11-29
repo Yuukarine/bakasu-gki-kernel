@@ -8,7 +8,7 @@
     "RedMagic",
     "Lenovo"
   ],
-  "qualification": "source-only-config-enrollment-pending",
+  "qualification": "blocked-source-compatibility",
   "release": "5.10.272-android12-9-g4c7c54d52825",
   "localversion": "-android12-9-g4c7c54d52825",
   "source": {
@@ -37,7 +37,7 @@
   },
   "patches": {
     "oplus": false,
-    "qualified": true,
+    "qualified": false,
     "qualification_note": "Source-only qualification: exact-SHA target files, git apply --check exit0; compile, CRC and real QEMU still mandatory",
     "bakasu": {
       "url": "https://github.com/Baka-SU/BakaSU.git",
@@ -103,5 +103,15 @@
       "META-INF/com/google/android/update-binary": "cf3ebe7183d5e3f25e9215cde7ef9dd956e836232a70f2a671891ab4889c7e7d"
     }
   },
-  "runtime_evidence": null
+  "runtime_evidence": null,
+  "status": "blocked",
+  "blockers": [
+    "upstream SUSFS no-log build unsupported: missing disabled macro(s): SUSFS_LOGI_RL",
+    "Changing upstream kernel C or enabling SUSFS logging is excluded by the rollout preservation contract"
+  ],
+  "provenance": {
+    "susfs_url": "https://gitlab.com/api/v4/projects/simonpunk%2Fsusfs4ksu/repository/files/kernel_patches%2Ffs%2Fsusfs.c/raw?ref=6205b1e5c24710b3b07505a2e6984dbba7dcf6a6",
+    "susfs_sha256": "f1b98afa02dea7f512ee947307d7d514d894775762361ae4aaed817a2d554dbf",
+    "source_url": "https://android.googlesource.com/kernel/common/+/4c7c54d5282535632ad82a459d9a58e130a0452c"
+  }
 }

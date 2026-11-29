@@ -3,6 +3,7 @@
 import copy
 import gzip
 import hashlib
+import itertools
 import json
 import os
 import pathlib
@@ -14,7 +15,7 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
-from gki_profiles import GATES, config_gate, profile, release_gate, sha
+from gki_profiles import KMIS, GATES, config_gate, profile, release_gate, sha
 from inspect_boot_payload import inspect
 from verify_qemu_log import check
 
@@ -72,6 +73,20 @@ class MultiGki(unittest.TestCase):
                 self.assertEqual(p['compiler']['clang'], 170002)
                 self.assertEqual(p['compiler']['pahole'], 123)
         self.assertEqual(len(list((ROOT / 'profiles/gki').glob('*.yaml'))), 6)
+
+    def test_all_six_official_reference_counts_hashes_and_source_commits(self):
+        for path in (ROOT / 'profiles/gki').glob('*.yaml'):
+            p = profile(path)
+            directory = ROOT / 'configs/abi/gki' / p['kmi']
+            provenance = json.loads((directory / 'provenance.json').read_text())
+            table = directory / 'stock.symvers'
+            self.assertEqual(p['abi']['baseline_sha256'], sha(table))
+            self.assertEqual(provenance['source_commit'], p['source']['commit'])
+            self.assertEqual(provenance['derived_symvers_sha256'], sha(table))
+            self.assertEqual(p['abi']['stock_symbols'], len(table.read_text().splitlines()))
+            self.assertIn(p['source']['commit'], provenance['url'])
+            if p['abi']['config_sha256']:
+                self.assertEqual(p['abi']['config_sha256'], sha(directory / 'stock.config'))
 
     def test_missing_oplus_baseline_blocks_profile(self):
         p = profile(self.op)
@@ -239,11 +254,11 @@ class MultiGki(unittest.TestCase):
         for flag in ('-z', '-l'):
             r = subprocess.run(['lz4', flag, '-c'], input=raw, capture_output=True, check=True)
             payloads['lz4' + flag] = r.stdout
-        for vendor in ('Xiaomi', 'RedMagic', 'Lenovo', 'OnePlus', 'Realme', 'OPPO'):
+        for vendor, kmi in itertools.product(('Xiaomi', 'RedMagic', 'Lenovo', 'OnePlus', 'Realme', 'OPPO'), KMIS):
             for version in (3, 4):
                 for name, payload in payloads.items():
                     for ramdisk in (b'', b'ramdisk'):
-                        with self.subTest(vendor=vendor, header=version, compression=name, ramdisk=bool(ramdisk)):
+                        with self.subTest(vendor=vendor, kmi=kmi, header=version, compression=name, ramdisk=bool(ramdisk)):
                             image = self.boot(version, payload, ramdisk)
                             before = hashlib.sha256(image).hexdigest()
                             report = inspect(image)
