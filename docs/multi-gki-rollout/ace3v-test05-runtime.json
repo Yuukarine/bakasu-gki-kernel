@@ -1,0 +1,16 @@
+{
+  "profile": "oplus/ace3v-6.1.118",
+  "image_sha256": "5bebda1d3c46d3fa2533b6aca0d7a2a05cfae865c27d9f2cc2472c1554e768d2",
+  "result": "PASS",
+  "evidence_type": "owner-confirmed runtime acceptance",
+  "runtime": [
+    "4G",
+    "voice calls",
+    "Wi-Fi"
+  ],
+  "device": "PJF110",
+  "rom": "ColorOS 16",
+  "build_run": 46146512176,
+  "zip_sha256": "77c823cffaec54f47da3a18240ac2c7a2fc2376660122d204bf53679da62f0ef",
+  "provenance": "User rollout instruction Phase A explicitly confirms successful runtime; no new ADB test"
+}

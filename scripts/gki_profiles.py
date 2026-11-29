@@ -7,7 +7,7 @@ import re
 import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-KMIS = ('android12-5.10', 'android13-5.15', 'android14-6.1', 'android15-6.6')
+KMIS = ('android12-5.10', 'android13-5.15', 'android14-6.1', 'android15-6.6', 'android16-6.12', 'android17-6.18')
 GATES = {'toolchain_version', 'abi_kmi', 'kconfig', 'boot_smoke', 'ak3'}
 
 
@@ -39,7 +39,8 @@ def profile(path):
     for item in ('source', 'clang', 'build_tools'):
         require(re.fullmatch('[0-9a-f]{40}', p[item]['commit']) is not None, f'unpinned {item}')
         require(p[item]['url'].startswith('https://'), f'invalid {item} URL')
-    require(p['compiler']['clang'] > 0 and p['compiler']['lld'] > 0 and p['compiler']['pahole'] > 0,
+    require(all(isinstance(p['compiler'].get(key), int) and p['compiler'][key] > 0
+                for key in ('clang', 'lld', 'pahole')) or p.get('status') == 'blocked',
             'compiler version gate incomplete')
     require(p['packager']['template'] == ('anykernel/oneplus' if p['route'] == 'oplus' else 'anykernel/gki'),
             'route/template mismatch')
@@ -58,7 +59,21 @@ def profile(path):
         require(re.fullmatch('[0-9a-f]{40}', p['patches']['susfs']['commit'] or '') is not None,
                 'branch-specific SUSFS SHA missing')
         require(p['patches']['susfs']['branch'] == 'gki-' + p['kmi'], 'cross-KMI SUSFS branch')
+    if p.get('status') == 'blocked':
+        require(p.get('blockers') and all(isinstance(x, str) and x.strip() for x in p['blockers']),
+                'blocked profile requires concrete blockers')
+        require(p.get('provenance'), 'blocked profile requires provenance')
+        require(not p['patches']['qualified'], 'blocked profile cannot claim qualified patches')
     return p
+
+
+def build_ready(p):
+    require(p['route'] == 'aosp', 'use preserved Oplus build workflow')
+    require(p.get('status') != 'blocked', 'BLOCKED: ' + '; '.join(p.get('blockers', [])))
+    require(p['abi']['baseline_sha256'] and p['abi']['baseline_url'], 'Google baseline vmlinux.symvers not yet enrolled')
+    require(p['abi']['config_url'] and p['abi']['config_sha256'] and p['abi']['stock_symbols'],
+            'baseline config/count not enrolled')
+    require(p['patches']['qualified'], 'branch-specific SUSFS stack not yet qualified')
 
 
 def parse_config(path):
@@ -96,6 +111,10 @@ def local_path(base, name):
 
 def release_gate(p, report, bundle, channel, runtime=None):
     require(channel in ('stable', 'beta', 'ci-verified'), 'invalid release channel')
+    require(p.get('status') != 'blocked', 'BLOCKED profile cannot release')
+    if channel == 'stable':
+        require(p['route'] == 'oplus' and p['id'] == 'oplus/ace3v-6.1.118',
+                'Stable is reserved for runtime-accepted Ace3V test-05')
     if p['route'] == 'aosp':
         require(p['patches']['qualified'] and p['abi']['baseline_url'] and p['abi']['config_url']
                 and p['abi']['config_sha256'] and p['abi']['stock_symbols'],
@@ -118,4 +137,7 @@ def release_gate(p, report, bundle, channel, runtime=None):
         record = json.loads(pathlib.Path(runtime).read_text())
         require(record['profile'] == p['id'] and record['image_sha256'] == report['files']['Image']
                 and record['result'] == 'PASS', 'runtime evidence belongs to another Image')
+        require(report['files'].get('kernel.zip') ==
+                '77c823cffaec54f47da3a18240ac2c7a2fc2376660122d204bf53679da62f0ef',
+                'Stable is pinned to unchanged Ace3V test-05 ZIP')
     return channel

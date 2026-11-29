@@ -1,0 +1,38 @@
+name: enroll-gki-baseline
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Pristine Google config enrollment (not a candidate/release build)
+        type: choice
+        options: [android12-5.10, android13-5.15, android14-6.1, android15-6.6, android16-6.12, android17-6.18]
+permissions: {contents: read}
+env:
+  GKI_PROFILE: profiles/gki/${{ inputs.profile }}.yaml
+jobs:
+  enroll:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate immutable Google source
+        run: python3 scripts/verify_profile.py "$GKI_PROFILE"
+      - name: Configure dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libelf-dev libssl-dev
+      - name: Prepare exact source and Android tools
+        run: python3 scripts/prepare_profile_sources.py "$GKI_PROFILE" --env-file "$GITHUB_ENV"
+      - name: Generate pristine unpatched Google gki_defconfig
+        run: |
+          set -euo pipefail
+          test -z "$(git -C "$KERNEL_SOURCE_DIR" status --porcelain)"
+          make -C "$KERNEL_SOURCE_DIR" O="$GITHUB_WORKSPACE/out-stock" gki_defconfig
+          mkdir -p artifacts/baseline
+          cp out-stock/.config artifacts/baseline/stock.config
+          git -C "$KERNEL_SOURCE_DIR" rev-parse HEAD > artifacts/baseline/source-sha.txt
+          sha256sum artifacts/baseline/stock.config
+      - uses: actions/upload-artifact@v4
+        with:
+          name: google-pristine-config
+          path: artifacts/baseline/
+          if-no-files-found: error

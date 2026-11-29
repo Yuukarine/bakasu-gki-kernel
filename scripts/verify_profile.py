@@ -3,7 +3,7 @@
 import argparse
 import json
 import sys
-from gki_profiles import profile, release_gate
+from gki_profiles import profile, release_gate, build_ready
 
 
 def main():
@@ -26,11 +26,7 @@ def main():
                            'SOURCE_REF': p['source']['commit'], 'MODULES_REF': p['modules']['commit']}.items():
             require(os.environ.get(key) == value, 'Oplus workflow/profile mismatch: ' + key)
     if args.build_ready:
-        from gki_profiles import require
-        require(p['route'] == 'aosp', 'use preserved Oplus build workflow')
-        require(p['abi']['baseline_sha256'] and p['abi']['baseline_url'], 'Google baseline vmlinux.symvers not yet enrolled')
-        require(p['abi']['config_url'] and p['abi']['config_sha256'] and p['abi']['stock_symbols'], 'baseline config/count not enrolled')
-        require(p['patches']['qualified'], 'branch-specific SUSFS stack not yet qualified')
+        build_ready(p)
     if args.channel:
         if not args.report or not args.bundle:
             raise ValueError('Release requires a complete evidence bundle, not caller-supplied PASS flags')

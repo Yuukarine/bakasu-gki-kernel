@@ -522,3 +522,11 @@ Phase A local verification: Rust fmt/clippy/tests12 PASS, ShellCheck/actionlint/
 11 shell suites PASS; exact ZIP/in-Image ABI+ROM imports rechecked PASS. Host-only
 research diff inspected. Invocation error (Kconfig positional args) corrected to
 --config/--branch; literal failure/success logs retained in artifacts/multi-gki-rollout.
+
+## Multi-GKI rollout Phase B
+Phase A stable main cd676aa/tag v1.0.0-ace3v-6.1.118 published; CI46216622147 PASS.
+Feature synchronized by merge (progress-only conflict retained both histories).
+Six profile schema/workflow choices; real Google6.12/6.18 source/toolchain pins.
+6.18 blocked: no matching SUSFS branch, legacy pahole path absent. No fake SHA.
+Google STG explicit CRC enrollment + pristine-config enrollment workflow added.
+Stable restricted to unchanged owner-accepted Ace3V test05; AOSP never stable.

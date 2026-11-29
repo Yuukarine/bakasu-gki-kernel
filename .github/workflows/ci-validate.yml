@@ -1,7 +1,7 @@
 name: ci-validate
 on:
   pull_request:
-  push: {branches: [main, master]}
+  push: {branches: [main, master, feat/multi-gki-architecture]}
   workflow_dispatch:
 permissions: {contents: read}
 jobs:

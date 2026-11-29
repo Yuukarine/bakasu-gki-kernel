@@ -6,7 +6,7 @@ on:
       profile:
         description: Reviewed profile
         type: choice
-        options: [gki/android12-5.10, gki/android13-5.15, gki/android14-6.1, gki/android15-6.6, oplus/ace3v-6.1.118]
+        options: [gki/android12-5.10, gki/android13-5.15, gki/android14-6.1, gki/android15-6.6, gki/android16-6.12, gki/android17-6.18, oplus/ace3v-6.1.118]
       channel:
         description: Stable additionally requires pinned runtime proof for this exact Image
         type: choice

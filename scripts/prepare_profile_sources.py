@@ -37,12 +37,13 @@ def main():
     fetch(p['source'], base / 'common')
     fetch(p['clang'], base / 'clang', p['clang']['subtree'])
     fetch(p['build_tools'], base / 'build-tools', 'linux-x86')
+    os.environ['LD_LIBRARY_PATH'] = str(base / 'build-tools/linux-x86/lib64') + ':' + os.environ.get('LD_LIBRARY_PATH', '')
     clang = base / 'clang' / p['clang']['subtree'] / 'bin'
     tools = base / 'build-tools/linux-x86/bin'
     require('clang version ' + p['compiler']['clang_text'] in run(clang / 'clang', '--version'), 'wrong clang version')
     require('LLD ' + p['compiler']['lld_text'] in run(clang / 'ld.lld', '--version'), 'wrong LLD version')
     require(run(tools / 'pahole', '--version').strip() == p['compiler']['pahole_text'], 'wrong pahole version')
-    values = dict(PATH=f"{clang}:{tools}:{os.environ['PATH']}", PAHOLE=str(tools / 'pahole'),
+    values = dict(LD_LIBRARY_PATH=os.environ['LD_LIBRARY_PATH'], PATH=f"{clang}:{tools}:{os.environ['PATH']}", PAHOLE=str(tools / 'pahole'),
                   ARCH='arm64', LLVM='1', HOSTCC='clang', HOSTCXX='clang++',
                   KERNEL_SOURCE_DIR=str(base / 'common'), KERNEL_OUT='out')
     pathlib.Path(ns.env_file).open('a').write(''.join(f'{key}={value}\n' for key, value in values.items()))

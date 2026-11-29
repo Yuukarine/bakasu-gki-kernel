@@ -46,6 +46,14 @@ class MultiGki(unittest.TestCase):
                  files={'stock.symvers': sha(stock)}, commands=[dict(argv=['observed-fixture'], exit=0)])
         return p, r
 
+    def test_official_stg_crc_extraction_is_not_symbol_names(self):
+        from enroll_google_abi import extract
+        good = b'elf_symbol {\n  name: "symbol"\n  is_defined: true\n  crc: 0x123\n}\n'
+        self.assertEqual(extract(good), '0x00000123\tsymbol\tgoogle-kmi\tEXPORT_SYMBOL\n')
+        for bad in (b'symbol\n', good.replace(b'  crc: 0x123\n', b''), good + good):
+            with self.assertRaises(ValueError):
+                extract(bad)
+
     def test_profiles_route_isolation_and_pins(self):
         for path in (ROOT / 'profiles').rglob('*.yaml'):
             p = profile(path)
@@ -58,7 +66,7 @@ class MultiGki(unittest.TestCase):
                 self.assertEqual(p['oplus']['allowlist'], {'rfkill': 15, 'tipc': 4})
                 self.assertEqual(p['compiler']['clang'], 170002)
                 self.assertEqual(p['compiler']['pahole'], 123)
-        self.assertEqual(len(list((ROOT / 'profiles/gki').glob('*.yaml'))), 4)
+        self.assertEqual(len(list((ROOT / 'profiles/gki').glob('*.yaml'))), 6)
 
     def test_missing_oplus_baseline_blocks_profile(self):
         p = profile(self.op)
@@ -84,7 +92,7 @@ class MultiGki(unittest.TestCase):
             r = subprocess.run([sys.executable, 'scripts/verify_profile.py', str(path), '--build-ready'],
                                cwd=ROOT, capture_output=True, text=True)
             self.assertEqual(r.returncode, 1)
-            self.assertIn('not yet enrolled', r.stderr)
+            self.assertTrue('not yet enrolled' in r.stderr or 'BLOCKED:' in r.stderr, r.stderr)
         r = subprocess.run([sys.executable, 'scripts/verify_profile.py', str(self.op), '--channel', 'stable'],
                            cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(r.returncode, 1)
@@ -101,16 +109,42 @@ class MultiGki(unittest.TestCase):
 
     def test_stable_without_runtime_blocks(self):
         p, r = self.policy()
-        with self.assertRaisesRegex(ValueError, 'runtime evidence'):
+        with self.assertRaisesRegex(ValueError, 'reserved'):
             release_gate(p, r, self.d, 'stable')
 
     def test_runtime_must_match_exact_image(self):
         p, r = self.policy()
+        p['route'] = r['route'] = 'oplus'
+        p['id'] = r['profile'] = 'oplus/ace3v-6.1.118'
         runtime = self.write('runtime.json', dict(profile=p['id'], image_sha256='other-image', result='PASS'))
         p['runtime_evidence'] = dict(sha256=sha(runtime))
         r['files']['Image'] = sha(self.write('Image', 'test-image'))
         with self.assertRaisesRegex(ValueError, 'another Image'):
             release_gate(p, r, self.d, 'stable', runtime)
+
+    def test_aosp_stable_rejected_even_with_runtime(self):
+        p, r = self.policy()
+        runtime = self.write('runtime.json', dict(profile=p['id'], image_sha256='fixture', result='PASS'))
+        p['runtime_evidence'] = dict(sha256=sha(runtime))
+        with self.assertRaisesRegex(ValueError, 'reserved'):
+            release_gate(p, r, self.d, 'stable', runtime)
+
+    def test_blocked_profile_requires_evidence_and_cannot_build(self):
+        from gki_profiles import build_ready
+        p = profile(self.aosp)
+        p['status'] = 'blocked'
+        with self.assertRaisesRegex(ValueError, 'concrete blockers'):
+            profile(self.write('blocked.yaml', p))
+        p['blockers'] = ['Observed upstream patch does not apply']
+        with self.assertRaisesRegex(ValueError, 'provenance'):
+            profile(self.write('blocked.yaml', p))
+        p['provenance'] = {'url': 'https://fixture.invalid/patch-check'}
+        p = profile(self.write('blocked.yaml', p))
+        with self.assertRaisesRegex(ValueError, 'BLOCKED'):
+            build_ready(p)
+        p['patches']['qualified'] = True
+        with self.assertRaisesRegex(ValueError, 'cannot claim'):
+            profile(self.write('blocked.yaml', p))
 
     def test_stale_evidence_and_hash_mismatch_block(self):
         p, r = self.policy()
