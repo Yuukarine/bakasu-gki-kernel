@@ -8,7 +8,7 @@
     "RedMagic",
     "Lenovo"
   ],
-  "qualification": "source-only-config-enrollment-pending",
+  "qualification": "source-qualified-ready-for-real-build",
   "release": "6.1.182-android14-11-gdd2874e8da55",
   "localversion": "-android14-11-gdd2874e8da55",
   "source": {
@@ -53,8 +53,8 @@
   "abi": {
     "baseline_url": "https://raw.githubusercontent.com/Yuukarine/bakasu-gki-kernel/93ae231c3154ba234345e9eca8f2efbd0e222b0d/configs/abi/gki/android14-6.1/stock.symvers",
     "baseline_sha256": "b8390723c365e634f8d95ed30286cc6c0b4fd9e57d8b4ea27973715f19c4d18b",
-    "config_url": null,
-    "config_sha256": null,
+    "config_url": "https://raw.githubusercontent.com/Yuukarine/bakasu-gki-kernel/b4fd0b11637d31034ce91b1d33cb4cb5f218689d/configs/abi/gki/android14-6.1/stock.config",
+    "config_sha256": "7d4447ec262fbfb798546629dc966a28df459600539d154e863faa13d22eba09",
     "stock_symbols": 8912,
     "provenance": {
       "source_commit": "dd2874e8da554a477f07d28d622ef621f6a3dc6c",
@@ -63,6 +63,11 @@
       "derived_symvers_sha256": "b8390723c365e634f8d95ed30286cc6c0b4fd9e57d8b4ea27973715f19c4d18b",
       "symbols": 8912,
       "method": "Defined elf_symbol records and their explicit crc fields; no candidate inputs"
+    },
+    "config_provenance": {
+      "run": 46217367210,
+      "head_sha": "aec7bac62a44f9e5433e2036a8318d58184fd37d",
+      "method": "make gki_defconfig on pristine pinned Google common with pinned Android toolchain; no candidate patches"
     }
   },
   "safety": {
