@@ -41,6 +41,8 @@ jobs:
           find anykernel -name '*.sh' -print0 | xargs -0 shellcheck -s sh
           find tools/ace3v-runtime-stack -name '*.sh' -print0 | xargs -0 -n1 bash -n
           find tools/ace3v-runtime-stack -name '*.sh' -print0 | xargs -0 shellcheck -s bash
+          bash -n tools/ace3v-hwbp-pool/build.sh
+          shellcheck -s bash tools/ace3v-hwbp-pool/build.sh tests/test_hwbp_pool.sh
       - name: YAML syntax
         run: |
           set -euo pipefail
@@ -78,6 +80,20 @@ jobs:
           NDK_ROOT="$ndk" bash scripts/build_ace3v_android_tools.sh
           NDK_ROOT="$ndk" bash tools/ace3v-runtime-stack/build.sh
           python3 tools/ace3v-runtime-stack/package.py
+          NDK_ROOT="$ndk" bash tools/ace3v-hwbp-pool/build.sh
+      - name: Self-only HWBP kernel delivery check (host, not Android)
+        run: |
+          set -euo pipefail
+          status=0
+          sudo artifacts/hwbp-pool/host/ace3v-hwbp-pool --self-test || status=$?
+          echo "HOST_REAL_HWBP_EXIT=$status (77 means explicitly unavailable, not hardware PASS)"
+          [[ "$status" == 0 || "$status" == 77 ]]
+      - name: Upload self-only HWBP pool (not a release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace3v-hwbp-pool-android-arm64
+          path: artifacts/hwbp-pool/android-arm64/
+          if-no-files-found: error
       - name: Upload static Android diagnostics (not a release)
         uses: actions/upload-artifact@v4
         with:
