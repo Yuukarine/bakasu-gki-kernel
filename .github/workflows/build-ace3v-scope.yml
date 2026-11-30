@@ -1,0 +1,9 @@
+name: build-ace3v-scope
+on:
+  workflow_dispatch:
+permissions: {contents: read, actions: read}
+jobs:
+  scope-experiment:
+    uses: ./.github/workflows/build-ace3v-namespace.yml
+    with:
+      scope_registry: true

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-only
+config ACE3V_SCOPE
+	bool "Ace3V internal session registry (experimental)"
+	default n
+	help
+	  Internal, built-in session bookkeeping and exit/exec cleanup only.
+	  No userspace control interface, visibility filtering or audit changes.
+	  Does not select namespace, tracing, BPF or cgroup configuration.

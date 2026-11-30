@@ -7,12 +7,18 @@ import sys
 from gki_profiles import ROOT, config_baseline_gate, parse_config, profile, require, sha
 
 PROFILE = ROOT / 'profiles/oplus/ace3v-6.1.118-namespace-exp.yaml'
+SCOPE = ROOT / 'profiles/oplus/ace3v-6.1.118-scope-exp.yaml'
+SCOPE_ID = 'oplus/ace3v-6.1.118-scope-exp'
+SCOPE_PARENT_SHA = 'bed49066382e9110f6ffde9635cd812bc0f7dff2138ccf5c7986e9b1079eeabb'
+SCOPE_PARENT_CONFIG_SHA = '9f16d0ac2dda4d78ba9537f72cfc058e89dbaae71095445068fa25287ef8fe9e'
 EXP02 = ROOT / 'profiles/oplus/ace3v-6.1.118-namespace-exp02.yaml'
 EXP02_DELTA = {'CONFIG_' + k: ['n', 'y'] for k in
                ('PID_NS', 'CGROUP_PIDS', 'SYSVIPC', 'SYSVIPC_SYSCTL', 'SYSVIPC_COMPAT', 'IPC_NS')}
 
 
 def expected_delta(p):
+    if p['id'] == SCOPE_ID:
+        return {'CONFIG_PID_NS': ['n', 'y'], 'CONFIG_ACE3V_SCOPE': ['n', 'y']}
     return EXP02_DELTA if p['id'] == 'oplus/ace3v-6.1.118-namespace-exp02' else {'CONFIG_PID_NS': ['n', 'y']}
 
 
@@ -21,7 +27,7 @@ BASE_SHA = '495f4c8f56dfd2359bedf6f4c004f5aae9ddf7a60f8affd6d5b0f21d3ec6e7cf'
 
 
 def contract(p):
-    require(p['id'] in ('oplus/ace3v-6.1.118-namespace-exp', 'oplus/ace3v-6.1.118-namespace-exp02') and p.get('status') == 'experimental', 'not the namespace experiment')
+    require(p['id'] in ('oplus/ace3v-6.1.118-namespace-exp', 'oplus/ace3v-6.1.118-namespace-exp02', SCOPE_ID) and p.get('status') == 'experimental', 'not the namespace experiment')
     require(sha(BASE) == BASE_SHA, 'golden profile changed')
     base = profile(BASE)
     require(p['experiment']['baseline_profile_sha256'] == BASE_SHA, 'experiment parent hash mismatch')
@@ -30,6 +36,21 @@ def contract(p):
     require(p['experiment']['kind'] == 'transparent-namespaces', 'wrong experiment kind')
     for key in ('route', 'kmi', 'release', 'source', 'modules', 'clang', 'build_tools', 'compiler', 'patches', 'abi', 'oplus', 'packager'):
         require(p[key] == base[key], 'experiment changed golden build input: ' + key)
+    if p['id'] == SCOPE_ID:
+        import copy
+        require(sha(PROFILE) == SCOPE_PARENT_SHA, 'cloak-exp01 parent profile changed')
+        expected = copy.deepcopy(profile(PROFILE))
+        expected['id'] = SCOPE_ID
+        expected['safety']['required']['CONFIG_ACE3V_SCOPE'] = 'y'
+        expected['safety']['match_baseline'] += ['CONFIG_CGROUP_PIDS', 'CONFIG_IPC_NS', 'CONFIG_UTS_NS', 'CONFIG_BPF_EVENTS']
+        expected['experiment']['allowed_config_delta']['CONFIG_ACE3V_SCOPE'] = ['n', 'y']
+        expected['experiment']['package_name'] = 'ace3v-ak3-scope-exp01'
+        expected['experiment']['scope_parent'] = {
+            'profile': str(PROFILE.relative_to(ROOT)), 'profile_sha256': SCOPE_PARENT_SHA,
+            'run': 46350342509, 'config_sha256': SCOPE_PARENT_CONFIG_SHA,
+            'allowed_delta': {'CONFIG_ACE3V_SCOPE': ['n', 'y']}}
+        expected['experiment']['component'] = 'internal-session-registry-only; no filters or UAPI'
+        require(p == expected, 'scope must inherit exact cloak-exp01 build contract')
     require('runtime_evidence' not in p, 'candidate must not inherit hardware proof')
     return p
 
@@ -41,6 +62,15 @@ def check(p, baseline, candidate):
     delta = {key: [before.get(key, 'n'), cfg.get(key, 'n')]
              for key in sorted(set(before) | set(cfg)) if before.get(key, 'n') != cfg.get(key, 'n')}
     require(delta == expected_delta(p), 'unexpected config delta: ' + json.dumps(delta))
+    if p['id'] == SCOPE_ID:
+        import hashlib
+        from pathlib import Path
+        # olddefconfig emits unset bools as an extra '# ... is not set' line.
+        # Remove only the new symbol; every existing byte must match exp01.
+        lines = Path(candidate).read_bytes().splitlines(keepends=True)
+        inherited = b''.join(line for line in lines if not line.startswith((b'CONFIG_ACE3V_SCOPE=', b'# CONFIG_ACE3V_SCOPE ')))
+        require(hashlib.sha256(inherited).hexdigest() == SCOPE_PARENT_CONFIG_SHA,
+                'scope config does not byte-inherit cloak-exp01')
     for flag in ('NAMESPACES', 'PID_NS', 'NET_NS', 'KPROBES', 'UPROBES', 'UPROBE_EVENTS', 'AUDIT', 'SECURITY_SELINUX'):
         require(cfg.get('CONFIG_' + flag) == 'y', 'missing prerequisite: ' + flag)
     require(cfg.get('CONFIG_USER_NS', 'n') == before.get('CONFIG_USER_NS', 'n') == 'n', 'USER_NS must remain disabled')

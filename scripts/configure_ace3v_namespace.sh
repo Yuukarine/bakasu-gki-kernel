@@ -20,6 +20,10 @@ cp "$baseline" "$out/.config"
 if [[ $profile == profiles/oplus/ace3v-6.1.118-namespace-exp02.yaml ]]; then
   "$src/scripts/config" --file "$out/.config" --enable CGROUP_PIDS --enable SYSVIPC --enable IPC_NS
 fi
+if [[ $profile == profiles/oplus/ace3v-6.1.118-scope-exp.yaml ]]; then
+  python3 scripts/integrate_ace3v_scope.py --profile "$profile" --source "$src"
+  "$src/scripts/config" --file "$out/.config" --enable ACE3V_SCOPE
+fi
 # USER_NS is deliberately not enabled/changed; compare it after real olddefconfig.
 make -C "$src" O="$PWD/$out" ARCH=arm64 LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld CONFIG_LOCALVERSION_AUTO=n olddefconfig
 python3 scripts/verify_ace3v_namespace_config.py --profile "$profile" --baseline "$baseline" --candidate "$out/.config" --diff artifacts/namespace-kconfig.diff
