@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 class NativeTools(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        (ROOT / 'artifacts').mkdir(exist_ok=True)
         cls.tmp = tempfile.TemporaryDirectory(dir=ROOT / 'artifacts', prefix='native-tools-')
         cls.d = Path(cls.tmp.name)
         cls.mode = os.environ.get('NAMESPACE_SMOKE_MODE', 'userns')

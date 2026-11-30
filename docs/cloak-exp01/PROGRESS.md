@@ -186,3 +186,7 @@
 - Existing four transaction roles reopened: launcher preflight same spoof input,
   BASELINE exit1 / MODIFIED exit0 / ROLLBACK exit1; restored hash equals baseline,
   DIFF_FILE reconstructs MODIFIED_FILE. Earlier installer transaction archived.
+- Validation Run46365799584 failed before native tests: fresh checkout lacked
+  ignored artifacts/ directory (FileNotFoundError in setUpClass). Fixed fixture
+  directory creation, retaining the actual failure log; no gate skipped.
+  Superseded validation46365756719 was cancelled (pre-commit HEAD), not PASS.
