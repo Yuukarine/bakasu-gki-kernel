@@ -84,7 +84,7 @@ jobs:
           make -C tools/ace3v-scopectl android NDK_ROOT="$ndk"
           bin="$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin"
           "$bin/llvm-readelf" -h artifacts/scope-exp01/android-arm64/ace3v-scopectl | grep -q 'Machine:.*AArch64'
-          ! "$bin/llvm-readelf" -l -d artifacts/scope-exp01/android-arm64/ace3v-scopectl | grep -Eq 'INTERP|NEEDED'
+          if "$bin/llvm-readelf" -l -d artifacts/scope-exp01/android-arm64/ace3v-scopectl | grep -Eq 'INTERP|NEEDED'; then exit 1; fi
           sha256sum artifacts/scope-exp01/android-arm64/ace3v-scopectl > artifacts/scope-exp01/android-arm64/SHA256SUMS.txt
       - name: Self-only HWBP kernel delivery check (host, not Android)
         run: |
