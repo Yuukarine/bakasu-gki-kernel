@@ -18,6 +18,7 @@ from integrate_ace3v_scope import integrate, EXIT_ANCHOR, EXEC_ANCHOR
 
 class Scope(unittest.TestCase):
     def setUp(self):
+        (ROOT / 'artifacts').mkdir(exist_ok=True)
         self.tmp = tempfile.TemporaryDirectory(dir=ROOT / 'artifacts', prefix='scope-test-')
         self.addCleanup(self.tmp.cleanup)
         self.d = Path(self.tmp.name)
