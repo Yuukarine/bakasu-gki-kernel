@@ -79,3 +79,8 @@
   retained in artifacts/namespace-kernel/local-gates-initial.log.
 - Full local/CI gates and real kernel build qualification are being executed;
   no ABI/runtime success or new ZIP is claimed before measured results.
+
+- Dispatch correction: GitHub returned HTTP404 for a new workflow absent from
+  default main. Main remains untouched. Added a default-false experiment routing
+  input to the already-registered build-oneplus workflow, calling the isolated
+  same-branch reusable workflow; ordinary golden jobs remain default/unchanged.

@@ -2,6 +2,7 @@ name: build-oneplus
 on:
   workflow_dispatch:
     inputs:
+      namespace_experiment: {description: Run isolated Ace3V PID namespace experiment instead of golden build, required: false, default: false, type: boolean}
       source_repo: {description: OnePlusOSS kernel source URL, required: false, default: https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm7675.git, type: string}
       source_ref: {description: Optional source branch or SHA override, required: false, default: "", type: string}
       modules_ref: {description: Optional OnePlus modules/devicetree branch or SHA override, required: false, default: "", type: string}
@@ -16,6 +17,7 @@ on:
 permissions: {contents: read}
 jobs:
   build:
+    if: ${{ !inputs.namespace_experiment }}
     strategy:
       fail-fast: false
       matrix:
@@ -296,3 +298,7 @@ jobs:
           name: oneplus-${{ matrix.device }}-${{ matrix.stock_uname }}
           path: artifacts/*
           if-no-files-found: error
+  namespace-experiment:
+    if: ${{ inputs.namespace_experiment }}
+    permissions: {contents: read, actions: read}
+    uses: ./.github/workflows/build-ace3v-namespace.yml
