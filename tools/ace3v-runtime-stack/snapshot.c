@@ -118,10 +118,39 @@ static int snapshot(FILE *out, const char *transport) {
     return fflush(out) == 0 && !ferror(out) ? 0 : 1;
 }
 
+/* Explicit opt-in collector -> sibling bridge handoff. Snapshot stays in RAM;
+ * the inherited descriptor contains data, never executable code. */
+static int sealed_stream(void) {
+    char executable[4096], number[32];
+    ssize_t n = readlink("/proc/self/exe", executable, sizeof(executable) - 1);
+    if (n < 0 || (size_t)n >= sizeof(executable) - 1) return 1;
+    executable[n] = 0;
+    char *slash = strrchr(executable, '/');
+    if (!slash || (size_t)(slash - executable) + sizeof("/ace3v-framed-stream") > sizeof(executable)) return 1;
+    strcpy(slash, "/ace3v-framed-stream");
+    int fd = memfd_create("ace3v-self-snapshot", MFD_CLOEXEC | MFD_ALLOW_SEALING);
+    if (fd < 0) return 1;
+    int writer = dup(fd);
+    if (writer < 0) { close(fd); return 1; }
+    FILE *out = fdopen(writer, "w");
+    if (!out) { close(writer); close(fd); return 1; }
+    int result = snapshot(out, "unix-framed-memfd");
+    if (fclose(out)) result = 1;
+    if (result || fcntl(fd, F_ADD_SEALS, F_SEAL_WRITE | F_SEAL_SHRINK | F_SEAL_GROW | F_SEAL_SEAL) < 0 ||
+        fcntl(fd, F_SETFD, 0) < 0) { close(fd); return 1; }
+    snprintf(number, sizeof(number), "%d", fd);
+    char *args[] = {executable, "--memfd-fd", number, NULL};
+    execv(executable, args);
+    close(fd);
+    fputs("DIAGNOSTIC_FAIL: sibling framed stream unavailable\n", stderr);
+    return 1;
+}
+
 int main(int argc, char **argv) {
+    if (argc == 2 && strcmp(argv[1], "--sealed-stream") == 0) return sealed_stream();
     if (argc == 2 && strcmp(argv[1], "--snapshot") == 0) return snapshot(stdout, "stdout");
     if (argc != 2 || strcmp(argv[1], "--once") != 0) {
-        fputs("usage: ace3v-diagnostic-snapshot --snapshot | --once\n", stderr); return 2;
+        fputs("usage: ace3v-diagnostic-snapshot --snapshot | --once | --sealed-stream\n", stderr); return 2;
     }
     signal(SIGPIPE, SIG_IGN);
     int fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);

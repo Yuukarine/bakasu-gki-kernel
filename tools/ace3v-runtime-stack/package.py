@@ -11,6 +11,7 @@ OUT = ROOT / 'artifacts/ace3v-transparent-runtime-diagnostics.zip'
 
 def main():
     files = {
+        'phone/bin/ace3v-framed-stream': ROOT / 'artifacts/runtime-stack/android-arm64/ace3v-framed-stream',
         'phone/bin/ace3v-diagnostic-snapshot': ROOT / 'artifacts/runtime-stack/android-arm64/ace3v-diagnostic-snapshot',
         'phone/bin/ace3v-env-probe': ROOT / 'artifacts/namespace-tools/android-arm64/ace3v-env-probe',
         'host/bridge.py': ROOT / 'tools/ace3v-runtime-stack/bridge.py',

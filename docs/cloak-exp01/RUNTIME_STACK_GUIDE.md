@@ -4,7 +4,8 @@
 
 Đây là bundle **self-diagnostics chạy thủ công**, không phải module KernelSU,
 không phải kernel `cloak-exp02`, không có chế độ tự khởi động/persistence.
-Không tích hợp các trình đọc bộ nhớ/game hoặc nhận PID/địa chỉ/payload từ ngoài.
+Không tích hợp trình đọc bộ nhớ/game hoặc API PID/địa chỉ từ ngoài.
+Chế độ stream mới vận chuyển dữ liệu opaque; không diễn giải hay thực thi nội dung.
 Không thêm hook che PID/socket/path, UAPI bí mật, SUSFS-hide, memfd-exec,
 sửa `smaps`, triệt audit, hay triển khai control plane cho các thao tác đó.
 
@@ -17,14 +18,16 @@ bundle này không bỏ qua các điều kiện đó và **không tự tuyên b�
 Số đo trước đây 6 BRP/4 WRP là **admission reservations của thread probe**, không
 phải đảm bảo số slot vật lý có thể dùng trên mọi CPU/tiến trình. Binary self-probe
 cũ được tái sử dụng nguyên hash; không tạo HWBP manager cho tiến trình bên ngoài.
-memfd mới chỉ kiểm tra **một byte dữ liệu có seal + negative-write**, không thực thi.
+Snapshot giữ phép thử một byte seal + negative-write; chế độ `--sealed-stream`
+bổ sung chuyển snapshot thật bằng memfd bốn seal sang bridge, không thực thi dữ liệu.
 
 ## Cấu trúc
 
 ```text
 tools/ace3v-runtime-stack/
   snapshot.c              # chỉ đọc self ns/maps/smaps/SELinux; Unix socket 1 lượt
-  bridge.py               # PC: fetch/verify; JSON bounded/strict, cleanup forward
+  stream.c                # Android: stream framed hai chiều + sealed-memfd input
+  bridge.py               # PC: fetch/verify/stream; bounded I/O, cleanup forward
   pc_offload_bridge.sh    # wrapper PC Arch Linux
   verify_stack.sh         # PC: kiểm tra snapshot đã có, không ADB
   build.sh                # NDK r27d/API30/Bionic-static/-Werror
@@ -130,3 +133,72 @@ Không có remote command execution, adapter đọc dữ liệu cho bốn công 
 Để dừng: Ctrl-C/SIGTERM foreground collector. Bridge luôn đóng socket và gỡ riêng
 forward do nó tạo. Xóa các binary diagnostic do người dùng tự chép nếu không cần
 nữa; không có thay đổi phân vùng/module/policy cần rollback.
+
+
+## Stream framed hai chiều (bổ sung, không đổi `fetch` / `--once`)
+
+- Android mở AF_UNIX **abstract** `ace3v_stream_v1`, chỉ nhận một kết nối; kiểm tra
+  SO_PEERCRED cho cùng UID/root/shell2000. Không tạo socket file cần `unlink`.
+- PC dùng `stream --serial SERIAL --port 28762`: chỉ kết nối `127.0.0.1`, xác minh
+  listener loopback và đúng tuple forward, dùng `--no-rebind`, chỉ gỡ rule sở hữu.
+- **Cả stdin và stdout của hai endpoint đều là stream framed**, không phải terminal
+  text. Mỗi frame = `uint32_be(length)` + đúng `length` byte; 0..65536 byte/frame.
+  Binary (kể cả NUL) và JSON UTF-8 dùng cùng định dạng; không có autodetect JSON,
+  opcode hay lệnh thực thi. Bên nhận tự chọn parser/schema; snapshot dùng validator
+  hiện có. Không chuyển trực tiếp dữ liệu chưa kiểm tra vào ứng dụng khác.
+- Hai hướng độc lập, không request/response lockstep. Chỉ forward frame hoàn chỉnh;
+  header/body thiếu hoặc length >64KiB => FAIL. Giới hạn bộ đệm một frame/hướng;
+  backpressure không tạo queue vô hạn. EOF hợp lệ giữa hai frame: half-close hướng
+  gửi, tiếp tục nhận cho đến EOF; phía collector phải drain stdout song song.
+- Chờ kết nối Android tối đa15s, idle/backpressure không có tiến triển tối đa30s;
+  không giới hạn tổng số frame khi còn tiến triển. SIGINT/SIGTERM đóng FD; abstract
+  socket tự giải phóng. PC gỡ forward trong finally, trả130/143; setup/cleanup có
+  thể cần chờ subprocess timeout10s. Không thể cleanup sau SIGKILL/mất điện.
+- Nếu forward bị thay thế/ADB mất kết nối, báo lỗi cleanup và giữ nguyên rule lạ;
+  không có remove-all. ADB không cung cấp thao tác compare-and-remove nguyên tử:
+  ownership được kiểm ngay trước remove, không hứa loại trừ race với quản trị viên
+  khác đồng thời thay rule. Không dùng chung port của phiên đang chạy.
+
+### Chuyển snapshot collector -> bridge bằng memfd, không ghi flash
+
+Đặt hai binary cùng thư mục trên Android (sau một phiên triển khai được cấp phép
+riêng). Lệnh sau **chỉ là hướng dẫn**, không được chạy qua ADB trong phiên này:
+
+```sh
+/PATH/TO/ace3v-diagnostic-snapshot --sealed-stream </dev/null >/dev/null
+```
+
+Collector ghi snapshot self-only vào memfd (RAM), thêm đủ
+`F_SEAL_WRITE | F_SEAL_SHRINK | F_SEAL_GROW | F_SEAL_SEAL`, bỏ CLOEXEC đúng một FD,
+rồi exec **binary sibling cố định** `ace3v-framed-stream --memfd-fd FD` (không exec
+nội dung memfd). Bridge xác minh memfd qua F_GET_SEALS và `/proc/self/fd`, kiểm kích
+thước <=64KiB, dùng `pread` không đổi offset collector, đóng FD sau khi đọc, gửi
+snapshot thành frame đầu tiên; sau đó vẫn relay stdin/stdout framed hai chiều.
+Collector tự viết khác có thể dùng cùng `--memfd-fd N` với descriptor được kế thừa
+qua exec/pass_fds. FD của tiến trình collector khác vẫn thuộc collector đó. FD
+thường, memfd thiếu bất kỳ seal nào, size quá lớn đều bị từ chối trước khi bind.
+Không có đường dẫn tệp payload hay memfd-exec.
+
+PC Arch Linux (Python3 + platform-tools + iproute2), nhận một snapshot JSON:
+
+```bash
+python3 tools/ace3v-runtime-stack/bridge.py stream --serial SERIAL --port 28762 \
+  </dev/null | python3 -c 'import json,struct,sys; b=sys.stdin.buffer.read(); assert len(b)>=4; n,=struct.unpack("!I",b[:4]); assert n==len(b)-4; print(json.dumps(json.loads(b[4:]),indent=2))'
+```
+
+Cho collector hai chiều: nối output framed của collector vào stdin của Android
+`ace3v-framed-stream`, nối stdout framed về collector; trên PC nối ứng dụng framed
+vào stdin/stdout của `bridge.py stream`. Không gửi text/JSON trần không có header.
+Ví dụ encoder Python: `wire = struct.pack("!I", len(data)) + data`; decoder phải
+đọc đủ4 byte header rồi đọc đủ body (không giả định một recv là một frame).
+
+### Bằng chứng kiểm thử và giới hạn
+
+`bash tests/test_runtime_stack.sh` chạy snapshot cũ và stream mới: AF_UNIX thật,
+stream hai chiều >1MiB, phân mảnh/coalescing, binary/JSON/empty/max frames,
+backpressure, half-close, truncation/oversize, idle timeout, SIGINT/SIGTERM lúc
+accept/đã kết nối, memfd từng seal thiếu/FD thường/oversize/offset/negative-write,
+collector sealed handoff, PC loopback thật nhưng ADB/ss mock, cleanup và rule lạ.
+Cross-build NDK r27d/API30 Bionic-static/-Werror cho **cả hai** binary, bundle có
+`phone/bin/ace3v-framed-stream`. Test host và CI không phải bằng chứng runtime
+Android; không có ADB thật, rebuild/repack kernel, policy load, tag hay release.
