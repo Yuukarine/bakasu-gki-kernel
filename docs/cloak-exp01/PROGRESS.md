@@ -107,3 +107,5 @@
 - NAMESPACE_KERNEL_OFFLINE_READY; COLOROS_PRODUCT_POLICY_AND_PHONE_RUNTIME_PENDING.
   No release/tag/main merge/adb/fastboot. See NAMESPACE_KERNEL_REPORT.md and
   NAMESPACE_ISOLATION.md for payload hashes, limitations and manual checks.
+
+- Validation [Run46353335347](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46353335347) PASS on `4c5a3cf2f559204b2119792b9c9b5c0d6b0e6da3` with full final source tests (Rust13/Python76/shell13 and all lint gates). Kernel payload remains the independently rechecked Run46350342509 binary. No release or phone runtime claim.

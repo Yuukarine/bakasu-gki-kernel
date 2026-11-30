@@ -35,7 +35,7 @@ Source kernel `65c3035422d899d95bfde4e30dc426712ffe52f2` và toàn bộ toolchai
 | ZIP | unzip -tq PASS, hash PASS, pinned AK3 framework |
 | Installer | Samsung 5 properties, KMI, 16K/64K, wrong model/exact release đều abort trước core; positive 4K/PJF110 PASS |
 | Local gates | Rust13, Python76, shell13, fmt/clippy/test --locked/ShellCheck/actionlint/YAML/syntax/diff PASS |
-| CI validation trước build | Run46350270577 PASS trên999e496; validation final HEAD ghi trong bàn giao/ledger |
+| CI validation trước build | Run46353335347 PASS trên4c5a3cf (full final source checks); final docs-HEAD validation ghi trong bàn giao/ledger |
 
 Offline verification được chạy lại trên Image/ZIP tải về từ run, không chỉ tin
 nhãn workflow. Chỉ semantic delta PID_NS được chấp nhận; negative fixtures vẫn

@@ -675,3 +675,5 @@ hashes unchanged. Four-role copy/patch/rollback probe recorded and reopened.
   remains UNVERIFIED; experiment evidence no longer labels boot_smoke PASS.
 - Four native roles reused/archived: config BASELINE1/MODIFIED0/ROLLBACK1,
   restored hash/patch reconstruction PASS. Protected67 refs/files preserved.
+
+- Validation [Run46353335347](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46353335347) PASS on `4c5a3cf2f559204b2119792b9c9b5c0d6b0e6da3` with full final source tests (Rust13/Python76/shell13 and all lint gates). Kernel payload remains the independently rechecked Run46350342509 binary. No release or phone runtime claim.
