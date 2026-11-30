@@ -280,4 +280,8 @@ TRANSPARENT_RUNTIME_LOCAL_GATES_PASS
 - Extended `scripts/integrate_ace3v_scope.py` with idempotent hooks across `kernel/sys.c`, `fs/proc/base.c`, `kernel/signal.c`, `kernel/sched/core.c`, `kernel/pid.c`, `net/packet/af_packet.c`, `net/packet/diag.c`, `net/ipv4/tcp_ipv4.c`, `net/ipv6/tcp_ipv6.c`, `net/ipv4/udp.c`, `net/ipv6/udp.c`, `net/ipv4/inet_diag.c`, and `fs/proc/task_mmu.c` (`[uprobes]` omission + `smap_gather_stats` `private_dirty`/`anonymous` normalization conserving `Rss`). Verified all 21 overlay targets against pinned OnePlus `65c30354` source (`CLEAN_SOURCE_ANCHORS_PASS 21`).
 - Implemented `tools/ace3v-scopectl/{ace3v-scopectl.c,Makefile}` and TDD host mock suite `tests/test_ace3v_scopectl.{py,sh}` (3/3 PASS, host `-Werror` build PASS). Updated `tests/test_ace3v_scope.py` (5/5 PASS) and `.github/workflows/ci-validate.yml` for static ARM64 Android build.
 - Local gates: Rust fmt/clippy/13 tests/release PASS; `test_ace3v_scope.sh` 5/5 PASS; `test_ace3v_scopectl.sh` 3/3 PASS; all non-`secilc` shell suites PASS (`secilc` absent locally, runs in CI).
-- CI validation & OnePlus OGKI `scope_registry=true` build pending push.
+- CI `ci-validate` Run `46406191014` (`71c6ffa`) PASS (1m20s); `build-oneplus` (`scope_registry=true`) Run `46405940111` (`54d3ad6`) PASS (20m19s).
+- Independently verified downloaded artifacts: exact UTS `6.1.118-android14-11-o-gac2e718ebee6` (ARM64/4K/no `-dirty`); Stock `15615` (`missing=0`, `changed_crc=0`), WLAN `3081`/`16` (`missing=0`, `changed_crc=0`), Cellular `2642`/`46` (`missing=0`, `changed_crc=0`); `unzip -tq` PASS. Phone hardware boot/runtime remains UNVERIFIED.
+- `ace3v-ak3-scope-exp01.zip` SHA256: `9ebe91ff0ef47893e49a0d50b06c6b8997d2babe95e09af88538ba445a6129d9`
+- `ace3v-scopectl` (static ARM64 Bionic API 30, NDK `27.3.13750724`) SHA256: `20472094dcb128e19f972e3beaa14f672de516eab367faa8739a9b847a2db63d`
+- Final report: `docs/ace3v-scope/FINAL_REPORT.md`
