@@ -2,11 +2,14 @@
 # Transparent containment. No kernel hooks, policy loading, setns of host, or hiding.
 set -eu
 TOOLS=/system_ext/bin/ace3v-ns
-RELEASE=6.1.118-android14-11-o-gac2e718ebee6
+RELEASE_PREFIX=6.1.118-android14-11-o-
 UID_NUMBER=59999
 CONTEXT=u:r:ace3v_diag:s0
 
 fail() { echo "ISOLATION_FAIL: $*" >&2; exit 1; }
+check_release() {
+  case $1 in "$RELEASE_PREFIX"?*) :;; *) fail 'kernel release mismatch';; esac
+}
 check_config() {
   for flag in NAMESPACES PID_NS NET_NS PROC_FS SYSFS AUDIT SECURITY_SELINUX; do
     [ "$(grep -Ec "^CONFIG_$flag=|^# CONFIG_$flag is not set$" "$1")" = 1 ] || fail "duplicate/missing CONFIG_$flag"
@@ -17,7 +20,8 @@ check_config() {
 
 case ${1:-} in
   --check-config)
-    [ "$#" = 2 ] || fail 'usage: --check-config FILE'
+    [ "$#" = 2 ] || [ "$#" = 3 ] || fail 'usage: --check-config FILE [RELEASE]'
+    [ "$#" != 3 ] || check_release "$3"
     check_config "$2"
     exit 0 ;;
   --run) shift ;;
@@ -28,7 +32,7 @@ export PATH
 [ "$#" -gt 0 ] || fail 'absolute payload path required'
 [ "${1#/}" != "$1" ] || fail 'absolute payload path required'
 [ "$(id -u)" = 0 ] || fail 'root launcher required'
-[ "$(uname -r)" = "$RELEASE" ] || fail 'kernel release mismatch'
+check_release "$(uname -r)"
 [ "$(cat /sys/fs/selinux/enforce)" = 1 ] || fail 'SELinux enforcing required'
 [ "$(cat /proc/self/attr/current)" = u:r:ace3v_diag_launcher:s0 ] || fail 'enrolled launcher domain required'
 for tool in unshare setpriv runcon tini mount busybox close-fds; do

@@ -77,6 +77,34 @@ class NamespaceKernel(unittest.TestCase):
                 self.assertEqual(r.returncode,rc,r.stderr)
                 self.assertIn('ISOLATION_CONFIG_PASS' if rc==0 else 'CONFIG_PID_NS=y required',r.stdout+r.stderr)
 
+    def test_launcher_release_preflight_spoof_and_wrong_kmi(self):
+        for release in ['6.1.118-android14-11-o-g8c2b4f1a9d3e', '6.1.118-android14-11-o-stock',
+                        '6.1.118-android14-11-o-custom', '6.6.1-android15-0', '5.15.1-android13-0',
+                        '6.1.118-android14-11-o-']:
+            for cfg in (self.before, self.after):
+                expected = 0 if cfg == self.after and release.startswith('6.1.118-android14-11-o-') and release[-1] != '-' else 1
+                r = subprocess.run(['sh', 'scripts/launch-ace3v-isolated.sh', '--check-config', str(cfg), release],
+                                   cwd=ROOT, capture_output=True, text=True)
+                self.assertEqual(r.returncode, expected, r.stdout + r.stderr)
+
+    def test_exp02_exact_enrollment_does_not_relax_crc_or_golden(self):
+        from verify_ace3v_namespace_config import EXP02, expected_delta
+        from unittest.mock import patch
+        p = contract(profile(EXP02))
+        self.assertEqual(p['experiment']['package_name'], 'ace3v-ak3-cloak-exp02')
+        before = self.before.read_text()
+        for key in expected_delta(p):
+            if key != 'CONFIG_PID_NS': before += key + '=n\n'
+        self.before.write_text(before)
+        p['abi']['config_sha256'] = sha(self.before)
+        after = before
+        for key in expected_delta(p): after = after.replace(key + '=n', key + '=y')
+        self.after.write_text(after)
+        with patch('verify_ace3v_namespace_config.contract', return_value=p):
+            self.assertEqual(check(p, self.before, self.after)['changed'], expected_delta(p))
+            self.after.write_text(after.replace('CONFIG_BPF_STREAM_PARSER=n', 'CONFIG_BPF_STREAM_PARSER=y'))
+            with self.assertRaises(ValueError): check(p, self.before, self.after)
+
     def replay_guards(self, cases):
         p=profile(PROFILE);text=render(p)
         self.assertNotIn('Exact Ace3V kernel release mismatch', text)

@@ -1,6 +1,8 @@
 name: build-ace3v-namespace
 on:
   workflow_call:
+    inputs:
+      exp02: {type: boolean, default: false, required: false}
 permissions: {contents: read, actions: read}
 jobs:
   build:
@@ -11,6 +13,8 @@ jobs:
           - {device: ace3v, soc: SM7675, kmi: android14-6.1, stock_uname: 6.1.118-android14-11-o-gac2e718ebee6, source_ref: 65c3035422d899d95bfde4e30dc426712ffe52f2, modules_ref: ce7f91fa81af835ce1b70abbd8aca4b876c924a3, page_size: 4096, hmbird: false}
     runs-on: ubuntu-24.04
     env:
+      NAMESPACE_EXPERIMENT_PROFILE: ${{ inputs.exp02 && 'profiles/oplus/ace3v-6.1.118-namespace-exp02.yaml' || 'profiles/oplus/ace3v-6.1.118-namespace-exp.yaml' }}
+      EXPERIMENT_PACKAGE: ${{ inputs.exp02 && 'ace3v-ak3-cloak-exp02' || 'ace3v-ak3-cloak-exp01' }}
       KMI: ${{ matrix.kmi }}
       STOCK_UNAME: ${{ matrix.stock_uname }}
       PAGE_SIZE: ${{ matrix.page_size }}
@@ -192,12 +196,12 @@ jobs:
       - name: Recheck postbuild config then package guarded PJF110 experiment
         run: |
           set -euo pipefail
-          python3 scripts/verify_ace3v_namespace_config.py --baseline .tmp/namespace-test05/kernel.config --candidate out/.config --diff artifacts/namespace-kconfig.diff
+          python3 scripts/verify_ace3v_namespace_config.py --profile "$NAMESPACE_EXPERIMENT_PROFILE" --baseline .tmp/namespace-test05/kernel.config --candidate out/.config --diff artifacts/namespace-kconfig.diff
           sh scripts/launch-ace3v-isolated.sh --check-config out/.config
           sh scripts/verify-ace3v-cloak-runtime.sh --check-config out/.config
-          python3 scripts/render_ace3v_namespace_ak3.py --output artifacts/namespace-installer/anykernel.sh
-          scripts/package_anykernel.sh --template artifacts/namespace-installer --image out/arch/arm64/boot/Image --name ace3v-ak3-cloak-exp01 --output-dir artifacts
-          unzip -tq artifacts/ace3v-ak3-cloak-exp01.zip
+          python3 scripts/render_ace3v_namespace_ak3.py --profile "$NAMESPACE_EXPERIMENT_PROFILE" --output artifacts/namespace-installer/anykernel.sh
+          scripts/package_anykernel.sh --template artifacts/namespace-installer --image out/arch/arm64/boot/Image --name "$EXPERIMENT_PACKAGE" --output-dir artifacts
+          unzip -tq "artifacts/$EXPERIMENT_PACKAGE.zip"
       - name: Save boot/package provenance
         run: |
           set -euo pipefail
@@ -209,13 +213,13 @@ jobs:
       - name: Offline namespace experiment evidence (no runtime self-promotion)
         run: |
           set -euo pipefail
-          python3 scripts/verify_build_profile.py --profile profiles/oplus/ace3v-6.1.118-namespace-exp.yaml \
+          python3 scripts/verify_build_profile.py --profile "$NAMESPACE_EXPERIMENT_PROFILE" \
             --image out/arch/arm64/boot/Image --config out/.config --stock-config .tmp/namespace-test05/kernel.config \
             --stock "$RUNNER_TEMP/stock-Module.symvers" --built Module.symvers \
             --protected .tmp/kernel_src/kernel_platform/common/android/abi_gki_protected_exports_aarch64 \
             --baseline-protected "$RUNNER_TEMP/pristine-protected-exports.txt" \
             --integration-log artifacts/susfs-integration.log \
-            --zip artifacts/ace3v-ak3-cloak-exp01.zip \
+            --zip "artifacts/$EXPERIMENT_PACKAGE.zip" \
             --output artifacts/release-evidence
       - name: Upload hash-bound release evidence
         uses: actions/upload-artifact@v4
@@ -238,4 +242,6 @@ jobs:
             out/.config
             artifacts/*.log
             artifacts/namespace-kconfig.diff
+            out/Module.symvers
+            Module.symvers
           if-no-files-found: warn

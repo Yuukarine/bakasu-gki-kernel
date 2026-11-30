@@ -17,7 +17,7 @@ esac
 PATH=/system_ext/bin/ace3v-ns:/system/bin
 export PATH
 BB=/system_ext/bin/ace3v-ns/busybox
-[ "$(uname -r)" = 6.1.118-android14-11-o-gac2e718ebee6 ] || fail 'release mismatch'
+case $(uname -r) in 6.1.118-android14-11-o-?*) :;; *) fail 'release mismatch';; esac
 [ "$(cat /sys/fs/selinux/enforce)" = 1 ] || fail 'SELinux enforcing required'
 if [ "$1" = --inside ]; then
   [ "$(id -u)" = 59999 ] || fail 'reserved UID not applied'

@@ -154,3 +154,17 @@
   installer BASELINE exit1 / MODIFIED exit0 / ROLLBACK exit1; restored hash matches.
 - No code/profile/policy/installer/kernel ZIP edits; no push, release, new tag,
   main merge or device commands. Research evidence in artifacts/cloak-deep-research/.
+
+## Native Android containment and self-probe implementation — 2026-11-30
+- Resumed from 0d963e2; preserved pre-existing research-document typo edit unstaged.
+- Reopened pinned Run46350342509 config (9f16d0ac...): IPC_NS absent,
+  SYSVIPC=n, CGROUP_PIDS=n; other requested namespace/perf/BPF flags y.
+  USER_NS and BPF_STREAM_PARSER remain n. Audit saved under
+  artifacts/namespace-tools/kconfig-audit.json. exp01 is NOT all-flags-qualified.
+- Added opt-in exp02 config candidate (PID_NS + IPC dependencies + CGROUP_PIDS).
+  Original profile/exp01 ZIP untouched; exact config delta and real ABI gates
+  remain mandatory. Build result pending; no CRC or new package claim.
+- Launcher release preflight now accepts non-empty suffix after
+  6.1.118-android14-11-o-; wrong branch and PID_NS=n still fail closed.
+- Native Android launcher/probe, cooperative data handoff, two CIL variants,
+  full local/CI checks IN PROGRESS. No phone execution or hardware-slot result.
