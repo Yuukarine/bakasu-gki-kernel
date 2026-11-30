@@ -15,10 +15,20 @@ def render(p):
     text = common_guard(template, dict(p, route='aosp'))
     marker = '# End page-size guard; still before sourcing AK3 core.\n'
     require(text.count(marker) == 1, 'common guard boundary changed')
-    exact = ('[ "$running_release" = "' + p['release'] + '" ] || abort \'Exact Ace3V kernel release mismatch\'\n'
-             'model=$(getprop ro.product.model) || abort \'Cannot read device model\'\n'
-             '[ "$model" = PJF110 ] || abort \'This experimental package is PJF110-only\'\n')
-    return text.replace(marker, marker + exact)
+    # Installer compatibility only: a different/spoofed commit suffix is valid.
+    # The built Image still must satisfy the profile's byte-exact UTS gate.
+    ace3v_guard = '''case "$running_release" in
+  6.1.118-android14-11-o-*) :;;
+  *) abort 'Ace3V KMI mismatch; expected 6.1.118-android14-11-o-*';;
+esac
+model=$(getprop ro.product.model) || abort 'Cannot read device model'
+device=$(getprop ro.product.device) || abort 'Cannot read device codename'
+case "$model:$device" in
+  PJF110:*|OP5958L1:*|*:OP5958L1) :;;
+  *) abort 'This experimental package requires Ace3V PJF110 / OP5958L1';;
+esac
+'''
+    return text.replace(marker, marker + ace3v_guard)
 
 
 if __name__ == '__main__':

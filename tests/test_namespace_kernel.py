@@ -77,22 +77,50 @@ class NamespaceKernel(unittest.TestCase):
                 self.assertEqual(r.returncode,rc,r.stderr)
                 self.assertIn('ISOLATION_CONFIG_PASS' if rc==0 else 'CONFIG_PID_NS=y required',r.stdout+r.stderr)
 
-    def test_guard_replay_all_samsung_properties_wrong_model_release_and_pages(self):
+    def replay_guards(self, cases):
         p=profile(PROFILE);text=render(p)
-        self.assertLess(text.index('PJF110-only'),text.index('. tools/ak3-core.sh;'))
+        self.assertNotIn('Exact Ace3V kernel release mismatch', text)
+        self.assertIn('6.1.118-android14-11-o-*', text)
+        self.assertLess(text.index('PJF110 / OP5958L1'),text.index('. tools/ak3-core.sh;'))
         (self.d/'tools').mkdir();(self.d/'bin').mkdir()
         (self.d/'anykernel.sh').write_text(text)
         (self.d/'tools/ak3-core.sh').write_text('echo CORE_TOUCHED\nsplit_boot() { :; }\nflash_boot() { echo FLASH; }\n')
-        bodies={'getprop':'[ "$1" != "$TEST_PROP" ] || { echo SaMsUnG; exit; }; if [ "$1" = ro.product.model ]; then echo "$TEST_MODEL"; else echo OnePlus; fi', 'uname':'echo "$TEST_RELEASE"','getconf':'echo "$TEST_PAGES"'}
+        bodies={'getprop':'[ "$1" != "$TEST_FAIL_PROP" ] || exit 1; [ "$1" != "$TEST_PROP" ] || { echo SaMsUnG; exit; }; case "$1" in ro.product.model) echo "$TEST_MODEL";; ro.product.device) echo "$TEST_DEVICE";; *) echo OnePlus;; esac', 'uname':'echo "$TEST_RELEASE"','getconf':'echo "$TEST_PAGES"'}
         for name,body in bodies.items():
             f=self.d/'bin'/name;f.write_text('#!/bin/sh\n'+body+'\n');f.chmod(0o755)
-        cases=[dict(TEST_PROP=prop) for prop in PROPERTIES]+[dict(TEST_RELEASE='6.1.118-android14-11-o-other'),dict(TEST_RELEASE='6.6.1-android15-0'),dict(TEST_MODEL='OTHER'),dict(TEST_PAGES='16384'),dict(TEST_PAGES='65536'),{}]
-        for overrides in cases:
-            env=dict(os.environ, PATH=str(self.d/'bin')+':'+os.environ['PATH'],TEST_PROP='',TEST_RELEASE=p['release'],TEST_MODEL='PJF110',TEST_PAGES='4096');env.update(overrides)
-            r=subprocess.run(['sh','anykernel.sh'],cwd=self.d,env=env,capture_output=True,text=True)
-            self.assertEqual(r.returncode,1 if overrides else 0,r.stdout+r.stderr)
-            self.assertEqual('CORE_TOUCHED' in r.stdout,not overrides)
-            self.assertEqual('FLASH' in r.stdout,not overrides)
+        for overrides, expected in cases:
+            with self.subTest(overrides=overrides):
+                env=dict(os.environ, PATH=str(self.d/'bin')+':'+os.environ['PATH'],TEST_PROP='',TEST_FAIL_PROP='',TEST_RELEASE=p['release'],TEST_MODEL='PJF110',TEST_DEVICE='OP5958L1',TEST_PAGES='4096');env.update(overrides)
+                r=subprocess.run(['sh','anykernel.sh'],cwd=self.d,env=env,capture_output=True,text=True)
+                self.assertEqual(r.returncode,expected,r.stdout+r.stderr)
+                self.assertEqual('CORE_TOUCHED' in r.stdout,expected == 0)
+                self.assertEqual('FLASH' in r.stdout,expected == 0)
+
+    def test_guard_accepts_spoofed_stock_custom_suffix_and_device_alias(self):
+        cases = [({}, 0)]
+        for release in ['6.1.118-android14-11-o-g8c2b4f1a9d3e',
+                        '6.1.118-android14-11-o-other',
+                        '6.1.118-android14-11-o-stock',
+                        '6.1.118-android14-11-o-custom-abc123']:
+            cases.append((dict(TEST_RELEASE=release), 0))
+        for model,device in [('PJF110',''), ('OP5958L1',''), ('','OP5958L1'), ('Custom ROM','OP5958L1')]:
+            cases.append((dict(TEST_MODEL=model,TEST_DEVICE=device), 0))
+        self.replay_guards(cases)
+
+    def test_guard_rejects_samsung_wrong_device_kmi_and_pages_before_core(self):
+        cases = [(dict(TEST_PROP=prop), 1) for prop in PROPERTIES]
+        for release in ['6.6.1-android15-0', '5.15.180-android13-8-o-stock',
+                        '6.1.119-android14-11-o-stock', '6.1.118-android15-11-o-stock',
+                        '6.1.118-android14-12-o-stock', '6.1.118-android14-11-other',
+                        '6.1.118-android14-11-o', '6.1.118-android14-11-oo-stock', '']:
+            cases.append((dict(TEST_RELEASE=release), 1))
+        for model,device in [('OTHER','OTHER'), ('',''), ('PJF110-fake','OP5958L1-fake')]:
+            cases.append((dict(TEST_MODEL=model,TEST_DEVICE=device), 1))
+        for prop in ['ro.product.model', 'ro.product.device']:
+            cases.append((dict(TEST_FAIL_PROP=prop), 1))
+        for pages in ['16384','65536']:
+            cases.append((dict(TEST_PAGES=pages), 1))
+        self.replay_guards(cases)
 
     def test_offline_evidence_cannot_claim_boot_or_inherit_runtime(self):
         from verify_build_profile import evidence_gates

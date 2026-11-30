@@ -677,3 +677,21 @@ hashes unchanged. Four-role copy/patch/rollback probe recorded and reopened.
   restored hash/patch reconstruction PASS. Protected67 refs/files preserved.
 
 - Validation [Run46353335347](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46353335347) PASS on `4c5a3cf2f559204b2119792b9c9b5c0d6b0e6da3` with full final source tests (Rust13/Python76/shell13 and all lint gates). Kernel payload remains the independently rechecked Run46350342509 binary. No release or phone runtime claim.
+
+## Experimental installer KMI-prefix compatibility — 2026-11-30
+- Base252840ef on exp/ace3v-tool-cloak-v1; experimental renderer only changes
+  exact suffix matching to 6.1.118-android14-11-o-* and recognizes PJF110/OP5958L1.
+  Latest explicit user request overrides skill exact-installer rule only here.
+- Positive stock/custom/spoof suffix + model/codename aliases PASS; negative
+  Samsung five properties, device/property failures, wrong KMI/sublevel/Android/
+  Oplus generation and 16K/64K abort before mocked AK3 core/flash.
+- Same native four roles reused with prior config transaction archived: spoof
+  BASELINE exit1 / MODIFIED exit0 / ROLLBACK exit1; restored hash and diff PASS.
+- Repacked qualified Run46350342509 Image, no kernel/config/source change.
+  Only anykernel.sh differs; all 28 other ZIP members remain byte-identical.
+- New ZIP SHA256: 5e854d4108baa6b4182e4370277af0008918cab263d3fe11f319d7effc217f65.
+- Re-executed required offline gates PASS: exact Image UTS/ARM64/4K,
+  stock15615/WLAN3081/cellular2642 ABI0/0, protected330, SELinux5/5, rfkill15/TIPC4.
+  Runtime/phone boot UNVERIFIED; no release promotion. Full local/CI running.
+
+- Installer update local gates PASS: Rust13/Python77/shell13, fmt/clippy/test --locked, ShellCheck/actionlint/YAML, namespace real smoke and all fixtures; generated installer syntax/ShellCheck also PASS. Protected67 files/refs rechecked unchanged. CI validation pending.

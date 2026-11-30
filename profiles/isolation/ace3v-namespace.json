@@ -40,7 +40,7 @@
     "build_run": 46350342509,
     "build_repository_commit": "c96648ab081fba505f97fe51b474ce98575129a0",
     "config_sha256": "9f16d0ac2dda4d78ba9537f72cfc058e89dbaae71095445068fa25287ef8fe9e",
-    "zip_sha256": "4424f87df5b2531b0631f20c19b034909fa39e484cef9c6dd9063217cc1b00cd",
+    "zip_sha256": "5e854d4108baa6b4182e4370277af0008918cab263d3fe11f319d7effc217f65",
     "image_sha256": "245506406af94a10596219625dc1f08e7e7c946e659bd9eec855aee67001e203",
     "config_delta": {
       "CONFIG_PID_NS": [
@@ -48,6 +48,7 @@
         "y"
       ]
     },
-    "status": "experimental-offline-verified; hardware and ColorOS product policy unverified"
+    "status": "experimental-offline-verified; hardware and ColorOS product policy unverified",
+    "installer_release_pattern": "6.1.118-android14-11-o-*"
   }
 }

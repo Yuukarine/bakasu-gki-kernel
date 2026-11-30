@@ -8,11 +8,11 @@ Source kernel `65c3035422d899d95bfde4e30dc426712ffe52f2` và toàn bộ toolchai
 ## Artifact
 
 - `/home/yuukari_ne/My-Project/custom-phone/kernel-build/local-builds/cloak-exp01/ace3v-ak3-cloak-exp01.zip`
-- SHA256: `4424f87df5b2531b0631f20c19b034909fa39e484cef9c6dd9063217cc1b00cd`
+- SHA256: `5e854d4108baa6b4182e4370277af0008918cab263d3fe11f319d7effc217f65`
 - Checksum: `/home/yuukari_ne/My-Project/custom-phone/kernel-build/local-builds/cloak-exp01/ace3v-ak3-cloak-exp01.zip.sha256`
 - Image SHA256: `245506406af94a10596219625dc1f08e7e7c946e659bd9eec855aee67001e203`
 - Config SHA256: `9f16d0ac2dda4d78ba9537f72cfc058e89dbaae71095445068fa25287ef8fe9e`
-- Máy duy nhất được installer cho phép: **PJF110**; bản thử nghiệm namespace,
+- Máy duy nhất được installer cho phép: **Ace 3V PJF110 / OP5958L1**; bản thử nghiệm namespace,
   không phải bộ cloak và không thừa kế trạng thái stable/runtime của test-05.
 
 ## Các kết quả đã quan sát
@@ -33,8 +33,8 @@ Source kernel `65c3035422d899d95bfde4e30dc426712ffe52f2` và toàn bộ toolchai
 | rfkill / TIPC | allowlist 15 /4; không xóa trắng protected exports |
 | SELinux manual | source integration thực tế 5/5; không thêm vá audit |
 | ZIP | unzip -tq PASS, hash PASS, pinned AK3 framework |
-| Installer | Samsung 5 properties, KMI, 16K/64K, wrong model/exact release đều abort trước core; positive 4K/PJF110 PASS |
-| Local gates | Rust13, Python76, shell13, fmt/clippy/test --locked/ShellCheck/actionlint/YAML/syntax/diff PASS |
+| Installer | Samsung 5 properties, KMI, 16K/64K, sai thiết bị/sai tiền tố KMI đều abort trước core; suffix stock/custom/spoof + PJF110/OP5958L1 + 4K PASS |
+| Local gates | Rust13, Python77, shell13, fmt/clippy/test --locked/ShellCheck/actionlint/YAML/syntax/diff PASS |
 | CI validation trước build | Run46353335347 PASS trên4c5a3cf (full final source checks); final docs-HEAD validation ghi trong bàn giao/ledger |
 
 Offline verification được chạy lại trên Image/ZIP tải về từ run, không chỉ tin
@@ -70,10 +70,12 @@ Bốn role cũ được giữ đường dẫn, snapshot cũ lưu history/:
 - `/home/yuukari_ne/My-Project/custom-phone/kernel-build/artifacts/lane1-transaction/VERIFICATION.txt`
 - `/home/yuukari_ne/My-Project/custom-phone/kernel-build/artifacts/lane1-transaction/ROLLBACK.sh`
 
-Cùng launcher --check-config: BASELINE exit1 (PID_NS thiếu), MODIFIED exit0
-(ISOLATION_CONFIG_PASS), ROLLBACK exit1. Restored config hash đúng baseline và
-patch tái tạo candidate chính xác. Rollback.sh **chỉ khôi phục bản sao config**,
-không phải tự flash rollback điện thoại. Kernel vàng vẫn nguyên byte.
+Transaction installer mới dùng cùng input spoof `6.1.118-android14-11-o-g8c2b4f1a9d3e`,
+PJF110 / OP5958L1 và 4096 bytes/page: BASELINE exit1 (`Exact Ace3V kernel release mismatch`),
+MODIFIED exit0 (`CORE_TOUCHED`, `FLASH` trong mock), ROLLBACK exit1 như baseline.
+Hash restored bằng baseline; patch tái tạo installer mới chính xác. `ROLLBACK.sh`
+chỉ khôi phục **bản sao installer**, không flash điện thoại. Transaction config
+trước đó nằm trong history/; kernel vàng và Image thử nghiệm không đổi byte.
 
 ## File triển khai chính
 
@@ -86,3 +88,18 @@ không phải tự flash rollback điện thoại. Kernel vàng vẫn nguyên by
 - scripts/verify_build_profile.py: exact experiment checks và không giả boot proof.
 - tests/test_namespace_kernel.py: positive/negative config/installer/CI regression.
 - profiles/isolation/ace3v-namespace.json: chỉ mục candidate đã đo; golden reference giữ nguyên.
+
+## Installer compatibility update — 2026-11-30
+
+Yêu cầu mới ghi đè quy tắc exact-uname trong skill **chỉ với installer thử nghiệm**.
+Chấp nhận shell pattern `6.1.118-android14-11-o-*`; giữ nguyên cổng exact UTS của
+Image và toàn bộ cổng ABI/protected/config. Nhận diện model PJF110 hoặc OP5958L1,
+hoặc codename `ro.product.device=OP5958L1`; giá trị không khớp bị từ chối.
+Samsung 5 properties, sai sublevel/Android/Oplus/KMI, 16K/64K và lỗi đọc định danh
+đều abort trước core. Suffix commit không phải bằng chứng tương thích ROM khác.
+
+Tái dùng Image Run46350342509, không build lại kernel. Đối chiếu ZIP cũ/mới:
+chỉ `anykernel.sh` đổi, 28 mục khác nguyên byte. ZIP cũ SHA256:
+`4424f87df5b2531b0631f20c19b034909fa39e484cef9c6dd9063217cc1b00cd`. ZIP mới đã chạy unzip/checksum và verify_build_profile thực tế,
+boot/runtime vẫn UNVERIFIED. Bằng chứng bổ sung:
+`/home/yuukari_ne/My-Project/custom-phone/kernel-build/artifacts/namespace-installer-update/`.

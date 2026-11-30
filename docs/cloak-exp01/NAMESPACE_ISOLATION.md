@@ -158,7 +158,11 @@ gh workflow run ci-validate.yml --ref exp/ace3v-tool-cloak-v1
 Input mới mặc định `false`; chỉ đường experiment gọi reusable workflow
 `build-ace3v-namespace.yml`. Không cần và không được đăng ký workflow bằng cách
 sửa main. Artifact chỉ được đóng gói khi CRC stock/WLAN/cellular đạt 0/0; ZIP mới
-thêm guard Samsung/KMI/4K, exact release và PJF110 trước khi source ak3-core.
+thêm guard Samsung/KMI/4K, tiền tố `6.1.118-android14-11-o-*` và định danh
+PJF110 / OP5958L1 trước khi source ak3-core. Suffix commit chạy hiện tại có thể
+khác hoặc đã spoof; đây chỉ là kiểm tra tương thích installer, không phải chứng
+minh ABI của kernel đang chạy. Image được đóng gói vẫn qua cổng UTS exact
+`6.1.118-android14-11-o-gac2e718ebee6`.
 Hai installer gốc và ZIP vàng không đổi. Gói kernel không cài bộ công cụ Android
 hay SELinux policy vào system_ext; những phần đó vẫn cần product integration.
 
