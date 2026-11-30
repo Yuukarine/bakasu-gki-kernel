@@ -94,6 +94,12 @@ class NamespaceKernel(unittest.TestCase):
             self.assertEqual('CORE_TOUCHED' in r.stdout,not overrides)
             self.assertEqual('FLASH' in r.stdout,not overrides)
 
+    def test_offline_evidence_cannot_claim_boot_or_inherit_runtime(self):
+        from verify_build_profile import evidence_gates
+        self.assertEqual(evidence_gates(profile(PROFILE))['boot_smoke'], 'UNVERIFIED')
+        self.assertEqual(evidence_gates(profile(BASE))['boot_smoke'], 'PASS')
+        self.assertTrue(all(value=='PASS' for key,value in evidence_gates(profile(PROFILE)).items() if key!='boot_smoke'))
+
     def test_workflow_real_olddefconfig_and_abi_before_packaging(self):
         data=yaml.safe_load((ROOT/'.github/workflows/build-ace3v-namespace.yml').read_text())
         steps=data['jobs']['build']['steps'];joined='\n'.join(s.get('run','') for s in steps)

@@ -11,6 +11,15 @@ from gki_profiles import ROOT, config_baseline_gate, profile, require, sha, run
 from verify_qemu_log import check as qemu_check
 
 
+def evidence_gates(p):
+    gates = {x: 'PASS' for x in ('toolchain_version', 'abi_kmi', 'kconfig', 'boot_smoke', 'ak3')}
+    if p.get('experiment', {}).get('kind') == 'transparent-namespaces':
+        # Offline Oplus qualification cannot certify a new phone/QEMU boot.
+        # Keep release_gate fail-closed rather than inheriting golden runtime.
+        gates['boot_smoke'] = 'UNVERIFIED'
+    return gates
+
+
 def verify(ns):
     p = profile(ns.profile)
     if p['route'] == 'aosp':
@@ -87,7 +96,9 @@ def verify(ns):
                 'missing actual SELinux verification log')
         require(not any('selinuxfs.c' in line and any(x in line.lower() for x in ('dropped', 'failed', 'reject'))
                         for line in log.splitlines()), 'dropped SELinux hunk')
-        smoke = 'Oplus: existing device runtime qualification is separately required for stable; QEMU not applicable'
+        smoke = ('UNVERIFIED: no device/QEMU boot executed for this namespace candidate'
+                 if p.get('experiment', {}).get('kind') == 'transparent-namespaces' else
+                 'Oplus: existing device runtime qualification is separately required for stable; QEMU not applicable')
     else:
         require(ns.qemu_log is not None, 'real QEMU boot log required')
         log = copy(ns.qemu_log, 'qemu.log').read_text()
@@ -119,11 +130,14 @@ def verify(ns):
             require(bool((z.getinfo(name).external_attr >> 16) & 0o111), 'AK3 non-executable entry: ' + name)
     report = dict(schema=1, profile=p['id'], route=p['route'], profile_sha256=sha(ns.profile),
                   source_commit=p['source']['commit'], repository_commit=run('git', '-C', ROOT, 'rev-parse', 'HEAD').strip(),
-                  gates={x: 'PASS' for x in ('toolchain_version', 'abi_kmi', 'kconfig', 'boot_smoke', 'ak3')},
+                  gates=evidence_gates(p),
                   boot_smoke_method=smoke, commands=records,
                   files={f.name: sha(f) for f in out.iterdir() if f.is_file() and f.name != 'report.json'})
     (out / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
-    print('BUILD PROFILE CHECK: PASS (all five gates; release channel requires separate policy evaluation)')
+    if p.get('experiment', {}).get('kind') == 'transparent-namespaces':
+        print('BUILD PROFILE CHECK: PASS (required offline gates; boot/runtime UNVERIFIED, no release promotion)')
+    else:
+        print('BUILD PROFILE CHECK: PASS (all five gates; release channel requires separate policy evaluation)')
 
 
 if __name__ == '__main__':

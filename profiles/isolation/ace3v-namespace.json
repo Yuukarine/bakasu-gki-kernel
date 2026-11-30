@@ -29,10 +29,25 @@
   "mounts": "recursive-private; fresh proc and read-only sysfs; no init_boot/vendor_boot changes",
   "capabilities": "payload bounding/inheritable/ambient/effective sets empty; no_new_privs=1",
   "selinux_policy": "policy/ace3v-namespace/ace3v_diag.cil",
-  "state": "BLOCKED_ON_GOLDEN_KERNEL",
+  "state": "GOLDEN_PID_NS_BLOCKED_EXPERIMENT_OFFLINE_VERIFIED",
   "blockers": [
-    "test-05 embedded IKCONFIG has CONFIG_PID_NS=n; do not change the golden kernel or assume a new CRC result",
+    "Golden test-05 retains PID_NS=n unchanged; separate candidate Run46350342509 enables PID_NS=y with measured stock/consumer CRC0/0",
     "Reserve UID/GID 59999 in product configuration and compile policy with full ColorOS platform/vendor policy and neverallow checks before deployment",
     "No Android runtime/AVC delivery evidence collected; no device commands executed"
-  ]
+  ],
+  "candidate": {
+    "kernel_profile": "profiles/oplus/ace3v-6.1.118-namespace-exp.yaml",
+    "build_run": 46350342509,
+    "build_repository_commit": "c96648ab081fba505f97fe51b474ce98575129a0",
+    "config_sha256": "9f16d0ac2dda4d78ba9537f72cfc058e89dbaae71095445068fa25287ef8fe9e",
+    "zip_sha256": "4424f87df5b2531b0631f20c19b034909fa39e484cef9c6dd9063217cc1b00cd",
+    "image_sha256": "245506406af94a10596219625dc1f08e7e7c946e659bd9eec855aee67001e203",
+    "config_delta": {
+      "CONFIG_PID_NS": [
+        "n",
+        "y"
+      ]
+    },
+    "status": "experimental-offline-verified; hardware and ColorOS product policy unverified"
+  }
 }

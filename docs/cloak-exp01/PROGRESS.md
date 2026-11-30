@@ -84,3 +84,26 @@
   default main. Main remains untouched. Added a default-false experiment routing
   input to the already-registered build-oneplus workflow, calling the isolated
   same-branch reusable workflow; ordinary golden jobs remain default/unchanged.
+
+- Real olddefconfig milestone PASS in Run46350342509: exact-delta precompile
+  gate and launcher --check-config passed with PID_NS=y; USER_NS=n and probes
+  unchanged. Native Image/modules compilation is still running; CRC not claimed.
+
+- Actual kernel build Run46350342509 DONE/PASS (21m22s); repository c96648a,
+  exact Android Clang17 r487747c/LLD17.0.2/pahole1.23. Stock15615/WLAN3081/
+  cellular2642 (46 modules) all missing0/CRC0; actual protected330/rfkill15/TIPC4
+  and SELinux manual5/5 passed. New ZIP staged only in local-builds/cloak-exp01.
+- Downloaded payload independently verified: ARM64/4K/exact UTS, embedded config
+  matches actual build config, delta only PID_NS n->y; both launcher/verifier
+  --check-config now exit0 on candidate and still reject golden PID_NS=n.
+- ZIP SHA256 4424f87df5b2531b0631f20c19b034909fa39e484cef9c6dd9063217cc1b00cd.
+- Local full gates PASS (Rust13/Python76/shell13 + all lints); source-CI46350270577
+  PASS. Final HEAD validation evidence accompanies final handoff and transaction.
+- Original generic Oplus report used boot_smoke label PASS with no new boot
+  method. Experimental verifier now explicitly records UNVERIFIED boot/runtime,
+  with negative regression, so no new hardware/ci-verified release promotion.
+- Config-copy transaction: BASELINE1/MODIFIED0/ROLLBACK1; restored SHA equals
+  golden, exact patch reconstruction PASS. All four existing role paths reopened.
+- NAMESPACE_KERNEL_OFFLINE_READY; COLOROS_PRODUCT_POLICY_AND_PHONE_RUNTIME_PENDING.
+  No release/tag/main merge/adb/fastboot. See NAMESPACE_KERNEL_REPORT.md and
+  NAMESPACE_ISOLATION.md for payload hashes, limitations and manual checks.

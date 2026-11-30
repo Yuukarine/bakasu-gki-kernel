@@ -206,7 +206,7 @@ jobs:
           cp "$RUNNER_TEMP/stock-Module.symvers" artifacts/stock-Module.symvers
           cp out/.config artifacts/kernel.config
           printf 'source_sha=%s\nkmi=%s\npage_size=%s\nstock_uname=%s\nresolver_source=%s\nresolver_sha256=%s\n' "$(git -C .tmp/kernel_src/kernel_platform/common rev-parse HEAD)" "$KMI" "$PAGE_SIZE" "$STOCK_UNAME" "$(grep '^resolver_source=' "$RUNNER_TEMP/symvers.env" | cut -d= -f2-)" "$(grep '^sha256=' "$RUNNER_TEMP/symvers.env" | cut -d= -f2-)" > artifacts/oneplus-provenance.txt
-      - name: Five-gate Ace3V profile evidence (no Stable self-promotion)
+      - name: Offline namespace experiment evidence (no runtime self-promotion)
         run: |
           set -euo pipefail
           python3 scripts/verify_build_profile.py --profile profiles/oplus/ace3v-6.1.118-namespace-exp.yaml \

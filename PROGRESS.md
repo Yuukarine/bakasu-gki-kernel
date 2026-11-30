@@ -662,3 +662,16 @@ hashes unchanged. Four-role copy/patch/rollback probe recorded and reopened.
 - Golden main/tag/feature refs and 67-file ledger retained; no protected source,
   profile, installer or bundle edits. First fixture prerequisite omission was
   corrected; no ABI/config/guard gate weakened. Build and CI results pending.
+- Local gates PASS after the prerequisite fixture correction: Rust13, Python75,
+  shell13, syntax/ShellCheck/actionlint/YAML. Validation46350270577 PASS on999e496.
+- Actual kernel run46350342509 dispatched through registered build-oneplus with
+  namespace_experiment=true; default golden build not run or modified by routing.
+
+- PID_NS kernel Build46350342509 PASS; sourcec96648a. Actual before/after olddef
+  delta onlyPID_NS n->y, USER_NS=n; 15615/3081/2642 ABI0/0, protected330,
+  rfkill15/TIPC4, SELinux5/5. ZIP 4424f87df5b2531b0631f20c19b034909fa39e484cef9c6dd9063217cc1b00cd.
+- Independent offline replay PASS; actual Image export recovery checked against
+  built table. Local Rust13/Python76/shell13 + lints PASS. Product/phone runtime
+  remains UNVERIFIED; experiment evidence no longer labels boot_smoke PASS.
+- Four native roles reused/archived: config BASELINE1/MODIFIED0/ROLLBACK1,
+  restored hash/patch reconstruction PASS. Protected67 refs/files preserved.
