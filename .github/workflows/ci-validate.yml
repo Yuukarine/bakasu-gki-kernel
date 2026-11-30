@@ -81,6 +81,11 @@ jobs:
           NDK_ROOT="$ndk" bash tools/ace3v-runtime-stack/build.sh
           python3 tools/ace3v-runtime-stack/package.py
           NDK_ROOT="$ndk" bash tools/ace3v-hwbp-pool/build.sh
+          make -C tools/ace3v-scopectl android NDK_ROOT="$ndk"
+          bin="$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          "$bin/llvm-readelf" -h artifacts/scope-exp01/android-arm64/ace3v-scopectl | grep -q 'Machine:.*AArch64'
+          ! "$bin/llvm-readelf" -l -d artifacts/scope-exp01/android-arm64/ace3v-scopectl | grep -Eq 'INTERP|NEEDED'
+          sha256sum artifacts/scope-exp01/android-arm64/ace3v-scopectl > artifacts/scope-exp01/android-arm64/SHA256SUMS.txt
       - name: Self-only HWBP kernel delivery check (host, not Android)
         run: |
           set -euo pipefail
@@ -99,6 +104,12 @@ jobs:
         with:
           name: ace3v-transparent-android-tools
           path: artifacts/namespace-tools/android-arm64/
+          if-no-files-found: error
+      - name: Upload ace3v-scopectl static Android ARM64 binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace3v-scopectl-android-arm64
+          path: artifacts/scope-exp01/android-arm64/
           if-no-files-found: error
       - name: Upload manual self-diagnostic bundle (not KernelSU or kernel release)
         uses: actions/upload-artifact@v4

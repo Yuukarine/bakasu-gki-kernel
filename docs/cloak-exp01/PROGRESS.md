@@ -231,6 +231,27 @@
   Full ColorOS policy enrollment + actual phone self-probe/audit delivery remain
   UNVERIFIED (no device command or false physical-slot claim). CHƯA RELEASE.
 
+## Device runtime measurement — 2026-11-30T07:01:52.144168+00:00
+- DONE: authorized PJF110 ADB measurement at unchanged HEAD 5a604964709be6b4e1c6b2bd09a671dac4b5afa9.
+- Both pinned binaries matched host/device SHA256; actual config PID_NS=y/4K,
+  config SHA256 9f16d0ac2dda4d78ba9537f72cfc058e89dbaae71095445068fa25287ef8fe9e.
+- Direct ADB is UID0/ksu, NOT shell. Explicit UID2000/shell-domain/CapEff0 probe
+  and root probe both admitted BRP6/WRP4 before ENOSPC28 (reservations, not
+  architectural slot count). memfd seals + negative write PASS.
+- Native --check-config unsupported exit1; native --check-release PASS; host
+  shell launcher against actual config/release PASS. Phone namespace smoke
+  BLOCKED: launcher domain/workspace not product-enrolled; no bypass attempted.
+- hidepid=invisible; paranoid=-1; SELinux Enforcing. UID2000 /proc/1/status
+  exit1 ENOENT; proc-net packet/tcp/udp exit0. App UID views/audit delivery and
+  real calls/data/Wi-Fi functionality remain UNVERIFIED, not inferred PASS.
+- Latest dmesg returned20323 lines, no matching panic/oops/BUG; no radio changes.
+- DONE: exact device temp directory removed and absence verified after both
+  collection rounds; preserved68/68 + refs + user's document/diff unchanged.
+- Replayed existing four roles: BASELINE1 / MODIFIED0 / ROLLBACK1, restored hash
+  equals pristine and patch reconstruction matches. No new build/CI/push/release.
+- Report: /home/yuukari_ne/My-Project/custom-phone/kernel-build/docs/cloak-exp01/DEVICE_RUNTIME_MEASUREMENTS.md
+DEVICE_RUNTIME_MEASUREMENT_COMPLETE_WITH_DOCUMENTED_BLOCKERS
+
 ## Transparent self-diagnostic runtime bundle (no kernel rebuild)
 - Scope: manual self snapshots + localhost USB forward only. No foreign PID/address
   API, covert control plane, concealment hooks, smaps rewrite or audit suppression.
@@ -252,3 +273,11 @@
 - Guide: docs/cloak-exp01/RUNTIME_STACK_GUIDE.md. Not a completed stealth/kernel
   cloak-exp02 implementation; those concealment requests were not implemented.
 TRANSPARENT_RUNTIME_LOCAL_GATES_PASS
+
+## CONFIG_ACE3V_SCOPE subsystem consistency & CLI — 2026-11-30
+- Loaded skills: `gemini-md-enforcer`, `bakasu-gki-kernel`, `bash-defensive-patterns`, `writing-plans`, `executing-plans`, `test-driven-development`, `systematic-debugging`, `verification-before-completion`, `ponytail`. (`graphify` / external `agent-skills` dirs not installed on disk; performed direct call-graph & lock-context inspection against pinned `65c30354` + SUSFS `f76b81f2`.)
+- Extended `security/ace3v_scope/ace3v_scope.h` and `security/ace3v_scope/ace3v_scope.c` with `ace3v_scope_is_restricted_caller()`, `ace3v_scope_task_hidden()`, `ace3v_scope_sock_hidden()`, `ace3v_scope_mm_scoped()`, and root-only `ace3v_scope_prctl()` (`0x41434533`: `ADD_PID`, `DEL_PID`, `ADD_UID`, `DEL_UID`, `ADD_PORT`, `DEL_PORT`, `ADD_TARGET_MM`, `DEL_TARGET_MM`, `GET_STATUS`, `RESET_ALL`). Zero core struct modifications; `profiles/oplus/ace3v-6.1.118-scope-exp.yaml` frozen.
+- Extended `scripts/integrate_ace3v_scope.py` with idempotent hooks across `kernel/sys.c`, `fs/proc/base.c`, `kernel/signal.c`, `kernel/sched/core.c`, `kernel/pid.c`, `net/packet/af_packet.c`, `net/packet/diag.c`, `net/ipv4/tcp_ipv4.c`, `net/ipv6/tcp_ipv6.c`, `net/ipv4/udp.c`, `net/ipv6/udp.c`, `net/ipv4/inet_diag.c`, and `fs/proc/task_mmu.c` (`[uprobes]` omission + `smap_gather_stats` `private_dirty`/`anonymous` normalization conserving `Rss`). Verified all 21 overlay targets against pinned OnePlus `65c30354` source (`CLEAN_SOURCE_ANCHORS_PASS 21`).
+- Implemented `tools/ace3v-scopectl/{ace3v-scopectl.c,Makefile}` and TDD host mock suite `tests/test_ace3v_scopectl.{py,sh}` (3/3 PASS, host `-Werror` build PASS). Updated `tests/test_ace3v_scope.py` (5/5 PASS) and `.github/workflows/ci-validate.yml` for static ARM64 Android build.
+- Local gates: Rust fmt/clippy/13 tests/release PASS; `test_ace3v_scope.sh` 5/5 PASS; `test_ace3v_scopectl.sh` 3/3 PASS; all non-`secilc` shell suites PASS (`secilc` absent locally, runs in CI).
+- CI validation & OnePlus OGKI `scope_registry=true` build pending push.
