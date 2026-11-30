@@ -126,4 +126,6 @@
   stock15615/WLAN3081/cellular2642 ABI0/0, protected330, SELinux5/5, rfkill15/TIPC4.
   Runtime/phone boot UNVERIFIED; no release promotion. Full local/CI running.
 
-- Installer update local gates PASS: Rust13/Python77/shell13, fmt/clippy/test --locked, ShellCheck/actionlint/YAML, namespace real smoke and all fixtures; generated installer syntax/ShellCheck also PASS. Protected67 files/refs rechecked unchanged. CI validation pending.
+- Installer update local gates PASS: Rust13/Python77/shell13, fmt/clippy/test --locked, ShellCheck/actionlint/YAML, namespace real smoke and all fixtures; generated installer syntax PASS; ShellCheck PASS with SC2034 excluded for five native AK3 variables consumed by sourced core (same warnings on baseline). Protected67 files/refs rechecked unchanged. CI validation pending.
+
+- Installer qualification DONE: [Run46355123032](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46355123032) PASS on `d05fae6ee3e595de41f828bfd17eb666eee87880`; all validation steps including real sudo namespace smoke PASS. No kernel rebuild: exact Run46350342509 Image retained. Installer-only KMI compatibility update complete; phone runtime remains UNVERIFIED; CHƯA RELEASE.

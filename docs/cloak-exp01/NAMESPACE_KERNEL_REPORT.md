@@ -35,7 +35,7 @@ Source kernel `65c3035422d899d95bfde4e30dc426712ffe52f2` và toàn bộ toolchai
 | ZIP | unzip -tq PASS, hash PASS, pinned AK3 framework |
 | Installer | Samsung 5 properties, KMI, 16K/64K, sai thiết bị/sai tiền tố KMI đều abort trước core; suffix stock/custom/spoof + PJF110/OP5958L1 + 4K PASS |
 | Local gates | Rust13, Python77, shell13, fmt/clippy/test --locked/ShellCheck/actionlint/YAML/syntax/diff PASS |
-| CI validation trước build | Run46353335347 PASS trên4c5a3cf (full final source checks); final docs-HEAD validation ghi trong bàn giao/ledger |
+| CI installer update | [Run46355123032](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46355123032) PASS trên d05fae6 (Rust13/Python77/shell13 + lint + real sudo namespace smoke); final docs-HEAD validation ghi trong bàn giao/ledger |
 
 Offline verification được chạy lại trên Image/ZIP tải về từ run, không chỉ tin
 nhãn workflow. Chỉ semantic delta PID_NS được chấp nhận; negative fixtures vẫn
@@ -103,3 +103,8 @@ chỉ `anykernel.sh` đổi, 28 mục khác nguyên byte. ZIP cũ SHA256:
 `4424f87df5b2531b0631f20c19b034909fa39e484cef9c6dd9063217cc1b00cd`. ZIP mới đã chạy unzip/checksum và verify_build_profile thực tế,
 boot/runtime vẫn UNVERIFIED. Bằng chứng bổ sung:
 `/home/yuukari_ne/My-Project/custom-phone/kernel-build/artifacts/namespace-installer-update/`.
+
+Kết quả local update: Rust13/Python77/shell13 và toàn bộ local gates PASS.
+Generated installer ShellCheck dùng `-e SC2034` cho 5 biến cấu hình native AK3
+được core sử dụng; baseline cũ có cùng 5 cảnh báo. Toàn bộ lint source trong
+local/CI gates chạy nguyên lệnh, không nới gate.
