@@ -101,8 +101,10 @@ class Scope(unittest.TestCase):
             with self.assertRaises(ValueError): check(p, baseline, candidate)
 
     def test_dedicated_workflow_reuses_real_abi_and_cannot_release(self):
-        w = yaml.safe_load((ROOT / '.github/workflows/build-ace3v-scope.yml').read_text())
-        self.assertEqual(w['jobs']['scope-experiment']['with'], {'scope_registry': True})
+        w = yaml.safe_load((ROOT / '.github/workflows/build-oneplus.yml').read_text())
+        self.assertEqual(w['jobs']['namespace-experiment']['with']['scope_registry'], '${{ inputs.scope_registry }}')
+        self.assertIn('!inputs.scope_registry', w['jobs']['build']['if'])
+        self.assertIn('inputs.scope_registry', w['jobs']['namespace-experiment']['if'])
         s = (ROOT / '.github/workflows/build-ace3v-namespace.yml').read_text()
         for token in ('--baseline-protected', 'scripts/build_oneplus.sh', 'scripts/verify_abi_crc.sh', 'scripts/verify_wifi_abi.sh --kernel Module.symvers', 'scripts/verify_radio_abi.sh --kernel Module.symvers', 'scope-compile-command.txt', 'scripts/verify_build_profile.py'):
             self.assertIn(token, s)

@@ -49,8 +49,8 @@ future caller needs separate concurrency/lockdep/KASAN/runtime qualification.
 
 ## Build/gate route (feature branch only, not a release)
 
-`build-ace3v-scope.yml` dispatches the existing pinned OnePlus build with a
-scope-only selector; it cannot combine scope with exp02. Source overlay,
+`build-oneplus.yml` with `scope_registry=true` dispatches the existing pinned
+experimental OnePlus build (the golden job is skipped); it cannot combine scope with exp02. Source overlay,
 olddefconfig/exact delta, scoped -Werror object provenance, exact Image UTS,
 15615 stock CRCs, WLAN3081/16 modules, cellular2642/46 modules, protected330,
 SELinux manual5/5 and guarded AK3 validation remain mandatory and ordered before

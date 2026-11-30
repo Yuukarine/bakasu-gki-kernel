@@ -2,6 +2,7 @@ name: build-oneplus
 on:
   workflow_dispatch:
     inputs:
+      scope_registry: {description: Build internal scope registry on the unchanged cloak-exp01 config, required: false, default: false, type: boolean}
       namespace_exp02: {description: Add standard IPC and pids-controller config in experimental build only, required: false, default: false, type: boolean}
       namespace_experiment: {description: Run isolated Ace3V PID namespace experiment instead of golden build, required: false, default: false, type: boolean}
       source_repo: {description: OnePlusOSS kernel source URL, required: false, default: https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm7675.git, type: string}
@@ -18,7 +19,7 @@ on:
 permissions: {contents: read}
 jobs:
   build:
-    if: ${{ !inputs.namespace_experiment }}
+    if: ${{ !inputs.namespace_experiment && !inputs.scope_registry }}
     strategy:
       fail-fast: false
       matrix:
@@ -300,8 +301,9 @@ jobs:
           path: artifacts/*
           if-no-files-found: error
   namespace-experiment:
-    if: ${{ inputs.namespace_experiment }}
+    if: ${{ inputs.namespace_experiment || inputs.scope_registry }}
     permissions: {contents: read, actions: read}
     uses: ./.github/workflows/build-ace3v-namespace.yml
     with:
       exp02: ${{ inputs.namespace_exp02 }}
+      scope_registry: ${{ inputs.scope_registry }}
