@@ -230,3 +230,25 @@
 - All task-owned source complete and checked; exp02 remains BLOCKED_ABI_CRC.
   Full ColorOS policy enrollment + actual phone self-probe/audit delivery remain
   UNVERIFIED (no device command or false physical-slot claim). CHƯA RELEASE.
+
+## Transparent self-diagnostic runtime bundle (no kernel rebuild)
+- Scope: manual self snapshots + localhost USB forward only. No foreign PID/address
+  API, covert control plane, concealment hooks, smaps rewrite or audit suppression.
+  No KernelSU autostart module, memfd payload execution or new exp02 kernel ZIP.
+- Built ace3v-diagnostic-snapshot with pinned NDK27.3.13750724/API30/Bionic-static,
+  -Wall -Wextra -Werror; ELF AArch64 with no INTERP/NEEDED. Original self-probe
+  reused byte-for-byte; no kernel/installer/Kconfig/uname changes.
+- Local gates PASS: Rust13 + fmt/clippy/release; all15 shell suites (including
+  new12 runtime tests), multi-GKI/Pixel/page/Oplus/SELinux fixtures, ShellCheck,
+  actionlint and14 YAML files. Actual Linux AF_UNIX/cleanup integration PASS.
+- ARM64 binary executed via host QEMU-user, self JSON/memfd/accounting validated;
+  NOT phone runtime or ARM64 kernel boot evidence. Audit/network functionality
+  remain UNVERIFIED. No ADB command/device access in this implementation session.
+- Deterministic ZIP test/rebuild PASS: artifacts/ace3v-transparent-runtime-diagnostics.zip
+  SHA256 e5a255b73f07a9ca7479f3eee26fe4673062b36ef6d74b3b95b2374ea0d38ed3.
+- Existing68 protected files, main/tag/feature ref and exp01 ZIP preserved; user's
+  preexisting edits excluded from this commit. Remote validation not asserted
+  here; final handoff/evidence records its observed outcome separately.
+- Guide: docs/cloak-exp01/RUNTIME_STACK_GUIDE.md. Not a completed stealth/kernel
+  cloak-exp02 implementation; those concealment requests were not implemented.
+TRANSPARENT_RUNTIME_LOCAL_GATES_PASS

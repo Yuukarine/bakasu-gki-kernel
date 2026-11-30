@@ -39,6 +39,8 @@ jobs:
           find anykernel -name '*.sh' -print0 | xargs -0 -n1 sh -n
           find scripts -name '*.sh' -print0 | xargs -0 shellcheck -s bash
           find anykernel -name '*.sh' -print0 | xargs -0 shellcheck -s sh
+          find tools/ace3v-runtime-stack -name '*.sh' -print0 | xargs -0 -n1 bash -n
+          find tools/ace3v-runtime-stack -name '*.sh' -print0 | xargs -0 shellcheck -s bash
       - name: YAML syntax
         run: |
           set -euo pipefail
@@ -74,9 +76,20 @@ jobs:
             python3 -c "from pathlib import Path; Path('.tmp/ndk-r27d.zip').unlink()"
           fi
           NDK_ROOT="$ndk" bash scripts/build_ace3v_android_tools.sh
+          NDK_ROOT="$ndk" bash tools/ace3v-runtime-stack/build.sh
+          python3 tools/ace3v-runtime-stack/package.py
       - name: Upload static Android diagnostics (not a release)
         uses: actions/upload-artifact@v4
         with:
           name: ace3v-transparent-android-tools
           path: artifacts/namespace-tools/android-arm64/
+          if-no-files-found: error
+      - name: Upload manual self-diagnostic bundle (not KernelSU or kernel release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace3v-manual-self-diagnostics
+          path: |
+            artifacts/ace3v-transparent-runtime-diagnostics.zip
+            artifacts/ace3v-transparent-runtime-diagnostics.zip.sha256
+            artifacts/runtime-stack/android-arm64/
           if-no-files-found: error
