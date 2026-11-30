@@ -68,3 +68,10 @@ could not traverse the runner-owned workspace. Test now drops sudo to checkout
 UID/GID with no supplementary groups and asserts UID; still requires all namespace,
 capability and RSS checks. No workspace permission broadening or smoke skip.
 Local full gates re-run PASS after correction; CI retry pending.
+
+## Successful validation
+
+[Run 46349243251](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46349243251) **PASS**, commit `9cfbbe6714298eca83de5db307a9586a08351c23`.
+All steps, including actual sudo namespace smoke and CIL negative controls, passed.
+Raw workflow log and JSON are under the same local evidence directory.
+This certifies host/CI checks, not Android deployment or runtime audit delivery.

@@ -653,3 +653,5 @@ hashes unchanged. Four-role copy/patch/rollback probe recorded and reopened.
 - CI 46349036038 recorded FAIL: sudo smoke with capless UID0 hit owner-only
   runner workspace EACCES. Corrected to explicit checkout owner UID/GID after
   sudo, with groups/capabilities dropped and actual UID assertion; gate unchanged.
+
+- Namespace CI validation46349243251 PASS on 9cfbbe6714298eca83de5db307a9586a08351c23; actual sudo namespace smoke included. Userspace implementation verified on host/CI; Android deployment still BLOCKED by PID_NS=n and product/runtime prerequisites.

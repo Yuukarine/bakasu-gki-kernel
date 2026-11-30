@@ -53,3 +53,10 @@
   (EACCES opening namespace_smoke.py). Fixed test identity to drop sudo back to
   checkout UID/GID with clear-groups, still zero capabilities and NNP=1; assert
   the actual payload UID. No chmod/chown, capability retention or skipped smoke.
+
+- CI qualification DONE: [Run 46349243251](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46349243251) PASS on `9cfbbe6714298eca83de5db307a9586a08351c23`.
+  All validation steps passed, including real sudo PID/network/mount smoke, CIL
+  compiler positive/negative controls, all 13 shell suites and Rust/lint gates.
+  Earlier failure 46349036038 retained in evidence; no gate bypass.
+- Approved userspace work complete; device deployment remains explicitly BLOCKED
+  by PID_NS=n and pending ColorOS product integration/runtime audit proof.
