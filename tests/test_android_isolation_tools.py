@@ -139,7 +139,9 @@ class NativeTools(unittest.TestCase):
                      '(allow ace3v_diag self (tcp_socket (create)))',
                      '(allow ace3v_self_probe self (perf_event (kernel)))',
                      '(allow ace3v_self_probe self (capability (sys_ptrace)))',
-                     '(allow ace3v_self_probe init (process (ptrace)))']:
+                     '(allow ace3v_self_probe init (process (ptrace)))',
+                     '(allow ace3v_self_probe init (perf_event (open)))',
+                     '(allow ace3v_self_probe self (capability2 (perfmon)))']:
             bad = self.d/'bad.cil'; bad.write_text(rule+'\n')
             r = self.run_cmd(*args,str(bad)); self.assertNotEqual(r.returncode, 0, rule)
             self.assertIn('neverallow',r.stderr.lower())

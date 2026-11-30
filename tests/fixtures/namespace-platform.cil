@@ -2,6 +2,7 @@
 ; This proves CIL parsing/neverallow behavior, not product enrollment/compatibility.
 (class perf_event (open cpu kernel tracepoint read write))
 (class fd (use))
+(class capability2 (perfmon bpf))
 (class tcp_socket (create connect listen accept))
 (class udp_socket (create connect))
 (class packet_socket (create))
@@ -14,7 +15,7 @@
 (class filesystem (mount unmount))
 (class security (check_context setenforce load_policy))
 (class chr_file (read write open getattr ioctl))
-(classorder (perf_event fd tcp_socket udp_socket packet_socket process process2 capability file dir lnk_file filesystem security chr_file))
+(classorder (capability2 perf_event fd tcp_socket udp_socket packet_socket process process2 capability file dir lnk_file filesystem security chr_file))
 (sid kernel)
 (sidorder (kernel))
 (handleunknown deny)

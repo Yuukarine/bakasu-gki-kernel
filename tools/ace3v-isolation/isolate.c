@@ -60,10 +60,12 @@ static int equals_file(const char *path, const char *value) {
 }
 static int cfg_enabled(const char *name) {
     gzFile f = gzopen("/proc/config.gz", "rb"); if (!f) die("IKCONFIG unavailable");
-    char b[512], want[128]; int count = 0, yes = 0;
+    char b[512], want[128], off[128]; int count = 0, yes = 0;
     require(snprintf(want, sizeof(want), "CONFIG_%s=", name) > 0, "config key");
+    require(snprintf(off, sizeof(off), "# CONFIG_%s is not set\n", name) > 0, "disabled config key");
     while (gzgets(f, b, sizeof(b))) {
         if (strncmp(b, want, strlen(want)) == 0) { ++count; yes = strcmp(b + strlen(want), "y\n") == 0; }
+        else if (strcmp(b, off) == 0) { ++count; yes = 0; }
     }
     int e = Z_OK; (void)gzerror(f, &e); require(e == Z_OK || e == Z_STREAM_END, "config gzip read");
     require(gzclose(f) == Z_OK, "config gzip close"); require(count <= 1, "duplicate config"); return count == 1 && yes;
@@ -134,7 +136,7 @@ int main(int argc, char **argv) {
         __system_property_get("ro.product.model", model); __system_property_get("ro.product.device", device);
         require(strcmp(model, "PJF110") == 0 || strcmp(model, "OP5958L1") == 0 || strcmp(device, "OP5958L1") == 0, "PJF110 / OP5958L1 required");
 #endif
-        const char *required[] = {"NAMESPACES", "PID_NS", "NET_NS", "UTS_NS", "CGROUPS", "AUDIT", "SECURITY_SELINUX"};
+        const char *required[] = {"NAMESPACES", "PID_NS", "NET_NS", "UTS_NS", "CGROUPS", "PROC_FS", "SYSFS", "AUDIT", "SECURITY_SELINUX"};
         for (unsigned j = 0; j < sizeof(required)/sizeof(*required); ++j) require(cfg_enabled(required[j]), required[j]);
         ipc = cfg_enabled("IPC_NS"); no_active_uid();
         if (self) require(strcmp(argv[i], "/system_ext/bin/ace3v-ns/ace3v-env-probe") == 0, "self-probe executable fixed");

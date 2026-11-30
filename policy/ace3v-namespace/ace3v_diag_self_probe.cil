@@ -34,3 +34,9 @@
 (typeattributeset file_type (ace3v_self_probe_data))
 (allow ace3v_self_probe ace3v_self_probe_data (file (create open read write getattr map setattr)))
 (allow ace3v_self_probe tmpfs (dir (search getattr)))
+
+; Event access must stay self-only even if a later fragment grants another domain.
+(typeattribute ace3v_not_self_probe)
+(typeattributeset ace3v_not_self_probe (and (domain) (not (ace3v_self_probe))))
+(neverallow ace3v_self_probe ace3v_not_self_probe (perf_event (open read write cpu kernel tracepoint)))
+(neverallow ace3v_self_probe self (capability2 (perfmon bpf)))
