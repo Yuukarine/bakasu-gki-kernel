@@ -1,0 +1,3 @@
+/system_ext/bin/ace3v-ns/launch          u:object_r:ace3v_diag_launcher_exec:s0
+/system_ext/bin/ace3v-ns/(tini|probe)    u:object_r:ace3v_diag_exec:s0
+/system_ext/bin/ace3v-ns/(busybox|unshare|setpriv|runcon|mount|close-fds) u:object_r:ace3v_diag_tools_exec:s0

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "ace3v-namespace-exp01",
+  "kind": "userspace-isolation",
+  "kernel_profile": "profiles/oplus/ace3v-6.1.118.yaml",
+  "kernel_profile_sha256": "495f4c8f56dfd2359bedf6f4c004f5aae9ddf7a60f8affd6d5b0f21d3ec6e7cf",
+  "release": "6.1.118-android14-11-o-gac2e718ebee6",
+  "kernel_zip_sha256": "77c823cffaec54f47da3a18240ac2c7a2fc2376660122d204bf53679da62f0ef",
+  "kernel_changes": false,
+  "required_config": {
+    "CONFIG_NAMESPACES": "y",
+    "CONFIG_PID_NS": "y",
+    "CONFIG_NET_NS": "y",
+    "CONFIG_PROC_FS": "y",
+    "CONFIG_SYSFS": "y",
+    "CONFIG_AUDIT": "y",
+    "CONFIG_SECURITY_SELINUX": "y"
+  },
+  "namespaces": [
+    "pid",
+    "net",
+    "mnt"
+  ],
+  "launcher_context": "u:r:ace3v_diag_launcher:s0",
+  "payload_context": "u:r:ace3v_diag:s0",
+  "payload_uid": 59999,
+  "payload_gid": 59999,
+  "network": "empty-new-netns; loopback-only, no veth or host routes",
+  "mounts": "recursive-private; fresh proc and read-only sysfs; no init_boot/vendor_boot changes",
+  "capabilities": "payload bounding/inheritable/ambient/effective sets empty; no_new_privs=1",
+  "selinux_policy": "policy/ace3v-namespace/ace3v_diag.cil",
+  "state": "BLOCKED_ON_GOLDEN_KERNEL",
+  "blockers": [
+    "test-05 embedded IKCONFIG has CONFIG_PID_NS=n; do not change the golden kernel or assume a new CRC result",
+    "Reserve UID/GID 59999 in product configuration and compile policy with full ColorOS platform/vendor policy and neverallow checks before deployment",
+    "No Android runtime/AVC delivery evidence collected; no device commands executed"
+  ]
+}

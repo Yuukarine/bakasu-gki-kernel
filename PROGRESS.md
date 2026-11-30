@@ -635,3 +635,17 @@ hashes unchanged. Four-role copy/patch/rollback probe recorded and reopened.
 - Final local gates:13Rust/34multi-GKI/12shell suites,fmt/clippy-Dwarnings/ShellCheck/actionlint/YAML/syntax/diff PASS. Ace full offline recheck ACE_REGRESSION_PASS:15615stock+3081WLAN+2642consumer/46,protected330,SELinux5/5,rfkill15/TIPC4. main/tag and64 preserved hashes PASS locally+remote.
 - Updated FINAL_RELEASE_REPORT.md and QUALIFICATION_RESULTS.json. Native roles extended on the same4 absolute paths: baseline3e952c9; BASELINE1/MODIFIED0/ROLLBACK1 against identical passive+actual-UAPI inputs; restored hash/mode equality required. Bounded task scratch cleanup and final feature-docs CI evidence recorded in ignored checkpoint/verification ledger after execution.
 - RUNTIME_UNLOCK_COMPLETE:5AOSP_CI_VERIFIED;6.18_BLOCKED_UNCHANGED;ACE_STABLE_PRESERVED.
+
+
+## Transparent Ace 3V namespace isolation — 2026-11-30
+- Separate userspace-only profile, fail-closed launcher, standard SELinux product
+  fragment, close-fds helper and read-only namespace/smaps verifier implemented.
+- Rust13 + Python69 + shell13 suites and all CI-equivalent lint gates LOCAL PASS;
+  real host namespaces and CIL positive/negative compiler tests PASS. CI pending.
+- Golden test05 rechecked: 15615/3081/2642 ABI 0/0; protected baseline replay
+  330/rfkill15/TIPC4; manual SELinux5/5 fixtures + historical evidence preserved.
+- Deployment BLOCKED: embedded PID_NS=n, full product policy/UID/tool enrollment
+  and Android AVC/runtime unverified. No kernel/config changes or Android ELF
+  execution claims. Original main/tag/feature refs and 67 file hashes unchanged.
+- Verification logs: artifacts/namespace-isolation; four native transaction roles
+  reused in artifacts/lane1-transaction; baseline0/modified1/rollback0 observed.

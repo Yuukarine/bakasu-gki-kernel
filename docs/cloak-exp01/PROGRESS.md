@@ -9,3 +9,41 @@
 - Safe audit-only branch validation: ci-validate Run 46282864891 PASS on 12402dcab99a8fef140d0fe1109ad6c333f3a74c. No kernel build or cloaking artifact exists.
 
 - 2026-11-30: Requested `cloak-exp01` implementation contains process/path/socket/tracing/audit concealment and anti-detection hooks. No cloaking kernel, hidden UAPI, `cloakctl`, or build artifact was added. Existing Ace 3V and staging artifacts remain untouched. Safe next step is read-only audit instrumentation only.
+
+## 2026-11-30 — Transparent userspace isolation (new approved direction)
+
+- Scope: only PID/network/mount namespaces and normal SELinux exec transitions.
+  No custom kernel hooks/UAPI, altered smaps, audit suppression, or new kernel ZIP.
+- Step 1 DONE (artifacts): separate userspace profile
+  `profiles/isolation/ace3v-namespace.json`, original profile SHA pinned, product
+  CIL/file_contexts/disabled init service. Original kernel config/source unchanged.
+- Step 2 DONE (host implementation/tests): fail-closed launcher, close-range FD
+  helper, capability/group/UID drop, read-only inside/host verifier. Real Linux
+  namespace smoke PASS, including host TCP socket isolation and unchanged host
+  namespace IDs. CIL fixture compile + malicious capability neverallow rejection
+  PASS. This does NOT certify complete ColorOS policy or Android binaries.
+- Step 3 LOCAL PASS: Rust fmt/clippy -D warnings/13 tests/release build;
+  13 shell suites, 69 Python tests (39+12+2+6+10), ShellCheck, actionlint,
+  YAML, shell syntax, helper -Werror builds, git diff --check. CI pending dispatch.
+- Golden recheck PASS: ZIP SHA256 unchanged; actual Image ARM64/4K/exact release,
+  Clang/LLD 17.0.2 + pahole 1.23 config, Kconfig, stock 15615/WLAN 3081/cellular
+  2642 imports across 46 consumer modules, missing=0/CRC drift=0. Actual Image
+  exports cross-checked against build table. Protected replay with pristine
+  baseline PASS: rfkill 15, TIPC 4, protected 330, output identical to historical
+  accepted file. SELinux manual 5/5 revalidated by fixtures + historical build
+  evidence, not new phone execution. 67 selected file hashes and 3 refs unchanged.
+- Deployment BLOCKED: test-05 embedded config explicitly has PID_NS=n. Both
+  launcher/config verifier refuse this kernel. No automatic Kconfig enablement.
+  Separate PID_NS-enabled kernel build/ABI measurement, reserved product UID,
+  full ColorOS policy+neverallows/tool integration and phone runtime/AVC delivery
+  remain prerequisites. Audit delivery UNVERIFIED; no adb/fastboot executed.
+- Historical offline verifier first stopped at its obsolete local-builds/INDEX.md
+  snapshot after passing ABI; preserved that failure log. Replayed the same
+  verifier on a copy with this session's 67-file preservation ledger: exit 0.
+- Transaction roles extended at the existing artifacts/lane1-transaction paths;
+  former roles archived beneath history/. Same golden-config input: BASELINE
+  exit 0 (legacy audit scan, no config gate); MODIFIED exit 1 with
+  `ISOLATION_VERIFY_FAIL: CONFIG_PID_NS=y required`; ROLLBACK exit 0 (restored
+  audit scan). Pristine restored hash and diff reconstruction both verified.
+- Status: USERSPACE_IMPLEMENTED_LOCAL_PASS / ANDROID_DEPLOYMENT_BLOCKED_PID_NS.
+  No CLOAK_EXP01_BUILD_READY claim, no tag/release/main merge.

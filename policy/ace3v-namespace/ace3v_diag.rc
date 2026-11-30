@@ -1,0 +1,9 @@
+# Integrate into the product image only after UID reservation + full policy checks.
+# No class_start/boot trigger. The owner explicitly starts/stops this disabled service.
+service ace3v_diag /system_ext/bin/ace3v-ns/launch --run /system_ext/bin/ace3v-ns/probe --inside
+    class late_start
+    user root
+    group root
+    capabilities SYS_ADMIN SETUID SETGID SETPCAP KILL
+    disabled
+    oneshot
