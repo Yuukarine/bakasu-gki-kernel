@@ -168,6 +168,16 @@
       ]
     },
     "package_name": "ace3v-ak3-cloak-exp02",
-    "hardware_runtime": "UNVERIFIED; no inherited test-05 proof"
+    "hardware_runtime": "UNVERIFIED; no inherited test-05 proof",
+    "qualification": {
+      "status": "BLOCKED_ABI_CRC",
+      "run": 46364564946,
+      "reference_symbols": 15615,
+      "missing": 0,
+      "changed_crc": 10181,
+      "wlan_changed_crc": 1065,
+      "cellular_changed_crc": 1075,
+      "package": "NOT_CREATED; ABI gate failed"
+    }
   }
 }

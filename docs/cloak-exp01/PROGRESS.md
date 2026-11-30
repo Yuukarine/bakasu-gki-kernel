@@ -211,3 +211,22 @@
   binaries reproduce local bytes (launcher87d3eeb6..., probe2183cb60...).
   Updated userspace deployment manifest/config preflight to require UTS_NS and
   CGROUPS too, matching native behavior; IPC remains explicitly optional on exp01.
+- exp02 Run46364564946 FINISHED: compilation and exact ARM64 Image/UTS gate PASS;
+  full-stock ABI FAIL exit2: reference15615, missing0, changed_crc10181, added32.
+  Independent downloaded Module.symvers replay reproduces failure. WLAN3081/16
+  modules changed_crc1065; cellular2642/46 modules changed_crc1075; missing0.
+  No AK3 exp02/package promotion. Original exp01/test05 still recheck0/0.
+- Pinned source explains structural risk: sched.h:1105-1108 adds existing SysV
+  members when SYSVIPC is enabled; cgroup_subsys.h:56-58 adds pids to the enum;
+  cgroup-defs.h:218/258/447/464 uses CGROUP_SUBSYS_COUNT in struct arrays.
+  No core source/CRC table edits or gate bypass attempted. Per-option CRC effects
+  were not separately measured; do not attribute all10181 to a single flag.
+- Failure upload omitted hidden out/.config under artifact defaults. Reconstructed
+  PREBUILD config from the uploaded exact diff + pinned golden config; hash
+  503ae115... matches CI config-gate log. This is not an independently captured
+  postbuild config. Future failure upload now copies it to a visible filename.
+- CI46367269665 PASS on73a581e, including aligned UTS/cgroup config negatives,
+  native namespace/FD/tmpfs controls, both CIL policies and static Android builds.
+- All task-owned source complete and checked; exp02 remains BLOCKED_ABI_CRC.
+  Full ColorOS policy enrollment + actual phone self-probe/audit delivery remain
+  UNVERIFIED (no device command or false physical-slot claim). CHƯA RELEASE.

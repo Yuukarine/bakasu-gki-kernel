@@ -233,6 +233,11 @@ jobs:
           name: ace3v-namespace-experiment
           path: artifacts/*
           if-no-files-found: error
+      - name: Preserve visible postbuild config for failure diagnostics
+        if: ${{ failure() }}
+        run: |
+          mkdir -p artifacts
+          if [[ -f out/.config ]]; then cp out/.config artifacts/failed-kernel.config; fi
       - name: Upload namespace failure diagnostics
         if: ${{ failure() }}
         uses: actions/upload-artifact@v4
@@ -242,6 +247,7 @@ jobs:
             out/.config
             artifacts/*.log
             artifacts/namespace-kconfig.diff
+            artifacts/failed-kernel.config
             out/Module.symvers
             Module.symvers
           if-no-files-found: warn
