@@ -697,3 +697,28 @@ hashes unchanged. Four-role copy/patch/rollback probe recorded and reopened.
 - Installer update local gates PASS: Rust13/Python77/shell13, fmt/clippy/test --locked, ShellCheck/actionlint/YAML, namespace real smoke and all fixtures; generated installer syntax PASS; ShellCheck PASS with SC2034 excluded for five native AK3 variables consumed by sourced core (same warnings on baseline). Protected67 files/refs rechecked unchanged. CI validation pending.
 
 - Installer qualification DONE: [Run46355123032](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46355123032) PASS on `d05fae6ee3e595de41f828bfd17eb666eee87880`; all validation steps including real sudo namespace smoke PASS. No kernel rebuild: exact Run46350342509 Image retained. Installer-only KMI compatibility update complete; phone runtime remains UNVERIFIED; CHƯA RELEASE.
+
+## Deep research — transparent observability / namespace containment (2026-11-30)
+- Base b5dc6d191bebc4603fc9d76f8192baeafa9a7516; docs-only on exp/ace3v-tool-cloak-v1.
+- Wrote DEEP_RESEARCH_STEALTH_ARCHITECTURE.md with pinned OnePlus/AOSP/API
+  evidence, comparisons for all four tools, three rollout groups and explicit
+  boundaries: no stealth/key-extraction workflow, no smaps/audit manipulation.
+- Loaded bakasu-gki-kernel, find-skills, deep-research, pi-web-search and
+  verification-before-completion instructions. autoskills/findskills commands
+  absent (exit127); Gemini backend lacks key and Pi search tools not exposed.
+  Used direct primary-source fetches/GitHub API instead. Google redirects and
+  DuckDuckGo captcha recorded, not counted as successful search results.
+- Telegram MCP read-only: 14 requested keyword searches in Nord4/Ace3V group,
+  four additional policy/lifecycle searches, Saved Messages PJF110 query.
+  Relevant message IDs cited with minimal excerpts; raw personal data not committed.
+- Key limits: ancestors see child PID namespaces; netns does not capture host
+  traffic; memfd is observable; HWBP resource counts and ColorOS policy remain
+  unmeasured. Existing sandbox intentionally denies ptrace/NET_RAW/NET_ADMIN.
+- Boot stability reported by user in attachment, not independently observed;
+  no new phone/radio/AVC proof, kernel build or CI claim in this research session.
+- Fresh checks PASS: namespace/isolation suite (10+8 Python tests plus real host
+  namespace smoke/CIL controls), report integrity/source provenance, protected68
+  hashes and main/tag/feature refs. Existing four role files reopened; same mock
+  installer BASELINE exit1 / MODIFIED exit0 / ROLLBACK exit1; restored hash matches.
+- No code/profile/policy/installer/kernel ZIP edits; no push, release, new tag,
+  main merge or device commands. Research evidence in artifacts/cloak-deep-research/.
