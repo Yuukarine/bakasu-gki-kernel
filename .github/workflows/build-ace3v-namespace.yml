@@ -1,0 +1,241 @@
+name: build-ace3v-namespace
+on:
+  workflow_dispatch:
+permissions: {contents: read, actions: read}
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {device: ace3v, soc: SM7675, kmi: android14-6.1, stock_uname: 6.1.118-android14-11-o-gac2e718ebee6, source_ref: 65c3035422d899d95bfde4e30dc426712ffe52f2, modules_ref: ce7f91fa81af835ce1b70abbd8aca4b876c924a3, page_size: 4096, hmbird: false}
+    runs-on: ubuntu-24.04
+    env:
+      KMI: ${{ matrix.kmi }}
+      STOCK_UNAME: ${{ matrix.stock_uname }}
+      PAGE_SIZE: ${{ matrix.page_size }}
+      TOOLCHAIN_ID: android-clang-r487747c-pahole-1.23-v2
+      SOURCE_REPO: https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm7675.git
+      SOURCE_REF: ${{ matrix.source_ref }}
+      MODULES_REPO: https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm7675.git
+      MODULES_REF: ${{ matrix.modules_ref }}
+      BAKASU_REPO: https://github.com/Baka-SU/BakaSU.git
+      BAKASU_REF: main
+      SUSFS_REPO: https://gitlab.com/simonpunk/susfs4ksu.git
+      SUSFS_REF: gki-android14-6.1
+      ARCH: arm64
+      LLVM: "1"
+      JOBS: "2"
+      KCFLAGS: -Wno-error=unused-function -D__ANDROID_COMMON_KERNEL__
+      KBUILD_BUILD_USER: build-user
+      KBUILD_BUILD_HOST: build-host
+      KBUILD_BUILD_VERSION: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate immutable Ace3V profile against effective build inputs
+        run: python3 scripts/verify_profile.py profiles/oplus/ace3v-6.1.118.yaml --oplus-env
+      - name: Cache Rust ktool
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: tools/ktool
+      - name: Build Rust ktool
+        run: |
+          set -euo pipefail
+          cargo build --release --locked --manifest-path tools/ktool/Cargo.toml
+          echo "KTOOL_BIN=$GITHUB_WORKSPACE/tools/ktool/target/release/ktool" >> "$GITHUB_ENV"
+      - name: ROM module evidence preflight (Ace 3V 16.0.3.500)
+        run: |
+          set -euo pipefail
+          # This recovered test-01 export subset is input coverage evidence only.
+          # Unresolved external providers MUST block before spending a kernel build.
+          profile=configs/abi/ace3v-cn01-16.0.3.500
+          bash scripts/verify_wifi_abi.sh --kernel "$profile/test01-kernel-imports.symvers"
+          bash scripts/verify_radio_abi.sh --kernel "$profile/radio-kernel-evidence.symvers"
+      - name: Install kernel build dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libelf-dev libssl-dev cpio rsync
+      - name: Cache pinned Android Clang and pahole
+        id: android_toolchain_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .tmp/toolchains
+          key: oneplus-android-clang-28b975ada54f8610ed531a6b57253aed10e7c87d-tools-d153b7ab4a4956198957e258d4f370e875c53059
+      - name: Prepare verified Android toolchain
+        run: bash scripts/prepare_oneplus_toolchain.sh --env-file "$GITHUB_ENV"
+      - name: Save verified Android toolchain cache
+        uses: actions/cache/save@v4
+        with:
+          path: .tmp/toolchains
+          key: oneplus-android-clang-28b975ada54f8610ed531a6b57253aed10e7c87d-tools-d153b7ab4a4956198957e258d4f370e875c53059
+      - name: Checkout OnePlus source
+        run: |
+          set -euo pipefail
+          git clone --depth 1 "$MODULES_REPO" .tmp/kernel_src
+          git -C .tmp/kernel_src fetch --depth 1 origin "$MODULES_REF"
+          git -C .tmp/kernel_src checkout --detach FETCH_HEAD
+          mkdir -p .tmp/kernel_src/kernel_platform
+          git clone --depth 1 "$SOURCE_REPO" .tmp/kernel_src/kernel_platform/common
+          git -C .tmp/kernel_src/kernel_platform/common fetch --depth 1 origin "$SOURCE_REF"
+          git -C .tmp/kernel_src/kernel_platform/common checkout --detach FETCH_HEAD
+          echo "SOURCE_SHA=$(git -C .tmp/kernel_src/kernel_platform/common rev-parse HEAD)" >> "$GITHUB_ENV"
+          source_epoch=$(git -C .tmp/kernel_src/kernel_platform/common show -s --format=%ct HEAD)
+          timestamp=$(LC_ALL=C date -u -d "@$source_epoch" '+%a %b %e %T UTC %Y')
+          echo "KBUILD_BUILD_TIMESTAMP=$timestamp" >> "$GITHUB_ENV"
+          printf 'Source commit build timestamp: %s\n' "$timestamp"
+      - name: Enroll immutable test05 config and stock ABI from accepted run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p .tmp/namespace-test05
+          gh run download 46146512176 --name oneplus-ace3v-6.1.118-android14-11-o-gac2e718ebee6 --dir .tmp/namespace-test05
+          python3 - <<'PY'
+          import json,hashlib,pathlib
+          p=json.loads(pathlib.Path('profiles/oplus/ace3v-6.1.118.yaml').read_text())
+          d=pathlib.Path('.tmp/namespace-test05')
+          for name,key in [('kernel.config','config_sha256'),('stock-Module.symvers','baseline_sha256')]:
+              assert hashlib.sha256((d/name).read_bytes()).hexdigest()==p['abi'][key],name
+          assert hashlib.sha256((d/'oneplus-ace3v-6.1.118-android14-11-o-gac2e718ebee6.zip').read_bytes()).hexdigest()==p['reference']['zip_sha256']
+          PY
+          cp .tmp/namespace-test05/stock-Module.symvers "$RUNNER_TEMP/stock-Module.symvers"
+          printf 'resolver_source=pinned-test05-run46146512176\n' > "$RUNNER_TEMP/symvers.env"
+          printf 'sha256=%s\n' "$(sha256sum "$RUNNER_TEMP/stock-Module.symvers" | cut -d' ' -f1)" >> "$RUNNER_TEMP/symvers.env"
+      - name: Preserve verified ROM rfkill and TIPC loading with the custom kernel key
+        run: |
+          set -euo pipefail
+          source=.tmp/kernel_src/kernel_platform/common
+          baseline="$RUNNER_TEMP/pristine-protected-exports.txt"
+          git -C "$source" show HEAD:android/abi_gki_protected_exports_aarch64 > "$baseline"
+          python3 scripts/prepare_rom_module_exports.py --source "$source" --exports configs/abi/ace3v-cn01-16.0.3.500/exports.tsv --baseline-protected "$baseline"
+          python3 scripts/prepare_rom_module_exports.py --check-only --source "$source" --exports configs/abi/ace3v-cn01-16.0.3.500/exports.tsv --baseline-protected "$baseline"
+      - name: Apply declared patch sources after stock baseline resolution
+        env:
+          PATCH_FEATURES: bakasu,susfs-v2.4.0,unicode-bypass-fix,faster-sdp-900ma,amneziawg
+        run: |
+          set -euo pipefail
+          KERNEL_SOURCE_DIR=.tmp/kernel_src/kernel_platform/common bash scripts/apply_patch_sources.sh
+      - name: Integrate BakaSU kernel core
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch "$BAKASU_REF" "$BAKASU_REPO" .tmp/BakaSU
+          git -C .tmp/BakaSU fetch --depth 1 origin cac1e79355ef451539f5c5ba9dc2bda1c64069de
+          git -C .tmp/BakaSU checkout --detach FETCH_HEAD
+          common=.tmp/kernel_src/kernel_platform/common
+          test -d "$common/drivers" && test -f "$common/drivers/Kconfig" && test -f "$common/drivers/Makefile"
+          ln -s "$GITHUB_WORKSPACE/.tmp/BakaSU/kernel" "$common/drivers/kernelsu"
+          # shellcheck disable=SC2016 # Kbuild variable must remain literal
+          grep -q 'obj-$(CONFIG_KSU) += kernelsu/' "$common/drivers/Makefile" || printf '\nobj-$(CONFIG_KSU) += kernelsu/\n' >> "$common/drivers/Makefile"
+          grep -q 'source "drivers/kernelsu/Kconfig"' "$common/drivers/Kconfig" || sed -i '/endmenu/i source "drivers/kernelsu/Kconfig"' "$common/drivers/Kconfig"
+      - name: Apply SUSFS v2.4.0 kernel integration
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch "$SUSFS_REF" "$SUSFS_REPO" .tmp/susfs
+          git -C .tmp/susfs fetch --depth 1 origin f76b81f2a6bf98e4029cc0c823c054edbec29803
+          git -C .tmp/susfs checkout --detach FETCH_HEAD
+          git clone --depth 1 https://github.com/Bouteillepleine/kernel_patches.git .tmp/kernel_patches
+          git -C .tmp/kernel_patches fetch --depth 1 origin ed778e9e89ffbd6cca1bb83de8a686bb10b01dc6
+          git -C .tmp/kernel_patches checkout --detach FETCH_HEAD
+          # BakaSU detects the SUSFS hooks.c selector and then uses its manual
+          # backend. Retain ALL original selinuxfs hunks instead of mixing that
+          # backend with the helper's auto-hook-only policy. No C patch is added.
+          python3 - <<'PY'
+          from pathlib import Path
+          helper = Path('.tmp/kernel_patches/scripts/apply_susfs_kernel.sh')
+          text = helper.read_text()
+          drop = '--drop security/selinux/selinuxfs.c '
+          reject = "    if grep -qE 'ksu_selinux_hide_enabled|fake_status|initialize_fake_status|my_sel_open_handle_status' security/selinux/selinuxfs.c; then"
+          assert text.count(drop) == 1, 'pinned helper drop policy changed'
+          assert text.count(reject) == 1, 'pinned helper verification policy changed'
+          start = text.index(reject)
+          end = text.index('    fi\n', start) + len('    fi\n')
+          text = (text[:start] + text[end:]).replace(drop, '')
+          helper.write_text(text)
+          PY
+          common=.tmp/kernel_src/kernel_platform/common
+          mkdir -p artifacts "$PWD/.tmp/selinux-helper"
+          TMPDIR="$PWD/.tmp/selinux-helper" COMMON_KERNEL_FOLDER="$PWD/$common" SUSFS_FOLDER="$PWD/.tmp/susfs" KSU_FOLDER="$PWD/.tmp/BakaSU" ANDROID_VER=android14 KERNEL_VER=6.1 SUSFS_KERNEL_BRANCH=gki-android14-6.1 bash .tmp/kernel_patches/scripts/apply_susfs_kernel.sh all | tee artifacts/susfs-integration.log
+          scripts/verify_selinux_hooks.sh --source "$common" --patch "$PWD/.tmp/susfs/kernel_patches/50_add_susfs_in_gki-android14-6.1.patch" --log artifacts/susfs-integration.log | tee -a artifacts/susfs-integration.log
+          sed -i '/#define SUSFS_LOGE(fmt, ...)/a #define SUSFS_LOGI_RL(fmt, ...) do { } while (0)\n#define SUSFS_LOGE_RL(fmt, ...) do { } while (0)' "$common/fs/susfs.c"
+      - name: Set custom BakaSU driver display name
+        env:
+          CUSTOM_DRIVER_NAME: ""
+        run: bash scripts/set_bakasu_driver_name.sh --file .tmp/BakaSU/kernel/Kbuild
+      - name: Enable only namespace experiment config and verify real olddefconfig delta
+        env:
+          KERNEL_SOURCE_DIR: .tmp/kernel_src/kernel_platform/common
+          KERNEL_OUT: out
+          NAMESPACE_BASELINE_CONFIG: .tmp/namespace-test05/kernel.config
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          bash scripts/configure_ace3v_namespace.sh
+          scripts/verify_oneplus_toolchain_config.sh out/.config
+          scripts/verify_kconfig.sh --config out/.config --branch oneplus-ogki
+      - name: Build OnePlus OGKI
+        env: {KERNEL_SOURCE_DIR: .tmp/kernel_src/kernel_platform/common, KERNEL_OUT: out}
+        run: scripts/build_oneplus.sh
+      - name: Verify Image UTS release before ABI/package
+        run: scripts/verify_image_release.sh --image out/arch/arm64/boot/Image --expected "$STOCK_UNAME"
+      - name: ABI CRC gate (BORE hard gate when selected)
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/stock-Module.symvers"
+          test -s Module.symvers
+          scripts/verify_abi_crc.sh "$RUNNER_TEMP/stock-Module.symvers" Module.symvers
+      - name: ROM system/vendor WLAN and cellular ABI gates before package
+        run: |
+          set -euo pipefail
+          bash scripts/verify_wifi_abi.sh --kernel Module.symvers
+          bash scripts/verify_radio_abi.sh --kernel Module.symvers
+      - name: Recheck postbuild config then package guarded PJF110 experiment
+        run: |
+          set -euo pipefail
+          python3 scripts/verify_ace3v_namespace_config.py --baseline .tmp/namespace-test05/kernel.config --candidate out/.config --diff artifacts/namespace-kconfig.diff
+          sh scripts/launch-ace3v-isolated.sh --check-config out/.config
+          sh scripts/verify-ace3v-cloak-runtime.sh --check-config out/.config
+          python3 scripts/render_ace3v_namespace_ak3.py --output artifacts/namespace-installer/anykernel.sh
+          scripts/package_anykernel.sh --template artifacts/namespace-installer --image out/arch/arm64/boot/Image --name ace3v-ak3-cloak-exp01 --output-dir artifacts
+          unzip -tq artifacts/ace3v-ak3-cloak-exp01.zip
+      - name: Save boot/package provenance
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          cp Module.symvers artifacts/built-Module.symvers
+          cp "$RUNNER_TEMP/stock-Module.symvers" artifacts/stock-Module.symvers
+          cp out/.config artifacts/kernel.config
+          printf 'source_sha=%s\nkmi=%s\npage_size=%s\nstock_uname=%s\nresolver_source=%s\nresolver_sha256=%s\n' "$(git -C .tmp/kernel_src/kernel_platform/common rev-parse HEAD)" "$KMI" "$PAGE_SIZE" "$STOCK_UNAME" "$(grep '^resolver_source=' "$RUNNER_TEMP/symvers.env" | cut -d= -f2-)" "$(grep '^sha256=' "$RUNNER_TEMP/symvers.env" | cut -d= -f2-)" > artifacts/oneplus-provenance.txt
+      - name: Five-gate Ace3V profile evidence (no Stable self-promotion)
+        run: |
+          set -euo pipefail
+          python3 scripts/verify_build_profile.py --profile profiles/oplus/ace3v-6.1.118-namespace-exp.yaml \
+            --image out/arch/arm64/boot/Image --config out/.config --stock-config .tmp/namespace-test05/kernel.config \
+            --stock "$RUNNER_TEMP/stock-Module.symvers" --built Module.symvers \
+            --protected .tmp/kernel_src/kernel_platform/common/android/abi_gki_protected_exports_aarch64 \
+            --baseline-protected "$RUNNER_TEMP/pristine-protected-exports.txt" \
+            --integration-log artifacts/susfs-integration.log \
+            --zip artifacts/ace3v-ak3-cloak-exp01.zip \
+            --output artifacts/release-evidence
+      - name: Upload hash-bound release evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: namespace-build-evidence
+          path: artifacts/release-evidence/
+          if-no-files-found: error
+      - name: Upload AnyKernel3 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace3v-namespace-experiment
+          path: artifacts/*
+          if-no-files-found: error
+      - name: Upload namespace failure diagnostics
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: namespace-failure-diagnostics
+          path: |
+            out/.config
+            artifacts/*.log
+            artifacts/namespace-kconfig.diff
+          if-no-files-found: warn

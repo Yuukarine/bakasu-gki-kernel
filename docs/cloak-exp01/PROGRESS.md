@@ -60,3 +60,22 @@
   Earlier failure 46349036038 retained in evidence; no gate bypass.
 - Approved userspace work complete; device deployment remains explicitly BLOCKED
   by PID_NS=n and pending ColorOS product integration/runtime audit proof.
+
+## Namespace-enabled kernel experiment — 2026-11-30
+- Bound base: 23018f7be2b49bef13904a35965a91b4583a2eb7 on exp/ace3v-tool-cloak-v1.
+- Added a distinct Oplus experimental build profile: only PID_NS n->y may differ
+  semantically from hash-pinned test05 IKCONFIG; NAMESPACES/NET_NS/probe/audit flags
+  required, USER_NS remains n. Original profile/source structs are not edited.
+- Independent build-ace3v-namespace workflow reuses the exact accepted source,
+  BakaSU/SUSFS/toolchain/protected policy recipe. It enrolls test05 config/stock
+  symvers from accepted Run46146512176 with pinned hashes; real olddefconfig
+  precedes compile and the exact-delta check repeats after compile.
+- Guarded generated installer COPY uses unchanged native Oplus framework/body,
+  shared Samsung/KMI/4K pre-core guard plus exact release and PJF110-only checks.
+- New tests cover only-PID delta, wrong parent/source, USER_NS/BPF/probe mutations,
+  duplicate configs, launcher positive/negative replay and actual guard execution.
+- First fixture run failed because its config omitted PROC_FS/AUDIT prerequisites;
+  fixed the experimental required flags/fixture, not the deployment gate. Logs
+  retained in artifacts/namespace-kernel/local-gates-initial.log.
+- Full local/CI gates and real kernel build qualification are being executed;
+  no ABI/runtime success or new ZIP is claimed before measured results.

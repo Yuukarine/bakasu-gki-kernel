@@ -50,6 +50,9 @@ def verify(ns):
     require(end > start, 'IKCONFIG end marker missing')
     require(gzip.decompress(data[start + 8:end]) == config.read_bytes(), 'Image/config mismatch')
     config_baseline_gate(p, config, stock_config)
+    if p.get('experiment', {}).get('kind') == 'transparent-namespaces':
+        from verify_ace3v_namespace_config import check
+        check(p, stock_config, config)
     if p['route'] == 'aosp' and p['kmi'] == 'android12-5.10':
         from verify_legacy_pahole import validate
         require(ns.toolchain_evidence, 'legacy actual pahole evidence required')
@@ -101,6 +104,9 @@ def verify(ns):
                         or '.git' in pathlib.PurePosixPath(n).parts for n in names), 'unsafe AK3 ZIP path')
         require(z.read('Image') == image.read_bytes(), 'package/Image mismatch')
         expected_installer = (ROOT / p['packager']['template'] / 'anykernel.sh').read_text()
+        if p.get('experiment', {}).get('kind') == 'transparent-namespaces':
+            from render_ace3v_namespace_ak3 import render
+            expected_installer = render(p)
         if p['route'] == 'aosp':
             from render_universal_ak3 import installer_for_artifact
             expected_installer = installer_for_artifact(expected_installer, p, sha(package))

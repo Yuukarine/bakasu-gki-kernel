@@ -655,3 +655,10 @@ hashes unchanged. Four-role copy/patch/rollback probe recorded and reopened.
   sudo, with groups/capabilities dropped and actual UID assertion; gate unchanged.
 
 - Namespace CI validation46349243251 PASS on 9cfbbe6714298eca83de5db307a9586a08351c23; actual sudo namespace smoke included. Userspace implementation verified on host/CI; Android deployment still BLOCKED by PID_NS=n and product/runtime prerequisites.
+
+## PID_NS kernel experiment
+- Separate namespace-enabled Oplus profile and isolated workflow added; only
+  CONFIG_PID_NS n->y is allowed relative to pinned golden config. USER_NS=n.
+- Golden main/tag/feature refs and 67-file ledger retained; no protected source,
+  profile, installer or bundle edits. First fixture prerequisite omission was
+  corrected; no ABI/config/guard gate weakened. Build and CI results pending.
