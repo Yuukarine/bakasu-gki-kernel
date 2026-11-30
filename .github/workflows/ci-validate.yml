@@ -12,7 +12,7 @@ jobs:
       - name: Required fixture and lint dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y lz4 python3-yaml shellcheck secilc util-linux
+          sudo apt-get install -y lz4 python3-yaml shellcheck secilc util-linux zlib1g-dev
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/actionlint.tar.gz" https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
           echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum -c -
           mkdir -p "$RUNNER_TEMP/actionlint"
@@ -54,3 +54,15 @@ jobs:
         run: |
           set -euo pipefail
           for test in tests/*.sh; do bash "$test"; done
+      - name: Cross-build static Android ARM64 diagnostics (pinned NDK)
+        run: |
+          set -euo pipefail
+          ndk="$ANDROID_HOME/ndk/27.3.13750724"
+          if [[ ! -f "$ndk/source.properties" ]]; then sdkmanager --install 'ndk;27.3.13750724'; fi
+          NDK_ROOT="$ndk" bash scripts/build_ace3v_android_tools.sh
+      - name: Upload static Android diagnostics (not a release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace3v-transparent-android-tools
+          path: artifacts/namespace-tools/android-arm64/
+          if-no-files-found: error

@@ -168,3 +168,21 @@
   6.1.118-android14-11-o-; wrong branch and PID_NS=n still fail closed.
 - Native Android launcher/probe, cooperative data handoff, two CIL variants,
   full local/CI checks IN PROGRESS. No phone execution or hardware-slot result.
+- Kernel opt-in exp02 build dispatched: Run46364564946, commit ae7a5ac;
+  actual olddefconfig gate passed and kernel compilation is running.
+- Native standard-namespace launcher and self-only probe implemented. Built both
+  static AArch64/Bionic/API30 with pinned NDK27.3.13750724 and -Werror; ELF machine,
+  no INTERP/NEEDED independently checked. Not executed on Android hardware.
+- Native host integration PASS: real PID/NET/MNT/IPC/UTS/CGROUP isolation,
+  16MiB/4096inode tmpfs cleanup, sealed FD3 read-only cooperative snapshot,
+  inherited socket closure, socket stdout denial, all caps dropped/NNP,
+  termination cleanup and unsafe snapshot negatives.
+- Common+offline+self-probe CIL compile PASS; injected perf/network/kernel-event/
+  ptrace grants rejected by neverallow. This is the minimal compiler fixture,
+  NOT a substitute for linking full AOSP/ColorOS product policy. No live loader.
+- Full local gates PASS: Rust13, Python87 (including8 native-tool +10 namespace
+  kernel tests), shell14, fmt/clippy/test --locked/ShellCheck/actionlint/YAML.
+  Kernel CRC/package result and final remote validation still pending.
+- Existing four transaction roles reopened: launcher preflight same spoof input,
+  BASELINE exit1 / MODIFIED exit0 / ROLLBACK exit1; restored hash equals baseline,
+  DIFF_FILE reconstructs MODIFIED_FILE. Earlier installer transaction archived.

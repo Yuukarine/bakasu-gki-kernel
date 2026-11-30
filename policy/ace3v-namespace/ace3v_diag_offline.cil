@@ -1,0 +1,6 @@
+; Load with ace3v_diag.cil. Default offline payload: no network, perf or ptrace.
+; Standard audited denials. No policy suppression or runtime policy loader.
+(neverallow ace3v_diag self (perf_event (open cpu kernel tracepoint read write)))
+(neverallow ace3v_diag self (tcp_socket (create connect listen accept)))
+(neverallow ace3v_diag self (udp_socket (create connect)))
+(neverallow ace3v_diag self (packet_socket (create)))

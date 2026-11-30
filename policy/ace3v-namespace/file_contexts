@@ -1,3 +1,5 @@
-/system_ext/bin/ace3v-ns/launch          u:object_r:ace3v_diag_launcher_exec:s0
-/system_ext/bin/ace3v-ns/(tini|probe)    u:object_r:ace3v_diag_exec:s0
-/system_ext/bin/ace3v-ns/(busybox|unshare|setpriv|runcon|mount|close-fds) u:object_r:ace3v_diag_tools_exec:s0
+/system_ext/bin/ace3v-ns/launch u:object_r:ace3v_diag_launcher_exec:s0
+/system_ext/bin/ace3v-ns/ace3v-isolate u:object_r:ace3v_diag_launcher_exec:s0
+/system_ext/bin/ace3v-ns/(probe|busybox) u:object_r:ace3v_diag_exec:s0
+/system_ext/bin/ace3v-ns/ace3v-env-probe u:object_r:ace3v_self_probe_exec:s0
+/mnt/ace3v-diag u:object_r:ace3v_diag_workspace:s0

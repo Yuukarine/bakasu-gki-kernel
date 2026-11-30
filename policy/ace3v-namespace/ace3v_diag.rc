@@ -7,3 +7,16 @@ service ace3v_diag /system_ext/bin/ace3v-ns/launch --run /system_ext/bin/ace3v-n
     capabilities SYS_ADMIN SETUID SETGID SETPCAP KILL
     disabled
     oneshot
+
+# Product-integrated mountpoint only; workspace data lives in namespace-local tmpfs.
+on post-fs-data
+    mkdir /mnt/ace3v-diag 0700 root root
+    restorecon /mnt/ace3v-diag
+
+service ace3v_self_probe /system_ext/bin/ace3v-ns/ace3v-isolate --self-probe -- /system_ext/bin/ace3v-ns/ace3v-env-probe
+    class late_start
+    user root
+    group root
+    capabilities SYS_ADMIN SETUID SETGID SETPCAP KILL
+    disabled
+    oneshot

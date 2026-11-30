@@ -69,12 +69,14 @@ class NamespaceIsolation(unittest.TestCase):
 
     def test_production_launcher_fail_closed_contract(self):
         s = (ROOT / 'scripts/launch-ace3v-isolated.sh').read_text()
-        for token in ('--mount --net --pid', '--fork --kill-child=SIGKILL', '--mount-proc=/proc',
-                      '--propagation private', 'ro,nosuid,nodev,noexec', '--clear-groups',
-                      '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all',
-                      '--no-new-privs', '--reset-env', 'ace3v_diag_launcher:s0', 'close-fds'):
-            self.assertIn(token, s)
-        self.assertLess(s.index('CONFIG_$flag=y required', s.index('config=$(')), s.index('exec "$TOOLS/close-fds"'))
+        native = (ROOT / 'tools/ace3v-isolation/isolate.c').read_text()
+        for token in ('CLONE_NEWNS', 'CLONE_NEWNET', 'CLONE_NEWPID', 'CLONE_NEWCGROUP',
+                      'CLONE_NEWUTS', 'CLONE_NEWIPC', 'MS_PRIVATE', 'MS_RDONLY', 'MS_NOSUID',
+                      'MS_NODEV', 'MS_NOEXEC', 'PR_SET_NO_NEW_PRIVS', 'PR_CAPBSET_DROP',
+                      'PR_CAP_AMBIENT_CLEAR_ALL', 'setgroups(0, NULL)', 'SYS_capset',
+                      'ace3v_diag_launcher:s0', 'SYS_close_range', 'F_SEAL_WRITE'):
+            self.assertIn(token, native)
+        self.assertIn('exec "$TOOLS/ace3v-isolate"', s)
         for forbidden in ('nsenter', 'setenforce', 'supolicy', 'magiskpolicy', 'setns', 'iptables'):
             self.assertNotIn(forbidden, '\n'.join(l for l in s.splitlines() if not l.startswith('#')))
         self.assertNotEqual(self.command('sh', 'scripts/launch-ace3v-isolated.sh').returncode, 0)

@@ -244,3 +244,88 @@ chỉ CONFIG_PID_NS n->y, USER_NS=n; stock15615/WLAN3081/cellular2642 (46 module
 missing0/CRC0; ARM64/4K/exact release, protected330/rfkill15/TIPC4/SELinux5/5,
 ZIP/unzip/installer guards PASS. Xem NAMESPACE_KERNEL_REPORT.md để lấy SHA256 và
 phân biệt cổng offline với runtime. Không có kiểm thử flash/điện thoại trong phiên.
+
+## Native Android revision — 2026-11-30 (product enrollment still required)
+
+### Kconfig audit and exp02
+
+Actual Run46350342509 config hash is
+`9f16d0ac2dda4d78ba9537f72cfc058e89dbaae71095445068fa25287ef8fe9e`.
+PID/NET/UTS namespaces and all requested perf/BPF flags are y, but CGROUP_PIDS=n
+and IPC_NS is absent because SYSVIPC/POSIX_MQUEUE are n. USER_NS and
+BPF_STREAM_PARSER stay n. Thus this session cannot use the “all y, no rebuild”
+branch. New `ace3v-6.1.118-namespace-exp02.yaml` enables only PID_NS (relative to
+golden), CGROUP_PIDS, SYSVIPC + its sysctl/compat prerequisites, IPC_NS. POSIX
+message queues are not needed to enable IPC_NS and remain off to minimize surface.
+The real olddefconfig delta and real build/stock+consumer CRC gates decide whether
+exp02 may be packaged. No Google/Oplus CRC table rewriting or KABI struct patch.
+Existing exp01 ZIP/Image and golden baseline remain immutable. See
+NATIVE_ANDROID_REPORT.md for the observed build result, not inferred success.
+
+### Launcher
+
+The shell entrypoint remains the config/release offline preflight. Real `--run`
+now invokes the static Bionic `ace3v-isolate`, not GNU/unshare/runcon binaries.
+The native binary independently enforces root/enforcing launcher domain, Ace3V
+identity, 4K pages, required embedded config and the non-empty KMI prefix
+`6.1.118-android14-11-o-*`. Kernel Image UTS verification remains byte-exact.
+
+Required deployment pieces (product image integration, **not** a live CIL loader):
+
+- Reserve UID/GID59999, install labeled native binaries and optional read-only
+  payload verifier/BusyBox, plus init service and `/mnt/ace3v-diag` mountpoint.
+- Link common + offline + optional self-probe CIL fragments with **full**
+  Android16 and actual ColorOS vendor policy; run the product's full neverallow
+  checks. Minimal local fixture compilation is not that proof.
+- Domain `ace3v_diag_launcher` must be reached through init's declared transition,
+  not arbitrary `su`/`runcon` hacks. Payloads must have the declared entrypoint
+  labels; arbitrary files do not acquire execution permission.
+
+Native PID1 reaps children, forwards termination and applies a5-second hard-stop
+bound. Parent death SIGKILL kills PID1; the kernel kills remaining PID-namespace
+members. MNT is MS_PRIVATE; fresh proc, read-only sysfs, new PID/NET/UTS/CGROUP
+namespaces. IPC is isolated when the actual embedded config supports it;
+otherwise `ipc=UNAVAILABLE` is printed, not silently claimed. No USER_NS change.
+Cgroup namespace alone **does not** enroll a cgroup, set pids.max/freezer, or
+create CPU/memory quotas. The launcher does not mutate the host cgroup hierarchy.
+
+Workspace is a namespace-local, noexec/nodev/nosuid tmpfs at `/mnt/ace3v-diag`,
+16MiB,4096inodes, UID59999 mode0700. All data disappear with the namespace on normal
+exit/crash; the empty root-owned mountpoint remains. NOFILE256/NPROC64/core0 limits
+apply. This is containment, not a chroot: accessible host paths still follow
+DAC/SELinux; ancestors/system processes see the child processes and honest maps.
+No runtime hooks, PID hiding, audit suppression or smaps rewrites.
+
+### Explicit cooperative input and FD contract
+
+Optional invocation from the enrolled launcher domain:
+
+```sh
+/system_ext/bin/ace3v-ns/ace3v-isolate --snapshot /absolute/root-owned-snapshot -- /system_ext/bin/ace3v-ns/offline-payload
+/system_ext/bin/ace3v-ns/ace3v-isolate --self-probe -- /system_ext/bin/ace3v-ns/ace3v-env-probe
+```
+
+Snapshot must be a regular, owner-matching, non-group/other-writable non-symlink,
+<=8MiB. Copying a concurrently modified source is not an atomic producer snapshot:
+producer must publish a completed/immutable file before invocation. Data are copied
+into an ordinary named memfd and sealed WRITE/GROW/SHRINK/SEAL; FD3 is the only
+extra inherited FD, explicitly announced by ACE3V_SNAPSHOT_FD=3. It is observable,
+not a secret IPC/UAPI. stdin=/dev/null; stdout/stderr are explicit pipe/regular log
+or /dev/null, never socket/directory/other-device channels. Every FD>=4 is closed;
+without snapshot FD3 is closed too. Environment, groups and all Linux capability
+sets/bounding/ambient are cleared; no_new_privs and normal SELinux exec transition
+apply. No inherited host-network socket; there is no live capture or external
+memory acquisition. Offline payload has no network or ptrace grants.
+
+### Phone evidence (owner-run only)
+
+Build static binaries with the exact command in tools/ace3v-env-probe/README.md.
+After owner deployment, run `ace3v-env-probe > /absolute/ace3v-env-proof.json` in
+the appropriate context. It measures only itself; root-shell output is labeled
+as root-shell evidence, not self-probe-domain qualification. Compare config,
+namespace links, proc/network isolation and unchanged real smaps with
+`verify-ace3v-cloak-runtime.sh --inside/--host HOST_PID`. Check SELinux domain and
+NNP/caps, then independently review actual audited denials in platform audit
+logs. **Audit delivery remains UNVERIFIED** until actual phone evidence is supplied;
+absence of AVC lines is not proof. No script loads policy or disables enforcement.
+4G/call/Wi-Fi checks require owner testing and are not inferred from desktop CI.
