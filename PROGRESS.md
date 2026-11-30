@@ -649,3 +649,7 @@ hashes unchanged. Four-role copy/patch/rollback probe recorded and reopened.
   execution claims. Original main/tag/feature refs and 67 file hashes unchanged.
 - Verification logs: artifacts/namespace-isolation; four native transaction roles
   reused in artifacts/lane1-transaction; baseline0/modified1/rollback0 observed.
+
+- CI 46349036038 recorded FAIL: sudo smoke with capless UID0 hit owner-only
+  runner workspace EACCES. Corrected to explicit checkout owner UID/GID after
+  sudo, with groups/capabilities dropped and actual UID assertion; gate unchanged.

@@ -11,6 +11,7 @@ for ns, old in zip(('pid', 'net', 'mnt'), parent_ids):
     assert old != new, (ns, old, new)
     print(f'{ns}: {old} -> {new}', flush=True)
 assert os.getpid() == 1
+assert os.getuid() == int(sys.argv[5]), 'payload UID differs from explicit smoke identity'
 assert os.readlink(proc / 'self/ns/pid') == os.readlink(proc / '1/ns/pid')
 status = (proc / 'self/status').read_text()
 for line in status.splitlines():

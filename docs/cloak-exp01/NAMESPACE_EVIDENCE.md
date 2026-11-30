@@ -54,8 +54,17 @@ patch reconstructs the modified script. Prior roles are archived, not discarded.
 - `policy/ace3v-namespace/ace3v_diag.rc`: `1f9b55400654413cb8630cd9914d3050eca8de094f6512ccf44cf4d8f096b2e8`
 - `tools/ace3v-isolation/close_fds.c`: `8554385f81bed0a07e2c8b76da75c35b6b48305b5de9752f27e6a9e401abc722`
 - `tools/ace3v-isolation/Makefile`: `72b249455692e6282cc84e792deac0981b54fe74c2cd020e63aea246e2bb89fe`
-- `tests/test_namespace_isolation.py`: `06e98d51585e52f496aff4887db45f862b3c2b3f0263c04252bc95243ab67669`
+- `tests/test_namespace_isolation.py`: `bd3fe0ca220e8245215aefeed38a4f057bc430c7219cad9dc709a9e6a25263b7`
 - `tests/test_namespace_isolation.sh`: `d647eb44f0c8709829c6875236ce6a58e94c42e24d9b0141eeb598a056c7c1cb`
 - `tests/fixtures/namespace-platform.cil`: `1cfeecfdaa6515e3e3c2af5cd586056bf00dddd8185f29fa7eeb797be5bda512`
-- `tests/fixtures/namespace_smoke.py`: `bc092a74e51dabbadc9c2a83080c2c1769a6a01c0f4625193b58f129739f5977`
+- `tests/fixtures/namespace_smoke.py`: `99da2f5166cb26ca3b804d097143d37422a0f46d6dd9e4dd691142387e0af38d`
 - `.github/workflows/ci-validate.yml`: `c3f9b0d0bb37654e23eba25fd8f4ad5161fcb79501367c12b71934626eb70cf2`
+
+## CI retry evidence
+
+Run [46349036038](https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46349036038)
+on e62e681 reached the real namespace smoke and failed with EACCES: capless UID0
+could not traverse the runner-owned workspace. Test now drops sudo to checkout
+UID/GID with no supplementary groups and asserts UID; still requires all namespace,
+capability and RSS checks. No workspace permission broadening or smoke skip.
+Local full gates re-run PASS after correction; CI retry pending.

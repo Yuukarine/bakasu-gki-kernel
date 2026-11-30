@@ -47,3 +47,9 @@
   audit scan). Pristine restored hash and diff reconstruction both verified.
 - Status: USERSPACE_IMPLEMENTED_LOCAL_PASS / ANDROID_DEPLOYMENT_BLOCKED_PID_NS.
   No CLOAK_EXP01_BUILD_READY claim, no tag/release/main merge.
+
+- CI attempt 46349036038 on e62e681: FAIL only at the real sudo namespace smoke.
+  UID0 after capability drop cannot read the runner's owner-only workspace
+  (EACCES opening namespace_smoke.py). Fixed test identity to drop sudo back to
+  checkout UID/GID with clear-groups, still zero capabilities and NNP=1; assert
+  the actual payload UID. No chmod/chown, capability retention or skipped smoke.

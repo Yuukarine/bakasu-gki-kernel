@@ -128,11 +128,18 @@ class NamespaceIsolation(unittest.TestCase):
             command = ['sudo', '-n'] + command
         command += ['--mount', '--net', '--pid', '--fork', '--kill-child=SIGKILL',
                     '--propagation', 'private', '--mount-proc', '--',
-                    'setpriv', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--no-new-privs',
+                    'setpriv']
+        # After sudo, UID 0 without DAC capabilities cannot traverse runner-owned
+        # mode-0700 workspaces. Drop to the original checkout owner, not world-writable
+        # permissions or retained root capabilities. userns mode maps that owner to 0.
+        if mode == 'sudo':
+            command += [f'--reuid={os.getuid()}', f'--regid={os.getgid()}', '--clear-groups']
+        command += ['--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--no-new-privs',
                     sys.executable, str(ROOT / 'tests/fixtures/namespace_smoke.py')]
         with socket.socket() as host:
             host.bind(('127.0.0.1', 0)); host.listen(1)
-            result = self.command(*command, *old, str(host.getsockname()[1]), stdin=subprocess.DEVNULL)
+            result = self.command(*command, *old, str(host.getsockname()[1]),
+                                  str(os.getuid() if mode == 'sudo' else 0), stdin=subprocess.DEVNULL)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn('HOST_NAMESPACE_SMOKE_PASS', result.stdout)
         self.assertEqual(old, [os.readlink('/proc/self/ns/' + n) for n in ('pid', 'net', 'mnt')])
