@@ -14,12 +14,16 @@
     "CONFIG_PROC_FS": "y",
     "CONFIG_SYSFS": "y",
     "CONFIG_AUDIT": "y",
-    "CONFIG_SECURITY_SELINUX": "y"
+    "CONFIG_SECURITY_SELINUX": "y",
+    "CONFIG_UTS_NS": "y",
+    "CONFIG_CGROUPS": "y"
   },
   "namespaces": [
     "pid",
     "net",
-    "mnt"
+    "mnt",
+    "uts",
+    "cgroup"
   ],
   "launcher_context": "u:r:ace3v_diag_launcher:s0",
   "payload_context": "u:r:ace3v_diag:s0",
@@ -50,5 +54,16 @@
     },
     "status": "experimental-offline-verified; hardware and ColorOS product policy unverified",
     "installer_release_pattern": "6.1.118-android14-11-o-*"
-  }
+  },
+  "optional_namespaces": [
+    "ipc"
+  ],
+  "selinux_policies": [
+    "policy/ace3v-namespace/ace3v_diag.cil",
+    "policy/ace3v-namespace/ace3v_diag_offline.cil",
+    "policy/ace3v-namespace/ace3v_diag_self_probe.cil"
+  ],
+  "native_launcher": "tools/ace3v-isolation/isolate.c",
+  "cooperative_input": "sealed memfd FD3 only; no inherited sockets",
+  "workspace": "namespace-local tmpfs 16MiB / 4096 inodes; nodev,nosuid,noexec"
 }

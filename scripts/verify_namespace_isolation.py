@@ -7,13 +7,14 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FLAGS = ('NAMESPACES', 'PID_NS', 'NET_NS', 'PROC_FS', 'SYSFS', 'AUDIT', 'SECURITY_SELINUX')
+FLAGS = ('NAMESPACES', 'PID_NS', 'NET_NS', 'UTS_NS', 'CGROUPS', 'PROC_FS', 'SYSFS', 'AUDIT', 'SECURITY_SELINUX')
 
 
 def validate(profile_path, config_path):
     p = json.loads(pathlib.Path(profile_path).read_text())
     if (p['schema'] != 1 or p['kind'] != 'userspace-isolation' or p['kernel_changes'] is not False
-            or p['namespaces'] != ['pid', 'net', 'mnt']
+            or p['namespaces'] != ['pid', 'net', 'mnt', 'uts', 'cgroup']
+            or p.get('optional_namespaces') != ['ipc']
             or p['payload_uid'] != 59999 or p['payload_gid'] != 59999
             or p['launcher_context'] != 'u:r:ace3v_diag_launcher:s0'
             or p['payload_context'] != 'u:r:ace3v_diag:s0'):

@@ -207,3 +207,7 @@
 - Hardened readelf checks to consume output before matching (no early-pipe
   failure under pipefail) and print exact failing line/exit. Old pipeline stress
   replay200/200 succeeded, so exit74 root cause is not asserted as proven.
+- Final native-source CI46366900606 PASS on a248a40; both downloaded Android
+  binaries reproduce local bytes (launcher87d3eeb6..., probe2183cb60...).
+  Updated userspace deployment manifest/config preflight to require UTS_NS and
+  CGROUPS too, matching native behavior; IPC remains explicitly optional on exp01.

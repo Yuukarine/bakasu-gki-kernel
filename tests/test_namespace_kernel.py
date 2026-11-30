@@ -26,7 +26,7 @@ class NamespaceKernel(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup); self.d = Path(self.tmp.name)
         self.before = self.d / 'baseline'; self.after = self.d / 'candidate'
         values = dict(self.p['safety']['required'])
-        values.update(CONFIG_CLANG_VERSION='170002', CONFIG_LLD_VERSION='170002', CONFIG_PAHOLE_VERSION='123')
+        values.update(CONFIG_UTS_NS='y', CONFIG_CGROUPS='y', CONFIG_CLANG_VERSION='170002', CONFIG_LLD_VERSION='170002', CONFIG_PAHOLE_VERSION='123')
         for key in self.p['safety']['match_baseline']:
             values.setdefault(key, 'n')
         values['CONFIG_PID_NS'] = 'n'

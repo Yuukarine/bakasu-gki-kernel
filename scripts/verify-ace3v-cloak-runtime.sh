@@ -5,7 +5,7 @@ fail() { echo "ISOLATION_VERIFY_FAIL: $*" >&2; exit 1; }
 case ${1:-} in
   --check-config)
     [ "$#" = 2 ] || fail 'usage: --check-config FILE'
-    for flag in NAMESPACES PID_NS NET_NS PROC_FS SYSFS AUDIT SECURITY_SELINUX; do
+    for flag in NAMESPACES PID_NS NET_NS UTS_NS CGROUPS PROC_FS SYSFS AUDIT SECURITY_SELINUX; do
       [ "$(grep -Ec "^CONFIG_$flag=|^# CONFIG_$flag is not set$" "$2")" = 1 ] || fail "duplicate/missing CONFIG_$flag"
       grep -qx "CONFIG_$flag=y" "$2" || fail "CONFIG_$flag=y required"
     done
