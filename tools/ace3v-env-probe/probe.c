@@ -105,6 +105,10 @@ int main(int argc, char **argv) {
     int comma = 0; if(sched_getaffinity(0,sizeof(active),&active)==0) for (int i=0;i<CPU_SETSIZE;++i) if(CPU_ISSET(i,&active)) { printf("%s%d",comma?",":"",i);comma=1; }
     printf("],\"trial_limit\":%d,",TRIAL_LIMIT); admission("brp",1); putchar(','); admission("wrp",0); putchar(',');
     config(); putchar(','); memfd_test(); putchar(',');
+    read_field("selinux_current","/proc/self/attr/current"); putchar(',');
+    read_field("selinux_enforce","/sys/fs/selinux/enforce"); putchar(',');
+    read_field("identity_caps_nnp","/proc/self/status"); putchar(',');
+    read_field("honest_self_smaps_rollup","/proc/self/smaps_rollup"); putchar(',');
     read_field("perf_event_paranoid","/proc/sys/kernel/perf_event_paranoid"); putchar(',');
     read_field("proc_mounts_hidepid","/proc/mounts"); putchar(',');
     read_field("cgroup_membership","/proc/self/cgroup"); putchar(',');

@@ -190,3 +190,10 @@
   ignored artifacts/ directory (FileNotFoundError in setUpClass). Fixed fixture
   directory creation, retaining the actual failure log; no gate skipped.
   Superseded validation46365756719 was cancelled (pre-commit HEAD), not PASS.
+- CI46365930381 passed all fixtures (including actual sudo native namespace
+  smoke) but SDK installation exited74 without diagnostics. Replaced sdkmanager
+  provisioning with bounded curl retries of the official Google r27d Linux ZIP,
+  pinned official repository2-3.xml SHA1+663956036-byte archive, plus exact NDK
+  revision/ELF checks and cache. Toolchain requirements are unchanged.
+- Added versioned config-audit command and self-probe JSON fields for actual
+  SELinux context/enforcement, capabilities/NNP and honest self smaps_rollup.

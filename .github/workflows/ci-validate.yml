@@ -54,11 +54,25 @@ jobs:
         run: |
           set -euo pipefail
           for test in tests/*.sh; do bash "$test"; done
+      - name: Cache pinned NDK r27d
+        uses: actions/cache@v4
+        with:
+          path: .tmp/android-ndk-r27d
+          key: ndk-r27d-linux-22105e410cf29afcf163760cc95522b9fb981121
       - name: Cross-build static Android ARM64 diagnostics (pinned NDK)
         run: |
           set -euo pipefail
-          ndk="$ANDROID_HOME/ndk/27.3.13750724"
-          if [[ ! -f "$ndk/source.properties" ]]; then sdkmanager --install 'ndk;27.3.13750724'; fi
+          ndk="$PWD/.tmp/android-ndk-r27d"
+          if [[ ! -f "$ndk/source.properties" ]]; then
+            mkdir -p .tmp
+            # Official Google repository2-3.xml: ndk;27.3.13750724, linux archive.
+            curl -fL --retry 3 --retry-all-errors --connect-timeout 30 --max-time 600 -o .tmp/ndk-r27d.zip https://dl.google.com/android/repository/android-ndk-r27d-linux.zip
+            echo '22105e410cf29afcf163760cc95522b9fb981121  .tmp/ndk-r27d.zip' | sha1sum -c -
+            test "$(stat -c %s .tmp/ndk-r27d.zip)" = 663956036
+            sha256sum .tmp/ndk-r27d.zip
+            unzip -q .tmp/ndk-r27d.zip -d .tmp
+            python3 -c "from pathlib import Path; Path('.tmp/ndk-r27d.zip').unlink()"
+          fi
           NDK_ROOT="$ndk" bash scripts/build_ace3v_android_tools.sh
       - name: Upload static Android diagnostics (not a release)
         uses: actions/upload-artifact@v4
