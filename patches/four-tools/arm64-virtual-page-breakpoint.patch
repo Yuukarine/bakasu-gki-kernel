@@ -1,23 +1,33 @@
 diff --git a/Makefile b/Makefile
 new file mode 100644
-index 0000000..79e6427
+index 0000000..75f51f0
 --- /dev/null
 +++ b/Makefile
-@@ -0,0 +1,12 @@
+@@ -0,0 +1,22 @@
 +CC ?= cc
-+CFLAGS ?= -O2 -std=c11 -Wall -Wextra -Werror -Iinclude
++CFLAGS ?= -O2 -std=c11 -Wall -Wextra -Werror -pthread -Iinclude
 +
-+.PHONY: all clean
-+all: libhwbp_ring_collector.a
++.PHONY: all test clean
++all: libhwbp_ring_collector.a hwbp-ring-collector
 +
 +libhwbp_ring_collector.a: src/hwbp_ring_collector.c include/hwbp_ring_collector.h
 +	$(CC) $(CFLAGS) -c src/hwbp_ring_collector.c -o hwbp_ring_collector.o
 +	$(AR) rcs $@ hwbp_ring_collector.o
 +
++hwbp-ring-collector: src/hwbp_collector_main.c libhwbp_ring_collector.a
++	$(CC) $(CFLAGS) src/hwbp_collector_main.c libhwbp_ring_collector.a -o $@
++
++hwbp_ring_test: tests/test_hwbp_ring.c libhwbp_ring_collector.a
++	$(CC) $(CFLAGS) tests/test_hwbp_ring.c libhwbp_ring_collector.a -o $@
++
++test: all hwbp_ring_test
++	./hwbp_ring_test
++	@st=0; ./hwbp-ring-collector --self-test || st=$$?; test "$$st" = 0 -o "$$st" = 77
++
 +clean:
-+	$(RM) hwbp_ring_collector.o libhwbp_ring_collector.a
++	$(RM) hwbp_ring_collector.o libhwbp_ring_collector.a hwbp-ring-collector hwbp_ring_test
 diff --git a/README.md b/README.md
-index d1b9713..d57b0f1 100644
+index d1b9713..e1f0838 100644
 --- a/README.md
 +++ b/README.md
 @@ -65,3 +65,7 @@ release_breakpoint(breakpoint);
@@ -27,17 +37,18 @@ index d1b9713..d57b0f1 100644
 +
 +## Non-Invasive Userspace HWBP Ring-Buffer Alternative (`hwbp_ring_collector`)
 +
-+Using `uprobe_write_opcode()` modifies the target's private COW executable page with `BRK`, creates an `[uprobes]` VMA, and shifts `Private_Dirty`/`Anonymous` accounting. On Android 16 / GKI 6.1.118, `include/hwbp_ring_collector.h` + `src/hwbp_ring_collector.c` provide a zero-`.text`-modification alternative via `perf_event_open(PERF_TYPE_BREAKPOINT)` (`6 BRP / 4 WRP`, `sigtrap=0`, `PERF_SAMPLE_REGS_USER`, `mmap` ring buffer) so the kernel handles single-stepping without `BRK`, `SIGTRAP`, `ptrace`, or `[uprobes]`.
++Using `uprobe_write_opcode()` modifies the target's private COW executable page with `BRK`, creates an `[uprobes]` VMA, and shifts `Private_Dirty`/`Anonymous` accounting. On Android 16 / GKI 6.1.118, `include/hwbp_ring_collector.h`, `src/hwbp_ring_collector.c`, and the `hwbp-ring-collector` CLI entrypoint (`src/hwbp_collector_main.c`) provide a zero-`.text`-modification alternative via `perf_event_open(PERF_TYPE_BREAKPOINT)` (`6 BRP / 4 WRP`, `pinned=1`, `remove_on_exec=1`, `sigtrap=0`, `PERF_SAMPLE_REGS_USER`, `mmap` ring buffer) so the kernel handles single-stepping without `BRK`, `SIGTRAP`, `ptrace`, or `[uprobes]`.
 diff --git a/include/hwbp_ring_collector.h b/include/hwbp_ring_collector.h
 new file mode 100644
-index 0000000..175e251
+index 0000000..91beeb9
 --- /dev/null
 +++ b/include/hwbp_ring_collector.h
-@@ -0,0 +1,63 @@
+@@ -0,0 +1,72 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +#ifndef HWBP_RING_COLLECTOR_H
 +#define HWBP_RING_COLLECTOR_H
 +
++#include <pthread.h>
 +#include <stdbool.h>
 +#include <stddef.h>
 +#include <stdint.h>
@@ -64,6 +75,8 @@ index 0000000..175e251
 +	size_t page_size;
 +	size_t data_size;
 +	uint64_t reg_mask;
++	uint64_t lost_events;
++	uint64_t oversize_events;
 +	enum hwbp_ring_kind kind;
 +	uintptr_t address;
 +	bool active;
@@ -80,15 +93,21 @@ index 0000000..175e251
 +};
 +
 +struct hwbp_ring_collector {
++	pthread_mutex_t lock;
++	bool lock_initialized;
 +	struct hwbp_ring_slot slots[HWBP_RING_MAX_SLOTS];
 +};
 +
-+void hwbp_ring_collector_init(struct hwbp_ring_collector *c);
++int hwbp_ring_collector_init(struct hwbp_ring_collector *c);
 +int hwbp_ring_collector_add(struct hwbp_ring_collector *c, pid_t target_tid,
 +			    enum hwbp_ring_kind kind, uintptr_t address,
 +			    unsigned length, size_t ring_pages, int *slot_out);
++/* Returns >=0 sample count, -EOVERFLOW on PERF_RECORD_LOST, or -EMSGSIZE on oversize record. */
 +int hwbp_ring_collector_poll(struct hwbp_ring_collector *c, int slot,
 +			     struct hwbp_ring_sample *out, size_t max_samples);
++int hwbp_ring_collector_slot_fd(struct hwbp_ring_collector *c, int slot);
++int hwbp_ring_collector_stats(struct hwbp_ring_collector *c, int slot,
++			      uint64_t *lost_out, uint64_t *oversize_out);
 +void hwbp_ring_collector_remove(struct hwbp_ring_collector *c, int slot);
 +void hwbp_ring_collector_destroy(struct hwbp_ring_collector *c);
 +
@@ -97,12 +116,245 @@ index 0000000..175e251
 +#endif
 +
 +#endif
+diff --git a/src/hwbp_collector_main.c b/src/hwbp_collector_main.c
+new file mode 100644
+index 0000000..8122e72
+--- /dev/null
++++ b/src/hwbp_collector_main.c
+@@ -0,0 +1,227 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#define _GNU_SOURCE
++#include "hwbp_ring_collector.h"
++
++#include <errno.h>
++#include <inttypes.h>
++#include <poll.h>
++#include <signal.h>
++#include <stddef.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/socket.h>
++#include <sys/syscall.h>
++#include <sys/un.h>
++#include <unistd.h>
++
++#define TAG_HWBP_SAMPLE 0x03U
++
++static volatile sig_atomic_t g_stop = 0;
++static volatile uint64_t g_watch_word __attribute__((aligned(8))) = 0;
++
++static void on_sig(int sig)
++{
++	(void)sig;
++	g_stop = 1;
++}
++
++static int send_all_nosignal(int fd, const uint8_t *buf, size_t len)
++{
++	size_t off = 0;
++	while (off < len) {
++		ssize_t n = send(fd, buf + off, len - off, MSG_NOSIGNAL);
++		if (n < 0) {
++			if (errno == EINTR)
++				continue;
++			return -errno;
++		}
++		if (n == 0)
++			return -EIO;
++		off += (size_t)n;
++	}
++	return 0;
++}
++
++static int send_sample_unix(const char *sock_path, const struct hwbp_ring_sample *s)
++{
++	struct sockaddr_un addr;
++	uint8_t frame[4 + 33];
++	uint32_t payload_len = 33U;
++	size_t path_len = strlen(sock_path);
++	int fd, err;
++
++	if (!path_len || path_len >= sizeof(addr.sun_path))
++		return -ENAMETOOLONG;
++	fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
++	if (fd < 0)
++		return -errno;
++
++	memset(&addr, 0, sizeof(addr));
++	addr.sun_family = AF_UNIX;
++	memcpy(addr.sun_path, sock_path, path_len + 1);
++	if (connect(fd, (struct sockaddr *)&addr,
++		    (socklen_t)(offsetof(struct sockaddr_un, sun_path) + path_len + 1)) < 0) {
++		err = -errno;
++		close(fd);
++		return err;
++	}
++
++	frame[0] = (uint8_t)(payload_len >> 24);
++	frame[1] = (uint8_t)(payload_len >> 16);
++	frame[2] = (uint8_t)(payload_len >> 8);
++	frame[3] = (uint8_t)payload_len;
++	frame[4] = TAG_HWBP_SAMPLE;
++	memcpy(frame + 5, &s->ip, 8);
++	memcpy(frame + 13, &s->addr, 8);
++	memcpy(frame + 21, &s->time_ns, 8);
++	memcpy(frame + 29, &s->pid, 4);
++	memcpy(frame + 33, &s->tid, 4);
++
++	err = send_all_nosignal(fd, frame, sizeof(frame));
++	close(fd);
++	return err;
++}
++
++static int run_self_test(void)
++{
++	struct hwbp_ring_collector c;
++	int slot = -1;
++	int err;
++
++	if (hwbp_ring_collector_init(&c) != 0)
++		return 1;
++	if (hwbp_ring_collector_add(&c, getpid(), (enum hwbp_ring_kind)99,
++				    (uintptr_t)&g_watch_word, 8, 1, &slot) != -EINVAL) {
++		hwbp_ring_collector_destroy(&c);
++		return 1;
++	}
++	err = hwbp_ring_collector_add(&c, (pid_t)syscall(SYS_gettid), HWBP_RING_WRITE,
++				      (uintptr_t)&g_watch_word, 8, 1, &slot);
++	if (err != 0) {
++		hwbp_ring_collector_destroy(&c);
++		if (err == -EPERM || err == -EACCES || err == -ENODEV ||
++		    err == -ENOSYS || err == -EOPNOTSUPP) {
++			printf("HWBP_COLLECTOR_SKIP errno=%d (%s)\n", -err, strerror(-err));
++			return 77;
++		}
++		fprintf(stderr, "self-test add failed: %d (%s)\n", err, strerror(-err));
++		return 1;
++	}
++
++	g_watch_word = 0x11223344ULL;
++	struct hwbp_ring_sample out[4];
++	int n = hwbp_ring_collector_poll(&c, slot, out, 4);
++	hwbp_ring_collector_destroy(&c);
++	if (n <= 0) {
++		fprintf(stderr, "self-test poll returned %d\n", n);
++		return 1;
++	}
++	printf("HWBP_COLLECTOR_SELF_TEST_PASS samples=%d\n", n);
++	return 0;
++}
++
++static void usage(const char *prog)
++{
++	fprintf(stderr,
++		"usage: %s --self-test\n"
++		"       %s --tid <tid> --kind <exec|write|rw> --addr <hex> [--len <1|2|4|8>] [--pages <pow2>] [--max <N>] [--timeout-ms <ms>] [--unix-sock <path>]\n",
++		prog, prog);
++}
++
++int main(int argc, char **argv)
++{
++	pid_t tid = 0;
++	enum hwbp_ring_kind kind = HWBP_RING_WRITE;
++	uintptr_t addr = 0;
++	unsigned len = 4;
++	size_t pages = 1;
++	size_t max_total = 16;
++	int timeout_ms = 1000;
++	const char *sock_path = NULL;
++	bool have_tid = false, have_addr = false, have_kind = false;
++
++	if (argc == 2 && strcmp(argv[1], "--help") == 0) {
++		usage(argv[0]);
++		return 0;
++	}
++	if (argc == 2 && strcmp(argv[1], "--self-test") == 0)
++		return run_self_test();
++
++	for (int i = 1; i < argc; i++) {
++		if (strcmp(argv[i], "--tid") == 0 && i + 1 < argc) {
++			tid = (pid_t)strtol(argv[++i], NULL, 10);
++			have_tid = tid > 0;
++		} else if (strcmp(argv[i], "--kind") == 0 && i + 1 < argc) {
++			const char *k = argv[++i];
++			have_kind = true;
++			if (strcmp(k, "exec") == 0) kind = HWBP_RING_EXEC;
++			else if (strcmp(k, "write") == 0) kind = HWBP_RING_WRITE;
++			else if (strcmp(k, "rw") == 0) kind = HWBP_RING_RW;
++			else return 2;
++		} else if (strcmp(argv[i], "--addr") == 0 && i + 1 < argc) {
++			addr = (uintptr_t)strtoull(argv[++i], NULL, 0);
++			have_addr = addr != 0;
++		} else if (strcmp(argv[i], "--len") == 0 && i + 1 < argc) {
++			len = (unsigned)strtoul(argv[++i], NULL, 10);
++		} else if (strcmp(argv[i], "--pages") == 0 && i + 1 < argc) {
++			pages = (size_t)strtoull(argv[++i], NULL, 10);
++		} else if (strcmp(argv[i], "--max") == 0 && i + 1 < argc) {
++			max_total = (size_t)strtoull(argv[++i], NULL, 10);
++		} else if (strcmp(argv[i], "--timeout-ms") == 0 && i + 1 < argc) {
++			timeout_ms = (int)strtol(argv[++i], NULL, 10);
++		} else if (strcmp(argv[i], "--unix-sock") == 0 && i + 1 < argc) {
++			sock_path = argv[++i];
++		} else {
++			usage(argv[0]);
++			return 2;
++		}
++	}
++
++	if (!have_tid || !have_addr || !have_kind) {
++		usage(argv[0]);
++		return 2;
++	}
++
++	signal(SIGINT, on_sig);
++	signal(SIGTERM, on_sig);
++
++	struct hwbp_ring_collector c;
++	int slot = -1;
++	int err = hwbp_ring_collector_init(&c);
++	if (err)
++		return 1;
++	err = hwbp_ring_collector_add(&c, tid, kind, addr, len, pages, &slot);
++	if (err) {
++		fprintf(stderr, "hwbp_ring_collector_add failed: %d (%s)\n", err, strerror(-err));
++		hwbp_ring_collector_destroy(&c);
++		return 1;
++	}
++
++	int fd = hwbp_ring_collector_slot_fd(&c, slot);
++	size_t collected = 0;
++	while (!g_stop && collected < max_total) {
++		struct pollfd pfd = { fd, POLLIN, 0 };
++		int pr = poll(&pfd, 1, timeout_ms);
++		if (pr < 0 && errno == EINTR)
++			continue;
++		if (pr <= 0)
++			break;
++		struct hwbp_ring_sample batch[16];
++		int n = hwbp_ring_collector_poll(&c, slot, batch, 16);
++		if (n < 0) {
++			fprintf(stderr, "poll error: %d (%s)\n", n, strerror(-n));
++			break;
++		}
++		for (int i = 0; i < n && collected < max_total; i++, collected++) {
++			if (sock_path)
++				(void)send_sample_unix(sock_path, &batch[i]);
++			else
++				printf("{\"ip\":\"0x%" PRIx64 "\",\"addr\":\"0x%" PRIx64 "\",\"time_ns\":%" PRIu64 ",\"pid\":%u,\"tid\":%u}\n",
++				       batch[i].ip, batch[i].addr, batch[i].time_ns, batch[i].pid, batch[i].tid);
++		}
++	}
++
++	hwbp_ring_collector_destroy(&c);
++	return 0;
++}
 diff --git a/src/hwbp_ring_collector.c b/src/hwbp_ring_collector.c
 new file mode 100644
-index 0000000..92c39c3
+index 0000000..5663131
 --- /dev/null
 +++ b/src/hwbp_ring_collector.c
-@@ -0,0 +1,223 @@
+@@ -0,0 +1,336 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +#define _GNU_SOURCE
 +#include "hwbp_ring_collector.h"
@@ -125,13 +377,20 @@ index 0000000..92c39c3
 +#define RING_REG_COUNT 0U
 +#endif
 +
-+void hwbp_ring_collector_init(struct hwbp_ring_collector *c)
++int hwbp_ring_collector_init(struct hwbp_ring_collector *c)
 +{
++	int err;
++
 +	if (!c)
-+		return;
++		return -EINVAL;
 +	memset(c, 0, sizeof(*c));
 +	for (size_t i = 0; i < HWBP_RING_MAX_SLOTS; i++)
 +		c->slots[i].fd = -1;
++	err = pthread_mutex_init(&c->lock, NULL);
++	if (err != 0)
++		return -err;
++	c->lock_initialized = true;
++	return 0;
 +}
 +
 +int hwbp_ring_collector_add(struct hwbp_ring_collector *c, pid_t target_tid,
@@ -145,7 +404,9 @@ index 0000000..92c39c3
 +	int fd;
 +	size_t start, end, idx;
 +
-+	if (!c || target_tid <= 0 || !address || !ring_pages || (ring_pages & (ring_pages - 1U)) != 0)
++	if (!c || !c->lock_initialized || target_tid <= 0 || !address || !ring_pages ||
++	    (ring_pages & (ring_pages - 1U)) != 0 ||
++	    (kind != HWBP_RING_EXEC && kind != HWBP_RING_WRITE && kind != HWBP_RING_RW))
 +		return -EINVAL;
 +	if (kind == HWBP_RING_EXEC) {
 +		if (length != 4 || (address & 3U))
@@ -159,16 +420,22 @@ index 0000000..92c39c3
 +		end = HWBP_RING_MAX_SLOTS;
 +	}
 +
-+	for (idx = start; idx < end; idx++) {
-+		if (!c->slots[idx].active)
-+			break;
-+	}
-+	if (idx == end)
-+		return -ENOSPC;
-+
 +	page_sz = sysconf(_SC_PAGESIZE);
 +	if (page_sz <= 0)
 +		return -EINVAL;
++	if (ring_pages > (SIZE_MAX / (size_t)page_sz) - 1U)
++		return -EOVERFLOW;
++
++	pthread_mutex_lock(&c->lock);
++	for (idx = start; idx < end; idx++) {
++		if (!c->slots[idx].active) {
++			c->slots[idx].active = true;
++			break;
++		}
++	}
++	pthread_mutex_unlock(&c->lock);
++	if (idx == end)
++		return -ENOSPC;
 +
 +	/* sigtrap=0 keeps uses_default_overflow_handler()==true so Linux arm64
 +	 * hw_breakpoint.c performs kernel single-step without SIGTRAP or .text BRK. */
@@ -182,8 +449,10 @@ index 0000000..92c39c3
 +	attr.sample_period = 1;
 +	attr.wakeup_events = 1;
 +	attr.disabled = 1;
++	attr.pinned = 1;
 +	attr.exclude_kernel = 1;
 +	attr.exclude_hv = 1;
++	attr.remove_on_exec = 1;
 +	attr.sample_type = PERF_SAMPLE_IP | PERF_SAMPLE_TID | PERF_SAMPLE_TIME | PERF_SAMPLE_ADDR;
 +	if (RING_REG_MASK != 0) {
 +		attr.sample_type |= PERF_SAMPLE_REGS_USER;
@@ -191,32 +460,48 @@ index 0000000..92c39c3
 +	}
 +
 +	fd = (int)syscall(SYS_perf_event_open, &attr, target_tid, -1, -1, PERF_FLAG_FD_CLOEXEC);
-+	if (fd < 0)
-+		return -errno;
++	if (fd < 0) {
++		int err = -errno;
++		pthread_mutex_lock(&c->lock);
++		c->slots[idx].active = false;
++		pthread_mutex_unlock(&c->lock);
++		return err;
++	}
 +
 +	mmap_len = (1U + ring_pages) * (size_t)page_sz;
 +	base = mmap(NULL, mmap_len, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
 +	if (base == MAP_FAILED) {
 +		int err = -errno;
 +		close(fd);
++		pthread_mutex_lock(&c->lock);
++		c->slots[idx].active = false;
++		pthread_mutex_unlock(&c->lock);
 +		return err;
 +	}
 +	if (ioctl(fd, PERF_EVENT_IOC_ENABLE, 0) < 0) {
 +		int err = -errno;
 +		munmap(base, mmap_len);
 +		close(fd);
++		pthread_mutex_lock(&c->lock);
++		c->slots[idx].active = false;
++		pthread_mutex_unlock(&c->lock);
 +		return err;
 +	}
 +
++	pthread_mutex_lock(&c->lock);
 +	c->slots[idx].fd = fd;
 +	c->slots[idx].mmap_base = base;
 +	c->slots[idx].mmap_len = mmap_len;
 +	c->slots[idx].page_size = (size_t)page_sz;
 +	c->slots[idx].data_size = ring_pages * (size_t)page_sz;
 +	c->slots[idx].reg_mask = RING_REG_MASK;
++	c->slots[idx].lost_events = 0;
++	c->slots[idx].oversize_events = 0;
 +	c->slots[idx].kind = kind;
 +	c->slots[idx].address = address;
 +	c->slots[idx].active = true;
++	pthread_mutex_unlock(&c->lock);
++
 +	if (slot_out)
 +		*slot_out = (int)idx;
 +	return 0;
@@ -244,13 +529,19 @@ index 0000000..92c39c3
 +	const uint8_t *data_ring;
 +	uint64_t head, tail;
 +	size_t produced = 0;
++	int err = 0;
 +	uint8_t rec_buf[512];
 +
-+	if (!c || slot < 0 || (size_t)slot >= HWBP_RING_MAX_SLOTS || (!out && max_samples > 0))
++	if (!c || !c->lock_initialized || slot < 0 || (size_t)slot >= HWBP_RING_MAX_SLOTS ||
++	    (!out && max_samples > 0))
 +		return -EINVAL;
++
++	pthread_mutex_lock(&c->lock);
 +	s = &c->slots[slot];
-+	if (!s->active || s->fd < 0 || !s->mmap_base)
++	if (!s->active || s->fd < 0 || !s->mmap_base) {
++		pthread_mutex_unlock(&c->lock);
 +		return -ENOENT;
++	}
 +
 +	meta = (struct perf_event_mmap_page *)s->mmap_base;
 +	data_ring = (const uint8_t *)s->mmap_base + s->page_size;
@@ -260,9 +551,41 @@ index 0000000..92c39c3
 +	while (tail < head && produced < max_samples) {
 +		struct perf_event_header hdr;
 +		ring_copy(data_ring, s->data_size, tail, &hdr, sizeof(hdr));
-+		if (hdr.size < sizeof(hdr) || tail + hdr.size > head)
++		if (hdr.size < sizeof(hdr)) {
++			if (produced == 0)
++				err = -EIO;
 +			break;
-+		if (hdr.type == PERF_RECORD_SAMPLE && hdr.size <= sizeof(rec_buf)) {
++		}
++		if (tail + hdr.size > head)
++			break;
++
++		if (hdr.type == PERF_RECORD_LOST || hdr.type == PERF_RECORD_LOST_SAMPLES) {
++			uint64_t lost = 1;
++			if (produced > 0)
++				break;
++			if (hdr.size <= sizeof(rec_buf)) {
++				ring_copy(data_ring, s->data_size, tail, rec_buf, hdr.size);
++				if (hdr.type == PERF_RECORD_LOST && hdr.size >= sizeof(hdr) + 16U)
++					memcpy(&lost, rec_buf + sizeof(hdr) + 8U, sizeof(lost));
++				else if (hdr.type == PERF_RECORD_LOST_SAMPLES && hdr.size >= sizeof(hdr) + 8U)
++					memcpy(&lost, rec_buf + sizeof(hdr), sizeof(lost));
++			}
++			s->lost_events += lost;
++			tail += hdr.size;
++			err = -EOVERFLOW;
++			break;
++		}
++
++		if (hdr.size > sizeof(rec_buf)) {
++			if (produced > 0)
++				break;
++			s->oversize_events++;
++			tail += hdr.size;
++			err = -EMSGSIZE;
++			break;
++		}
++
++		if (hdr.type == PERF_RECORD_SAMPLE) {
 +			struct hwbp_ring_sample sample;
 +			size_t off = sizeof(hdr);
 +
@@ -301,28 +624,184 @@ index 0000000..92c39c3
 +	}
 +
 +	__atomic_store_n(&meta->data_tail, tail, __ATOMIC_RELEASE);
-+	return (int)produced;
++	pthread_mutex_unlock(&c->lock);
++	return err < 0 ? err : (int)produced;
++}
++
++int hwbp_ring_collector_slot_fd(struct hwbp_ring_collector *c, int slot)
++{
++	int fd = -ENOENT;
++
++	if (!c || !c->lock_initialized || slot < 0 || (size_t)slot >= HWBP_RING_MAX_SLOTS)
++		return -EINVAL;
++	pthread_mutex_lock(&c->lock);
++	if (c->slots[slot].active && c->slots[slot].fd >= 0)
++		fd = c->slots[slot].fd;
++	pthread_mutex_unlock(&c->lock);
++	return fd;
++}
++
++int hwbp_ring_collector_stats(struct hwbp_ring_collector *c, int slot,
++			      uint64_t *lost_out, uint64_t *oversize_out)
++{
++	if (!c || !c->lock_initialized || slot < 0 || (size_t)slot >= HWBP_RING_MAX_SLOTS)
++		return -EINVAL;
++	pthread_mutex_lock(&c->lock);
++	if (!c->slots[slot].active) {
++		pthread_mutex_unlock(&c->lock);
++		return -ENOENT;
++	}
++	if (lost_out)
++		*lost_out = c->slots[slot].lost_events;
++	if (oversize_out)
++		*oversize_out = c->slots[slot].oversize_events;
++	pthread_mutex_unlock(&c->lock);
++	return 0;
 +}
 +
 +void hwbp_ring_collector_remove(struct hwbp_ring_collector *c, int slot)
 +{
-+	struct hwbp_ring_slot *s;
++	void *base = NULL;
++	size_t len = 0;
++	int fd = -1;
 +
-+	if (!c || slot < 0 || (size_t)slot >= HWBP_RING_MAX_SLOTS)
++	if (!c || !c->lock_initialized || slot < 0 || (size_t)slot >= HWBP_RING_MAX_SLOTS)
 +		return;
-+	s = &c->slots[slot];
-+	if (s->mmap_base && s->mmap_base != MAP_FAILED)
-+		munmap(s->mmap_base, s->mmap_len);
-+	if (s->fd >= 0)
-+		close(s->fd);
-+	memset(s, 0, sizeof(*s));
-+	s->fd = -1;
++
++	pthread_mutex_lock(&c->lock);
++	base = c->slots[slot].mmap_base;
++	len = c->slots[slot].mmap_len;
++	fd = c->slots[slot].fd;
++	memset(&c->slots[slot], 0, sizeof(c->slots[slot]));
++	c->slots[slot].fd = -1;
++	pthread_mutex_unlock(&c->lock);
++
++	if (base && base != MAP_FAILED)
++		munmap(base, len);
++	if (fd >= 0)
++		close(fd);
 +}
 +
 +void hwbp_ring_collector_destroy(struct hwbp_ring_collector *c)
 +{
-+	if (!c)
++	if (!c || !c->lock_initialized)
 +		return;
 +	for (size_t i = 0; i < HWBP_RING_MAX_SLOTS; i++)
 +		hwbp_ring_collector_remove(c, (int)i);
++	pthread_mutex_destroy(&c->lock);
++	c->lock_initialized = false;
++}
+diff --git a/tests/test_hwbp_ring.c b/tests/test_hwbp_ring.c
+new file mode 100644
+index 0000000..0b627d5
+--- /dev/null
++++ b/tests/test_hwbp_ring.c
+@@ -0,0 +1,108 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#define _GNU_SOURCE
++#include "hwbp_ring_collector.h"
++
++#include <assert.h>
++#include <errno.h>
++#include <fcntl.h>
++#include <linux/perf_event.h>
++#include <pthread.h>
++#include <stdio.h>
++#include <string.h>
++#include <sys/mman.h>
++#include <unistd.h>
++
++struct race_ctx {
++	struct hwbp_ring_collector *c;
++	int slot;
++};
++
++static void *poller_thread(void *arg)
++{
++	struct race_ctx *ctx = (struct race_ctx *)arg;
++	struct hwbp_ring_sample out[2];
++	for (int i = 0; i < 500; i++) {
++		int rc = hwbp_ring_collector_poll(ctx->c, ctx->slot, out, 2);
++		assert(rc == 0 || rc == -ENOENT);
++	}
++	return NULL;
++}
++
++int main(void)
++{
++	struct hwbp_ring_collector c;
++	long page_sz = sysconf(_SC_PAGESIZE);
++	assert(page_sz > 0);
++	assert(hwbp_ring_collector_init(&c) == 0);
++
++	int slot = -1;
++	assert(hwbp_ring_collector_add(&c, getpid(), (enum hwbp_ring_kind)42, 0x1000, 4, 1, &slot) == -EINVAL);
++	assert(hwbp_ring_collector_add(&c, getpid(), HWBP_RING_WRITE, 0x1000, 4,
++				       (SIZE_MAX / (size_t)page_sz) + 1U, &slot) == -EOVERFLOW);
++
++	size_t syn_len = (size_t)(2 * page_sz);
++	uint8_t *syn = mmap(NULL, syn_len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	assert(syn != MAP_FAILED);
++	memset(syn, 0, syn_len);
++	int dummy_fd = open("/dev/null", O_RDONLY);
++	assert(dummy_fd >= 0);
++
++	pthread_mutex_lock(&c.lock);
++	c.slots[0].fd = dummy_fd;
++	c.slots[0].mmap_base = syn;
++	c.slots[0].mmap_len = syn_len;
++	c.slots[0].page_size = (size_t)page_sz;
++	c.slots[0].data_size = (size_t)page_sz;
++	c.slots[0].kind = HWBP_RING_WRITE;
++	c.slots[0].address = 0x2000;
++	c.slots[0].active = true;
++	pthread_mutex_unlock(&c.lock);
++
++	struct perf_event_mmap_page *meta = (struct perf_event_mmap_page *)syn;
++	uint8_t *ring = syn + page_sz;
++	size_t pos = 0;
++
++	struct perf_event_header h_sample = { PERF_RECORD_SAMPLE, 0, 40 };
++	uint64_t ip = 0x55550000ULL, ts = 777ULL, addr = 0x2000ULL;
++	uint32_t pid = 11, tid = 22;
++	memcpy(ring + pos, &h_sample, 8);
++	memcpy(ring + pos + 8, &ip, 8);
++	memcpy(ring + pos + 16, &pid, 4);
++	memcpy(ring + pos + 20, &tid, 4);
++	memcpy(ring + pos + 24, &ts, 8);
++	memcpy(ring + pos + 32, &addr, 8);
++	pos += 40;
++
++	struct perf_event_header h_lost = { PERF_RECORD_LOST, 0, 24 };
++	uint64_t id = 1, lost = 3;
++	memcpy(ring + pos, &h_lost, 8);
++	memcpy(ring + pos + 8, &id, 8);
++	memcpy(ring + pos + 16, &lost, 8);
++	pos += 24;
++
++	struct perf_event_header h_over = { PERF_RECORD_SAMPLE, 0, 600 };
++	memcpy(ring + pos, &h_over, 8);
++	pos += 600;
++
++	__atomic_store_n(&meta->data_head, (uint64_t)pos, __ATOMIC_RELEASE);
++
++	struct hwbp_ring_sample out[4];
++	assert(hwbp_ring_collector_poll(&c, 0, out, 4) == 1);
++	assert(out[0].ip == ip && out[0].tid == 22);
++	assert(hwbp_ring_collector_poll(&c, 0, out, 4) == -EOVERFLOW);
++	assert(hwbp_ring_collector_poll(&c, 0, out, 4) == -EMSGSIZE);
++	uint64_t lost_stat = 0, over_stat = 0;
++	assert(hwbp_ring_collector_stats(&c, 0, &lost_stat, &over_stat) == 0);
++	assert(lost_stat == 3 && over_stat == 1);
++
++	/* Concurrent poll vs remove under mutex lock */
++	pthread_t th;
++	struct race_ctx ctx = { &c, 0 };
++	assert(pthread_create(&th, NULL, poller_thread, &ctx) == 0);
++	hwbp_ring_collector_remove(&c, 0);
++	pthread_join(th, NULL);
++
++	hwbp_ring_collector_destroy(&c);
++	printf("HWBP_RING_UNIT_PASS\n");
++	return 0;
 +}

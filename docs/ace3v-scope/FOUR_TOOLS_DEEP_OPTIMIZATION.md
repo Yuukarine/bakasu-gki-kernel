@@ -43,7 +43,7 @@ All 4 upstream repositories were cloned into `.tmp/tool-audit/` (gitignored):
   2. `uprobe_write_opcode()` allocates a private COW executable page inside the target process, patches a `BRK` trap opcode into `.text` (breaking `.text` CRC/hash verification), adds an `[uprobes]` anonymous executable VMA in `/proc/<pid>/maps` / `/proc/<pid>/smaps`, and shifts `Private_Dirty` / `Anonymous` accounting in `smaps_rollup`.
   3. On ARM64, software `BRK` + kernel uprobe single-step also triggers context-switch and uprobe xol-slot overhead on hot functions.
 - **Optimization / Replacement (`patches/four-tools/arm64-virtual-page-breakpoint.patch`):**
-  - Introduces `include/hwbp_ring_collector.h`, `src/hwbp_ring_collector.c`, and `Makefile`: zero-`.text`-modification alternative using `perf_event_open(PERF_TYPE_BREAKPOINT)` across the hardware `6 BRP / 4 WRP` budget with `sigtrap = 0`, `PERF_SAMPLE_REGS_USER` (`regs[33]` for `X0..X29, LR, SP, PC`), and an `mmap` ring buffer. All FDs reside strictly inside the cloaked collector process.
+  - Introduces `include/hwbp_ring_collector.h`, `src/hwbp_ring_collector.c`, CLI binary `src/hwbp_collector_main.c` (`hwbp-ring-collector`), unit suite `tests/test_hwbp_ring.c`, and `Makefile`: zero-`.text`-modification alternative using `perf_event_open(PERF_TYPE_BREAKPOINT)` across the hardware `6 BRP / 4 WRP` budget with `sigtrap = 0`, `pinned = 1`, `remove_on_exec = 1`, `pthread_mutex_t` slot synchronization, `PERF_RECORD_LOST` (`lost_events`/`oversize_events`) reporting, `PERF_SAMPLE_REGS_USER` (`regs[33]` for `X0..X29, LR, SP, PC`), and an `mmap` ring buffer streaming `TAG_HWBP_SAMPLE` (`0x03`) frames over `AF_UNIX`. All FDs reside strictly inside the cloaked collector process.
 
 ### 2.2 `UAM-CoordDecrypt` (`aa05d12c026b53472194e5ad7e7eb070dbc078ce`)
 - **Files audited:** `CMakeLists.txt:1-58`, `README.md:1-103`, `include/{MemoryRead,UamUdpOffsets,UdpReplicaCapture,UdpReplicaTransport,UdpReplicaRuntime}.h`, `src/{UdpReplicaCapture.cpp:1-332,UdpReplicaTransport.cpp:1-49,UdpReplicaMetadata.cpp:1-847,UdpReplicaRuntime.cpp:1-436,UamUdpOffsets.cpp:1-122,UdpReplicaFields.cpp:1-200,UdpReplicaConsumer.cpp:1-108}`.
@@ -52,9 +52,9 @@ All 4 upstream repositories were cloned into `.tmp/tool-audit/` (gitignored):
   2. `src/UdpReplicaTransport.cpp:16-47`: allocates `std::vector<uint8_t> aligned` and instantiates/keys `mbedtls_gcm_context` + `mbedtls_gcm_setkey()` on every single incoming packet, burning CPU key-schedule cycles on mobile cores.
   3. `src/UdpReplicaMetadata.cpp:36-46,798-837` and `src/UdpReplicaRuntime.cpp:157-166,306-311`: perform single-field memory reads and repeated `/proc/<pid>/fd` + `/proc/<pid>/net/udp{,6}` scans on timer/miss paths, while also keeping full AES-GCM decryption on the Android device rather than offloading encrypted wire frames to PC.
 - **Optimization (`patches/four-tools/UAM-CoordDecrypt.patch`):**
-  - `src/UdpReplicaCapture.cpp`: reads optional `ACE3V_SCOPE_UID` env and invokes `prctl(0x41434533, 3UL, uidVal, 0UL, 0UL)` (`ACE3V_SCOPE_CMD_ADD_UID`), configures `PACKET_VERSION = TPACKET_V3` + `PACKET_RX_RING` (32 blocks × 64 KiB, `tp_retire_blk_tov = 16ms`) + `mmap`, and drains via atomic `TP_STATUS_USER` / `TP_STATUS_KERNEL` acquire/release handoff (`DrainRing`).
+  - `src/UdpReplicaCapture.cpp`: strictly validates `ACE3V_SCOPE_UID` (`ValidateScopeUidEnv`, digits-only `1..UINT32_MAX`; malformed value fails `OpenSocket` with `EINVAL`), invokes `prctl(0x41434533, 3UL/1UL, ...)` with rollback in `CloseSource()`, enables `PACKET_VERSION = TPACKET_V3` + `PACKET_TIMESTAMP` (`SOF_TIMESTAMPING_SOFTWARE | SOF_TIMESTAMPING_RX_SOFTWARE`) + `PACKET_RX_RING` (32 blocks × 64 KiB, fail-closed on `MAP_FAILED`), and drains validated frames via `DrainTpacketV3Block()` with bounds-checked `tp_mac`/`tp_next_offset`.
   - `src/UdpReplicaTransport.cpp`: replaces per-packet allocations and AES key schedules with `thread_local` scratch `aligned` buffer and key-cached `mbedtls_gcm_context` (`CachedKeyedGcm`).
-  - `src/UdpReplicaRuntime.cpp`: throttles background `refreshSockets(false)` scans to once every 2 seconds while allowing forced `refreshSockets(true)` on unknown socket endpoints.
+  - `src/UdpReplicaRuntime.cpp`: replaces deprecated C++20 `shared_ptr` free atomic ops with `std::atomic<std::shared_ptr<const RuntimeSnapshot>>` (plus mutex fallback when `__cpp_lib_atomic_shared_ptr` is absent), throttles `refreshSockets(false)` scans cleanly on `!Owned` packet misses, and adds CMake/CTest unit coverage in `tests/uam_unit_tests.cpp`.
 
 ### 2.3 `cfxf-physx-collision-reader` (`155e319194c6acd604262d9c5cc43957637104f6`)
 - **Files audited:** `CMakeLists.txt:1-12`, `include/cfxf/collision_reader.h:1-160`, `src/offsets.h:1-35`, `src/offsets.cpp:1-69`, `src/collision_reader.cpp:1-1030`.
@@ -63,15 +63,16 @@ All 4 upstream repositories were cloned into `.tmp/tool-audit/` (gitignored):
   2. `src/collision_reader.cpp:623-632`: `ReadTriangleHeader()` issues 6 separate single-field memory reads (`vtable`, `vertexCount`, `triangleCount`, `vertices`, `indices`, `flags`).
   3. `src/collision_reader.cpp:755-816,871-927`: caches up to 128 MB of PhysX mesh geometry and executes `Revalidate()` across every tracked rigid body (`ReadBodyFields`, 9 field reads per body) sequentially on the device.
 - **Optimization (`patches/four-tools/cfxf-physx-collision-reader.patch`):**
-  - `include/cfxf/collision_reader.h`: adds `MemoryReader::BatchEntry` + `MemoryReader::ReadBatch` scatter-gather hook (`process_vm_readv`) and `SerializeSnapshotFrame()` (magic `0x46584643` `"CFXF"`, max 65536B) for thin-collector -> PC offload streaming.
-  - `src/collision_reader.cpp`: upgrades `ReadName()` to page-safe 64-byte chunk reads (`std::memchr` NUL scan, scalar fallback at page boundaries), upgrades `ReadTriangleHeader()` to a single 128-byte block read (`BlockView`), and batches `Revalidate()` body header/identity checks in chunks of 64 bodies via `Memory().readBatch`.
+  - `include/cfxf/collision_reader.h` & `src/cfxf_offload_cli.cpp`: adds `MemoryReader::BatchEntry` + `MemoryReader::ReadBatch` (`ReadSingleProcessVm` / `ReadBatchProcessVm` 128-iovec scatter-gather), multi-frame `SerializeSnapshotFrame()` / `SerializeSnapshotFrames()` (`v2`, magic `0x46584643` `"CFXF"`, max 65536B with 68B body + 48B shape summaries), and offload CLI `cfxf_offload_collector` + CTest suite `tests/cfxf_collision_tests.cpp`.
+  - `src/collision_reader.cpp`: upgrades `ReadName()` to page-safe 64-byte chunk reads (`std::memchr` NUL scan, scalar fallback at page boundaries), upgrades `ReadTriangleHeader()` to a single speculative 128-byte block read (`BlockView`) that never corrupts `meshStatistics.readBytes` on failure and stops cleanly on `LimitExceeded`, and adds bounds-checked 64-body batching in `Revalidate()` (`ReadBodyFields()` fallback on short reads/failures).
 
 ### 2.4 `radar-pages` (`3d6f54f29614cfaac7024223d028040639ec0b2d`)
-- **Files audited:** `transport.js:1-269`, `entry.js:1-34`, `lolm/transport.js:1-261`, `radar-portal.js:1-188`, `uam/view.html:1-207`, `uam/radar.js:1-420,750-1053`, `dfm/room.mjs:1-250`, `online/online.js:1-115`, `{uam,dfm,cfm,codm,lolm,SGAME,Valorant}/view.html`, `online/index.html`, `{cfm,codm,Valorant}/radar.mjs`, `SGAME/radar.js`.
+- **Files audited:** `transport.js:1-269`, `entry.js:1-34`, `lolm/transport.js:1-261`, `radar-portal.js:1-188`, `uam/view.html:1-207`, `uam/radar.js:1-420,750-1053`, `dfm/room.mjs:1-250`, `online/online.js:1-115`, `chat/{index.html,room-join.js,room.js,peer-chat.js}`, `{uam,dfm,cfm,codm,lolm,SGAME,Valorant}/view.html`, `online/index.html`, `{cfm,codm,Valorant}/radar.mjs`, `SGAME/radar.js`.
 - **Detection & exposure findings:**
-  1. All 8 game viewer HTML entry points (`uam/view.html:9`, `dfm/view.html:9`, `cfm/view.html:8`, `codm/view.html:7`, `lolm/view.html:9`, `SGAME/view.html:12`, `Valorant/view.html:10`, `online/index.html:11`) and default configs (`transport.js:18,68`, `lolm/transport.js:17,67`, `radar-portal.js:4,19`) hardcode remote cleartext `ws://103.236.84.5:19558/radar-ws`. Running any relay/listener on the phone exposes open sockets in `/proc/net/tcp` & `INET_DIAG` and leaks telemetry off-host.
+  1. All game & chat viewer HTML entry points (`uam/view.html`, `dfm/view.html`, `cfm/view.html`, `codm/view.html`, `lolm/view.html`, `SGAME/view.html`, `Valorant/view.html`, `online/index.html`, `chat/index.html`) and default configs (`transport.js`, `lolm/transport.js`, `radar-portal.js`, `chat/*.js`) hardcode remote cleartext `ws://103.236.84.5:19558/radar-ws`. Running any relay/listener on the phone exposes open sockets in `/proc/net/tcp` & `INET_DIAG` and leaks telemetry off-host.
+  2. External CDN asset/map URLs (`media.meilinvps.com`, `game.gtimg.cn`) leak local viewer requests unless gated in local loopback mode.
 - **Optimization (`patches/four-tools/radar-pages.patch`):**
-  - `transport.js`, `lolm/transport.js`, and `radar-portal.js`: add `resolveEndpoint()` supporting `?endpoint=ws://127.0.0.1:...` (strictly restricted to loopback hosts `127.0.0.1` / `localhost` / `::1`) and automatic same-origin loopback `/radar-ws` resolution when served locally by `tools/ace3v-runtime-stack/pc_offload_runner.py` on Arch Linux.
+  - Rewrites all 10 hardcoded `ws://103.236.84.5:19558/radar-ws` endpoints (including `chat/index.html`) to loopback `ws://127.0.0.1:18080/radar-ws`, adds `resolveEndpoint()` (strictly restricted to `127.0.0.1` / `localhost` / `::1`) across `transport.js`, `lolm/transport.js`, `radar-portal.js`, `chat/{room-join,room,peer-chat}.js`, and gates external `media.meilinvps.com` / `game.gtimg.cn` CDN URLs when running on loopback hosts via `tools/ace3v-runtime-stack/pc_offload_runner.py`.
 
 ---
 
@@ -117,9 +118,9 @@ flowchart LR
 1. **Static Adapter Library ([`tools/ace3v-scope-adapter/`](file:///home/yuukari_ne/My-Project/custom-phone/kernel-build/tools/ace3v-scope-adapter/ace3v_scope_adapter.h)):**
    - `ace3v_scope_adapter.h`, `ace3v_scope_adapter.c`, `smoke_android.c`, `Makefile`:
      - `scope_self_cloak_init(dedicated_uid, target_game_pid)`, `scope_self_cloak_add_port`, `scope_self_cloak_del_port`, `scope_self_cloak_status`, `scope_self_cloak_cleanup`
-     - `scope_hwbp_arm64_pool_*` (`tools/ace3v-hwbp-pool/` wrapper) + `scope_hwbp_arm64_step_pc` + `scope_hwbp_arm64_watch_{open,poll,close}`
+     - `scope_hwbp_arm64_pool_*` (`tools/ace3v-hwbp-pool/` wrapper) + `scope_hwbp_arm64_watch_{open,poll,close}` (`lost_events`/`oversize_events`, `pinned=1`, `remove_on_exec=1`)
      - `scope_module_cache_{init,invalidate}`, `scope_cached_module_base`, `scope_batch_vm_read`
-     - `scope_pc_stream_send_fd`, `scope_pc_stream_send`, `scope_create_sealed_memfd`, `scope_pc_stream_send_memfd`
+     - `scope_pc_stream_send_fd`, `scope_pc_stream_send`, `scope_create_sealed_memfd`, `scope_pc_stream_send_memfd` (4096 B chunked `/proc/self/fd` memfd validation + `MSG_NOSIGNAL`)
    - Unit + mock-`prctl` test suite: [`tests/test_ace3v_scope_adapter.py`](file:///home/yuukari_ne/My-Project/custom-phone/kernel-build/tests/test_ace3v_scope_adapter.py) and [`tests/test_ace3v_scope_adapter.sh`](file:///home/yuukari_ne/My-Project/custom-phone/kernel-build/tests/test_ace3v_scope_adapter.sh).
 2. **Verified Per-Repo Patches (`patches/four-tools/`):**
    - [`arm64-virtual-page-breakpoint.patch`](file:///home/yuukari_ne/My-Project/custom-phone/kernel-build/patches/four-tools/arm64-virtual-page-breakpoint.patch)
@@ -137,20 +138,20 @@ flowchart LR
 | Verification Item | Status | Evidence / Scope |
 |---|---|---|
 | Kernel UAPI (`0x41434533`, opcodes `1..10`, 24B struct) | Static Verified | Audited directly against `ace3v_scope.h`, `ace3v_scope.c`, `ace3v-scopectl.c` |
-| `ace3v_scope_adapter` host build (`-Wall -Wextra -Werror`) + mock tests | Static / Compile Verified | `make -C tools/ace3v-scope-adapter host`, `ace3v-scope-adapter-smoke --self-check`, `test_ace3v_scope_adapter.sh` |
-| `arm64-virtual-page-breakpoint.patch` `git apply --check` & C11 `-Werror` build | Static / Compile Verified | Clean apply on `0e00b76`; built `libhwbp_ring_collector.a` |
-| `UAM-CoordDecrypt.patch` `git apply --check` & CMake C++20/mbedTLS3 build | Static / Compile Verified | Clean apply on `aa05d12`; built `libuam_udp.a` |
-| `cfxf-physx-collision-reader.patch` `git apply --check` & CMake build | Static / Compile Verified | Clean apply on `155e319`; built `libcfxf_collision_reader.a` |
-| `radar-pages.patch` `git apply --check` & JS syntax check + PC runner test | Static / Compile Verified | Clean apply on `3d6f54f`; `node --check` + `test_four_tools_patches.sh` |
-| Static ARM64 Bionic API 30 cross-build (NDK `27.3.13750724`) | CI Verified (`46571555012`) | `ci-validate.yml` PASS (`1m32s`) + `llvm-readelf` (`AArch64`, zero `INTERP`/`NEEDED`) |
+| `ace3v_scope_adapter` host build (`cc`/`clang` `-Wall -Wextra -Werror`) + mock tests | Compile & Unit Verified | `make -C tools/ace3v-scope-adapter host`, `ace3v-scope-adapter-smoke --self-check`, `test_ace3v_scope_adapter.sh` |
+| `arm64-virtual-page-breakpoint.patch` `git apply --check`, C11 `-Werror`, `make test` & CLI `--self-test` | Compile & Unit Verified | Clean apply on `0e00b76`; `hwbp_ring_test` + `hwbp-ring-collector --self-test` |
+| `UAM-CoordDecrypt.patch` `git apply --check`, CMake `-Werror` (`g++`/`clang++` C++20/mbedTLS3) & CTest | Compile & Unit Verified | Clean apply on `aa05d12`; `ctest` `uam_unit_tests` PASS |
+| `cfxf-physx-collision-reader.patch` `git apply --check`, CMake `-Werror` & CTest + CLI E2E | Compile & E2E Verified | Clean apply on `155e319`; `ctest` `cfxf_collision_tests` + `cfxf_offload_collector` -> `pc_offload_runner.py` -> WS PASS |
+| `radar-pages.patch` `git apply --check`, zero public WS IP, `node --check`, RFC 6455/`::1`/`AF_UNIX` runner | Static & E2E Verified | Clean apply on `3d6f54f`; `node --check` (15 JS/MJS files) + `test_four_tools_patches.sh` |
+| Static ARM64 Bionic API 30 cross-build (NDK `27.3.13750724`) | Local NDK Verified + Prior CI (`46571555012`) | Local NDK `27.3.13750724` `android-30` `-Wall -Wextra -Werror` cross-build + `llvm-readelf` PASS for `libace3v_scope_adapter.a`, `ace3v-scope-adapter-smoke` (static `AArch64`, 0 `INTERP`/`NEEDED`), `hwbp-ring-collector`, and `cfxf_offload_collector` |
 | Live OnePlus Ace 3V (`6.1.118`) HWBP/TPACKET_V3/SELinux runtime execution | Pending On-Device Runtime Verification | Blocked offline: no physical phone / ADB connection in this environment |
 
 ---
 
-## 6. CI Run & Binary Artifact Checksums
+## 6. Prior Commit CI Run & Binary Artifact Checksums (`a0846d84`)
 
-- **CI Workflow Run (`ci-validate.yml`):** Run `46571555012` on commit `a0846d84f65f3c8547296e128aec3f5d92cf9901` (`https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46571555012`) — **`success`** (`1m32s`), including ShellCheck, actionlint, YAML checks, Rust ktool + 13 tests, all 20 fixture suites, and NDK `27.3.13750724` API 30 static ARM64 cross-builds.
-- **Downloaded Static ARM64 Artifact Checksums (`ace3v-scopectl-android-arm64`, Run `46571555012`):**
+- **Prior CI Workflow Run (`ci-validate.yml`):** Run `46571555012` on pre-rework commit `a0846d84f65f3c8547296e128aec3f5d92cf9901` (`https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46571555012`) — **`success`** (`1m32s`).
+- **Pre-Rework Static ARM64 Artifact Checksums (`ace3v-scopectl-android-arm64`, Run `46571555012`):**
   - `ace3v-scopectl` (`2221224` B, ELF 64-bit LSB AArch64 static Android 30): `20472094dcb128e19f972e3beaa14f672de516eab367faa8739a9b847a2db63d`
   - `libace3v_scope_adapter.a` (`24738` B, deterministic AArch64 `ar` archive): `4ae71b66c9c9058f99dc24911a78b4bc47129f770cf5ae84b58997a917fdbb77`
   - `ace3v-scope-adapter-smoke` (`2234464` B, ELF 64-bit LSB AArch64 static Android 30): `a8fceb3fbf577281fc1d7fed8f092fa32a59d8d2334b44c1c48eb9aafb264904`

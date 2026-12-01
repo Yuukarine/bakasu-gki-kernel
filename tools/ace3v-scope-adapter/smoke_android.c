@@ -66,7 +66,6 @@ int main(int argc, char **argv)
 		(void)scope_hwbp_arm64_pool_init(&pool);
 		(void)scope_hwbp_arm64_pool_add(&pool, HWBP_EXEC, 0, 4, true, &h);
 		(void)scope_hwbp_arm64_pool_release(&pool, h);
-		(void)scope_hwbp_arm64_step_pc(NULL, 4);
 		(void)scope_hwbp_arm64_watch_open(&w, 1, HWBP_EXEC, 4, 4, 1);
 		(void)scope_hwbp_arm64_watch_poll(&w, &sample, 1);
 		scope_hwbp_arm64_watch_close(&w);

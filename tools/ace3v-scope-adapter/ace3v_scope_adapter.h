@@ -38,7 +38,11 @@ struct ace3v_scope_status {
 	uint32_t session_count;
 };
 
-/* Registers self PID, dedicated UID (>0), and target game mm_struct (>0). */
+/* Registers self PID, dedicated UID (>0), and target game mm_struct (>0).
+ * Rolls back newly added PID/UID entries if a later step fails, and tracks
+ * whether dedicated_uid was added by this process so cleanup only removes
+ * self-owned UID entries.
+ */
 int scope_self_cloak_init(uid_t dedicated_uid, pid_t target_game_pid);
 int scope_self_cloak_add_port(uint16_t port);
 int scope_self_cloak_del_port(uint16_t port);
@@ -54,6 +58,8 @@ struct scope_hwbp_watch {
 	size_t data_size;
 	uint64_t reg_mask;
 	unsigned slot_kind;
+	uint64_t lost_events;
+	uint64_t oversize_events;
 };
 
 struct scope_hwbp_sample {
@@ -73,17 +79,17 @@ int scope_hwbp_arm64_pool_add(struct hwbp_pool *pool, enum hwbp_kind kind,
 int scope_hwbp_arm64_pool_release(struct hwbp_pool *pool, struct hwbp_handle handle);
 int scope_hwbp_arm64_pool_stats(struct hwbp_pool *pool, struct hwbp_stats *stats);
 int scope_hwbp_arm64_pool_destroy(struct hwbp_pool *pool);
-int scope_hwbp_arm64_step_pc(void *ucontext, size_t insn_bytes);
 
 int scope_hwbp_arm64_watch_open(struct scope_hwbp_watch *w, pid_t target_tid,
 				enum hwbp_kind kind, uintptr_t address,
 				unsigned length, size_t ring_pages);
+/* Returns >=0 sample count, -EOVERFLOW on PERF_RECORD_LOST, or -EMSGSIZE on oversize records. */
 int scope_hwbp_arm64_watch_poll(struct scope_hwbp_watch *w,
 				struct scope_hwbp_sample *out,
 				size_t max_samples);
 void scope_hwbp_arm64_watch_close(struct scope_hwbp_watch *w);
 
-/* Cached module base + single-syscall scatter-gather process_vm_readv. */
+/* Cached module base + chunked scatter-gather process_vm_readv. */
 #define SCOPE_MOD_CACHE_CAP 16
 
 struct scope_module_entry {
@@ -109,9 +115,10 @@ void scope_module_cache_init(struct scope_module_cache *cache);
 void scope_module_cache_invalidate(struct scope_module_cache *cache, pid_t pid);
 int scope_cached_module_base(struct scope_module_cache *cache, pid_t pid,
 			     const char *module_name, uintptr_t *base_out);
+/* Returns total bytes read across all chunks, or -errno if any chunk syscall fails. */
 ssize_t scope_batch_vm_read(pid_t pid, struct scope_vm_read_op *ops, size_t count);
 
-/* Pathname AF_UNIX framed transport + 4-seal memfd handoff (<= 65536B). */
+/* Pathname AF_UNIX framed transport (MSG_NOSIGNAL) + 4-seal memfd handoff (<= 65536B). */
 int scope_pc_stream_send_fd(int sock_fd, const void *data, uint32_t len);
 int scope_pc_stream_send(const char *unix_sock_path, const void *data, uint32_t len);
 int scope_create_sealed_memfd(const char *name, const void *data, uint32_t len);

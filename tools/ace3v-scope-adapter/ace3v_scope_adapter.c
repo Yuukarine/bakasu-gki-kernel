@@ -8,6 +8,7 @@
 #include <linux/hw_breakpoint.h>
 #include <linux/memfd.h>
 #include <linux/perf_event.h>
+#include <stdatomic.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -19,7 +20,6 @@
 #include <sys/syscall.h>
 #include <sys/uio.h>
 #include <sys/un.h>
-#include <ucontext.h>
 #include <unistd.h>
 
 #ifdef __aarch64__
@@ -39,11 +39,68 @@ int prctl(int option, unsigned long arg2, unsigned long arg3,
 #endif
 
 #define SCOPE_SEALS (F_SEAL_WRITE | F_SEAL_SHRINK | F_SEAL_GROW | F_SEAL_SEAL)
+#define SCOPE_TRACKED_UID_CAP 16U
 
-static int scope_prctl_allow_exist(enum ace3v_scope_cmd cmd, unsigned long arg3)
+static atomic_flag g_uid_track_lock = ATOMIC_FLAG_INIT;
+static uid_t g_tracked_uids[SCOPE_TRACKED_UID_CAP];
+static bool g_tracked_uid_active[SCOPE_TRACKED_UID_CAP];
+
+static void uid_track_lock(void)
 {
-	if (prctl(ACE3V_SCOPE_PRCTL_OPTION, (unsigned long)cmd, arg3, 0, 0) == 0)
+	while (atomic_flag_test_and_set_explicit(&g_uid_track_lock, memory_order_acquire))
+		;
+}
+
+static void uid_track_unlock(void)
+{
+	atomic_flag_clear_explicit(&g_uid_track_lock, memory_order_release);
+}
+
+static void uid_track_mark(uid_t uid)
+{
+	uid_track_lock();
+	for (size_t i = 0; i < SCOPE_TRACKED_UID_CAP; i++) {
+		if (g_tracked_uid_active[i] && g_tracked_uids[i] == uid) {
+			uid_track_unlock();
+			return;
+		}
+	}
+	for (size_t i = 0; i < SCOPE_TRACKED_UID_CAP; i++) {
+		if (!g_tracked_uid_active[i]) {
+			g_tracked_uids[i] = uid;
+			g_tracked_uid_active[i] = true;
+			break;
+		}
+	}
+	uid_track_unlock();
+}
+
+static bool uid_track_take(uid_t uid)
+{
+	bool found = false;
+
+	uid_track_lock();
+	for (size_t i = 0; i < SCOPE_TRACKED_UID_CAP; i++) {
+		if (g_tracked_uid_active[i] && g_tracked_uids[i] == uid) {
+			g_tracked_uid_active[i] = false;
+			g_tracked_uids[i] = 0;
+			found = true;
+			break;
+		}
+	}
+	uid_track_unlock();
+	return found;
+}
+
+static int scope_prctl_allow_exist(enum ace3v_scope_cmd cmd, unsigned long arg3, bool *added_out)
+{
+	if (added_out)
+		*added_out = false;
+	if (prctl(ACE3V_SCOPE_PRCTL_OPTION, (unsigned long)cmd, arg3, 0, 0) == 0) {
+		if (added_out)
+			*added_out = true;
 		return 0;
+	}
 	return errno == EEXIST ? 0 : -errno;
 }
 
@@ -56,22 +113,41 @@ static int scope_prctl_allow_enoent(enum ace3v_scope_cmd cmd, unsigned long arg3
 
 int scope_self_cloak_init(uid_t dedicated_uid, pid_t target_game_pid)
 {
+	bool added_pid = false;
+	bool added_uid = false;
 	int err;
 
-	err = scope_prctl_allow_exist(ACE3V_SCOPE_CMD_ADD_PID, (unsigned long)getpid());
+	err = scope_prctl_allow_exist(ACE3V_SCOPE_CMD_ADD_PID, (unsigned long)getpid(), &added_pid);
 	if (err)
 		return err;
+
 	if (dedicated_uid > 0) {
-		err = scope_prctl_allow_exist(ACE3V_SCOPE_CMD_ADD_UID, (unsigned long)dedicated_uid);
-		if (err)
+		err = scope_prctl_allow_exist(ACE3V_SCOPE_CMD_ADD_UID,
+					      (unsigned long)dedicated_uid, &added_uid);
+		if (err) {
+			if (added_pid)
+				(void)scope_prctl_allow_enoent(ACE3V_SCOPE_CMD_DEL_PID,
+							       (unsigned long)getpid());
 			return err;
+		}
 	}
+
 	if (target_game_pid > 0) {
 		err = scope_prctl_allow_exist(ACE3V_SCOPE_CMD_ADD_TARGET_MM,
-					      (unsigned long)target_game_pid);
-		if (err)
+					      (unsigned long)target_game_pid, NULL);
+		if (err) {
+			if (added_uid)
+				(void)scope_prctl_allow_enoent(ACE3V_SCOPE_CMD_DEL_UID,
+							       (unsigned long)dedicated_uid);
+			if (added_pid)
+				(void)scope_prctl_allow_enoent(ACE3V_SCOPE_CMD_DEL_PID,
+							       (unsigned long)getpid());
 			return err;
+		}
 	}
+
+	if (added_uid)
+		uid_track_mark(dedicated_uid);
 	return 0;
 }
 
@@ -79,7 +155,7 @@ int scope_self_cloak_add_port(uint16_t port)
 {
 	if (!port)
 		return -EINVAL;
-	return scope_prctl_allow_exist(ACE3V_SCOPE_CMD_ADD_PORT, (unsigned long)port);
+	return scope_prctl_allow_exist(ACE3V_SCOPE_CMD_ADD_PORT, (unsigned long)port, NULL);
 }
 
 int scope_self_cloak_del_port(uint16_t port)
@@ -111,7 +187,7 @@ int scope_self_cloak_cleanup(uid_t dedicated_uid, pid_t target_game_pid)
 		if (err && !first_err)
 			first_err = err;
 	}
-	if (dedicated_uid > 0) {
+	if (dedicated_uid > 0 && uid_track_take(dedicated_uid)) {
 		err = scope_prctl_allow_enoent(ACE3V_SCOPE_CMD_DEL_UID,
 					       (unsigned long)dedicated_uid);
 		if (err && !first_err)
@@ -150,21 +226,6 @@ int scope_hwbp_arm64_pool_destroy(struct hwbp_pool *pool)
 	return hwbp_pool_destroy(pool);
 }
 
-int scope_hwbp_arm64_step_pc(void *ucontext, size_t insn_bytes)
-{
-#ifdef __aarch64__
-	ucontext_t *uc = (ucontext_t *)ucontext;
-	if (!uc || (insn_bytes != 4 && insn_bytes != 0))
-		return -EINVAL;
-	uc->uc_mcontext.pc += insn_bytes;
-	return 0;
-#else
-	(void)ucontext;
-	(void)insn_bytes;
-	return -ENOTSUP;
-#endif
-}
-
 int scope_hwbp_arm64_watch_open(struct scope_hwbp_watch *w, pid_t target_tid,
 				enum hwbp_kind kind, uintptr_t address,
 				unsigned length, size_t ring_pages)
@@ -175,7 +236,9 @@ int scope_hwbp_arm64_watch_open(struct scope_hwbp_watch *w, pid_t target_tid,
 	void *base;
 	int fd;
 
-	if (!w || target_tid <= 0 || !address || !ring_pages || (ring_pages & (ring_pages - 1)) != 0)
+	if (!w || target_tid <= 0 || !address || !ring_pages ||
+	    (ring_pages & (ring_pages - 1U)) != 0 ||
+	    (kind != HWBP_EXEC && kind != HWBP_WRITE && kind != HWBP_READ_WRITE))
 		return -EINVAL;
 	if (kind == HWBP_EXEC) {
 		if (length != 4 || (address & 3U))
@@ -188,6 +251,8 @@ int scope_hwbp_arm64_watch_open(struct scope_hwbp_watch *w, pid_t target_tid,
 	page_sz = sysconf(_SC_PAGESIZE);
 	if (page_sz <= 0)
 		return -EINVAL;
+	if (ring_pages > (SIZE_MAX / (size_t)page_sz) - 1U)
+		return -EOVERFLOW;
 
 	memset(w, 0, sizeof(*w));
 	w->fd = -1;
@@ -201,8 +266,10 @@ int scope_hwbp_arm64_watch_open(struct scope_hwbp_watch *w, pid_t target_tid,
 	attr.sample_period = 1;
 	attr.wakeup_events = 1;
 	attr.disabled = 1;
+	attr.pinned = 1;
 	attr.exclude_kernel = 1;
 	attr.exclude_hv = 1;
+	attr.remove_on_exec = 1; /* valid with sigtrap=0 and enable_on_exec=0 */
 	attr.sample_type = PERF_SAMPLE_IP | PERF_SAMPLE_TID | PERF_SAMPLE_TIME | PERF_SAMPLE_ADDR;
 	if (SCOPE_ARM64_REG_MASK != 0) {
 		attr.sample_type |= PERF_SAMPLE_REGS_USER;
@@ -259,6 +326,7 @@ int scope_hwbp_arm64_watch_poll(struct scope_hwbp_watch *w,
 	const uint8_t *data_ring;
 	uint64_t head, tail;
 	size_t produced = 0;
+	int err = 0;
 	uint8_t rec_buf[512];
 
 	if (!w || w->fd < 0 || !w->mmap_base || (!out && max_samples > 0))
@@ -272,9 +340,41 @@ int scope_hwbp_arm64_watch_poll(struct scope_hwbp_watch *w,
 	while (tail < head && produced < max_samples) {
 		struct perf_event_header hdr;
 		ring_copy(data_ring, w->data_size, tail, &hdr, sizeof(hdr));
-		if (hdr.size < sizeof(hdr) || tail + hdr.size > head)
+		if (hdr.size < sizeof(hdr)) {
+			if (produced == 0)
+				err = -EIO;
 			break;
-		if (hdr.type == PERF_RECORD_SAMPLE && hdr.size <= sizeof(rec_buf)) {
+		}
+		if (tail + hdr.size > head)
+			break;
+
+		if (hdr.type == PERF_RECORD_LOST || hdr.type == PERF_RECORD_LOST_SAMPLES) {
+			uint64_t lost = 1;
+			if (produced > 0)
+				break;
+			if (hdr.size <= sizeof(rec_buf)) {
+				ring_copy(data_ring, w->data_size, tail, rec_buf, hdr.size);
+				if (hdr.type == PERF_RECORD_LOST && hdr.size >= sizeof(hdr) + 16U)
+					memcpy(&lost, rec_buf + sizeof(hdr) + 8U, sizeof(lost));
+				else if (hdr.type == PERF_RECORD_LOST_SAMPLES && hdr.size >= sizeof(hdr) + 8U)
+					memcpy(&lost, rec_buf + sizeof(hdr), sizeof(lost));
+			}
+			w->lost_events += lost;
+			tail += hdr.size;
+			err = -EOVERFLOW;
+			break;
+		}
+
+		if (hdr.size > sizeof(rec_buf)) {
+			if (produced > 0)
+				break;
+			w->oversize_events++;
+			tail += hdr.size;
+			err = -EMSGSIZE;
+			break;
+		}
+
+		if (hdr.type == PERF_RECORD_SAMPLE) {
 			struct scope_hwbp_sample s;
 			size_t off = sizeof(hdr);
 			uint64_t abi = 0;
@@ -317,7 +417,7 @@ int scope_hwbp_arm64_watch_poll(struct scope_hwbp_watch *w,
 	}
 
 	__atomic_store_n(&meta->data_tail, tail, __ATOMIC_RELEASE);
-	return (int)produced;
+	return err < 0 ? err : (int)produced;
 }
 
 void scope_hwbp_arm64_watch_close(struct scope_hwbp_watch *w)
@@ -355,10 +455,16 @@ int scope_cached_module_base(struct scope_module_cache *cache, pid_t pid,
 			     const char *module_name, uintptr_t *base_out)
 {
 	char maps_path[64];
-	char line[512];
+	char *line = NULL;
+	size_t cap = 0;
+	ssize_t nread;
 	FILE *f;
 	size_t i;
-	uintptr_t found_base = 0;
+	uintptr_t zero_off_base = 0;
+	uintptr_t fallback_base = 0;
+	bool found_zero = false;
+	bool found_any = false;
+	int read_err = 0;
 
 	if (!cache || pid <= 0 || !module_name || !*module_name || !base_out)
 		return -EINVAL;
@@ -377,36 +483,66 @@ int scope_cached_module_base(struct scope_module_cache *cache, pid_t pid,
 	if (!f)
 		return -errno;
 
-	while (fgets(line, sizeof(line), f)) {
+	while ((nread = getline(&line, &cap, f)) >= 0) {
 		unsigned long long start = 0, end = 0, offset = 0;
 		char perms[8] = {0};
-		char path[384] = {0};
+		int path_pos = -1;
+		char *path;
+		size_t plen;
 		const char *base_name;
+		static const char del_suffix[] = " (deleted)";
+		const size_t del_len = sizeof(del_suffix) - 1U;
 
-		if (sscanf(line, "%llx-%llx %7s %llx %*x:%*x %*u %383[^\n]",
-			   &start, &end, perms, &offset, path) < 4)
+		while (nread > 0 && (line[nread - 1] == '\n' || line[nread - 1] == '\r'))
+			line[--nread] = '\0';
+
+		if (sscanf(line, "%llx-%llx %7s %llx %*x:%*x %*u %n",
+			   &start, &end, perms, &offset, &path_pos) < 4 ||
+		    path_pos < 0)
 			continue;
-		if (!path[0])
+
+		path = line + path_pos;
+		while (*path == ' ' || *path == '\t')
+			path++;
+		if (!*path)
 			continue;
+
+		plen = strlen(path);
+		if (plen > del_len && strcmp(path + plen - del_len, del_suffix) == 0)
+			path[plen - del_len] = '\0';
+
 		base_name = strrchr(path, '/');
 		base_name = base_name ? base_name + 1 : path;
 		if (strcmp(base_name, module_name) == 0) {
-			found_base = (uintptr_t)start;
-			break;
+			if (offset == 0) {
+				zero_off_base = (uintptr_t)start;
+				found_zero = true;
+				break;
+			}
+			if (!found_any) {
+				fallback_base = (uintptr_t)start;
+				found_any = true;
+			}
 		}
 	}
+	if (ferror(f))
+		read_err = errno ? -errno : -EIO;
+	free(line);
 	fclose(f);
 
-	if (!found_base)
-		return -ENOENT;
+	if (!found_zero && !found_any)
+		return read_err ? read_err : -ENOENT;
 
-	i = cache->next_slot % SCOPE_MOD_CACHE_CAP;
-	cache->next_slot = (i + 1) % SCOPE_MOD_CACHE_CAP;
-	cache->entries[i].pid = pid;
-	snprintf(cache->entries[i].name, sizeof(cache->entries[i].name), "%s", module_name);
-	cache->entries[i].base = found_base;
-	cache->entries[i].valid = true;
-	*base_out = found_base;
+	uintptr_t chosen = found_zero ? zero_off_base : fallback_base;
+	if (strlen(module_name) < sizeof(cache->entries[0].name)) {
+		i = cache->next_slot % SCOPE_MOD_CACHE_CAP;
+		cache->next_slot = (i + 1) % SCOPE_MOD_CACHE_CAP;
+		cache->entries[i].pid = pid;
+		snprintf(cache->entries[i].name, sizeof(cache->entries[i].name), "%s", module_name);
+		cache->entries[i].base = chosen;
+		cache->entries[i].valid = true;
+	}
+	*base_out = chosen;
 	return 0;
 }
 
@@ -446,7 +582,9 @@ ssize_t scope_batch_vm_read(pid_t pid, struct scope_vm_read_op *ops, size_t coun
 			n = process_vm_readv(pid, local_vec, (unsigned long)valid,
 					     remote_vec, (unsigned long)valid, 0);
 			if (n < 0)
-				return total_read > 0 ? total_read : -errno;
+				return errno ? -errno : -EIO;
+			if (n > SSIZE_MAX - total_read)
+				return -EOVERFLOW;
 			total_read += n;
 			size_t rem = (size_t)n;
 			for (size_t j = 0; j < valid; j++) {
@@ -464,7 +602,25 @@ ssize_t scope_batch_vm_read(pid_t pid, struct scope_vm_read_op *ops, size_t coun
 	return total_read;
 }
 
-static int write_exact(int fd, const uint8_t *buf, size_t len)
+static int send_sock_exact(int sock_fd, const uint8_t *buf, size_t len)
+{
+	size_t off = 0;
+
+	while (off < len) {
+		ssize_t n = send(sock_fd, buf + off, len - off, MSG_NOSIGNAL);
+		if (n < 0) {
+			if (errno == EINTR)
+				continue;
+			return -errno;
+		}
+		if (n == 0)
+			return -EIO;
+		off += (size_t)n;
+	}
+	return 0;
+}
+
+static int write_fd_exact(int fd, const uint8_t *buf, size_t len)
 {
 	size_t off = 0;
 
@@ -495,10 +651,10 @@ int scope_pc_stream_send_fd(int sock_fd, const void *data, uint32_t len)
 	hdr[2] = (uint8_t)(len >> 8);
 	hdr[3] = (uint8_t)len;
 
-	err = write_exact(sock_fd, hdr, sizeof(hdr));
+	err = send_sock_exact(sock_fd, hdr, sizeof(hdr));
 	if (err || len == 0)
 		return err;
-	return write_exact(sock_fd, (const uint8_t *)data, len);
+	return send_sock_exact(sock_fd, (const uint8_t *)data, len);
 }
 
 static int connect_pathname_unix(const char *unix_sock_path)
@@ -560,7 +716,7 @@ int scope_create_sealed_memfd(const char *name, const void *data, uint32_t len)
 		return -errno;
 
 	if (len > 0) {
-		err = write_exact(fd, (const uint8_t *)data, len);
+		err = write_fd_exact(fd, (const uint8_t *)data, len);
 		if (err) {
 			close(fd);
 			return err;
@@ -577,12 +733,22 @@ int scope_create_sealed_memfd(const char *name, const void *data, uint32_t len)
 int scope_pc_stream_send_memfd(const char *unix_sock_path, int memfd)
 {
 	struct stat st;
-	uint8_t buf[ACE3V_SCOPE_FRAME_LIMIT];
+	char fd_path[64];
+	char link_target[256];
+	uint8_t chunk[4096];
+	uint8_t hdr[4];
+	ssize_t link_len;
 	int seals;
+	int sock_fd;
+	int err = 0;
 	size_t done = 0;
 	uint32_t len;
 
 	if (memfd < 0)
+		return -EINVAL;
+	snprintf(fd_path, sizeof(fd_path), "/proc/self/fd/%d", memfd);
+	link_len = readlink(fd_path, link_target, sizeof(link_target));
+	if (link_len < 7 || memcmp(link_target, "/memfd:", 7) != 0)
 		return -EINVAL;
 	seals = fcntl(memfd, F_GET_SEALS);
 	if (seals < 0 || (seals & SCOPE_SEALS) != SCOPE_SEALS)
@@ -592,16 +758,37 @@ int scope_pc_stream_send_memfd(const char *unix_sock_path, int memfd)
 		return -EINVAL;
 
 	len = (uint32_t)st.st_size;
-	while (done < len) {
-		ssize_t got = pread(memfd, buf + done, len - done, (off_t)done);
+	sock_fd = connect_pathname_unix(unix_sock_path);
+	if (sock_fd < 0)
+		return sock_fd;
+
+	hdr[0] = (uint8_t)(len >> 24);
+	hdr[1] = (uint8_t)(len >> 16);
+	hdr[2] = (uint8_t)(len >> 8);
+	hdr[3] = (uint8_t)len;
+	err = send_sock_exact(sock_fd, hdr, sizeof(hdr));
+
+	while (!err && done < len) {
+		size_t want = len - done;
+		ssize_t got;
+		if (want > sizeof(chunk))
+			want = sizeof(chunk);
+		got = pread(memfd, chunk, want, (off_t)done);
 		if (got < 0) {
 			if (errno == EINTR)
 				continue;
-			return -errno;
+			err = -errno;
+			break;
 		}
-		if (got == 0)
-			return -EIO;
-		done += (size_t)got;
+		if (got == 0) {
+			err = -EIO;
+			break;
+		}
+		err = send_sock_exact(sock_fd, chunk, (size_t)got);
+		if (!err)
+			done += (size_t)got;
 	}
-	return scope_pc_stream_send(unix_sock_path, buf, len);
+
+	close(sock_fd);
+	return err;
 }

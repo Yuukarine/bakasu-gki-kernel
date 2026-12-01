@@ -1,35 +1,351 @@
-diff --git a/lolm/transport.js b/lolm/transport.js
-index eec2cac..f8d28b6 100644
---- a/lolm/transport.js
-+++ b/lolm/transport.js
-@@ -3,7 +3,25 @@
+diff --git a/SGAME/radar-protocol.mjs b/SGAME/radar-protocol.mjs
+index 33af371..b0bd475 100644
+--- a/SGAME/radar-protocol.mjs
++++ b/SGAME/radar-protocol.mjs
+@@ -83,13 +83,17 @@ export function unconfirmedHeroIds(roster) {
+   return dimmed;
+ }
  
-   const settings = document.currentScript.dataset;
-   const game = settings.game;
--  const room = new URLSearchParams(location.search).get('room') || '';
++const localMode = ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(globalThis.location?.hostname);
++
+ export function heroPortraitUrls(id) {
++  if (localMode) return [];
+   if (!integer(id, 100, 9999)) return [];
+   const path = `https://game.gtimg.cn/images/yxzj/img201606/heroimg/${id}/${id}`;
+   return [path + '.jpg', path + '.png'];
+ }
+ 
+ export function abilityIconUrl(id, summoner = false) {
++  if (localMode) return null;
+   const base = 'https://game.gtimg.cn/images/yxzj/img201606/';
+   if (summoner) return integer(id, 80000, 80999) ? base + `summoner/${id}.jpg` : null;
+   if (!integer(id, 10000, 999999)) return null;
+diff --git a/SGAME/radar.js b/SGAME/radar.js
+index 0e6b656..6cbf7f0 100644
+--- a/SGAME/radar.js
++++ b/SGAME/radar.js
+@@ -189,7 +189,7 @@ function renderEnemyPanel(current) {
+     card.root.dataset.state = String(state);
+     setText(card.state, ['未知', '可见', '无视野', '已阵亡'][state]);
+     if (options.namedItem('portraits').checked) {
+-      if (!card.portraitStarted) { card.portraitStarted = true; card.img.src = heroPortraitUrls(heroId)[0]; }
++      if (!card.portraitStarted) { card.portraitStarted = true; const urls = heroPortraitUrls(heroId); if (urls.length) card.img.src = urls[0]; }
+       card.img.hidden = !card.img.complete || !card.img.naturalWidth;
+     } else card.img.hidden = true;
+     updateAbilityCell(card.ultimate, skills.at(-1));
+diff --git a/SGAME/view.html b/SGAME/view.html
+index f8aa30b..3b09aa6 100644
+--- a/SGAME/view.html
++++ b/SGAME/view.html
+@@ -9,7 +9,7 @@
+   <title>峡谷雷达 · 实时战场</title>
+   <link rel="icon" type="image/png" href="./branding/game-icon.png">
+   <link rel="stylesheet" href="./viewer.css?v=20ceaaa68855">
+-  <script defer src="../transport.js?v=cebbfdc810eb" data-game="sgame" data-endpoint="ws://103.236.84.5:19558/radar-ws"></script>
++  <script defer src="../transport.js?v=cebbfdc810eb" data-game="sgame" data-endpoint="ws://127.0.0.1:18080/radar-ws"></script>
+   <script type="module" src="./radar.js?v=20ceaaa68855"></script>
+ </head>
+ <body class="viewer-page" data-mode="web">
+diff --git a/Valorant/view.html b/Valorant/view.html
+index 18ad28d..f255a0a 100644
+--- a/Valorant/view.html
++++ b/Valorant/view.html
+@@ -7,7 +7,7 @@
+   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23111c22'/%3E%3Cpath d='M5 8v11l12 13h11L5 8Zm30 0L24 20h8l3-4Z' fill='%23ff5260'/%3E%3C/svg%3E">
+   <title>局域网雷达 · 无畏契约：源能行动</title>
+   <link rel="stylesheet" href="../connection.css">
+-  <script defer src="../transport.js" data-game="valorant" data-endpoint="ws://103.236.84.5:19558/radar-ws"></script>
++  <script defer src="../transport.js" data-game="valorant" data-endpoint="ws://127.0.0.1:18080/radar-ws"></script>
+   <link rel="stylesheet" href="radar.css">
+   <script type="module" src="radar.mjs?v=20261120-static-maps"></script>
+ </head>
+diff --git a/cfm/view.html b/cfm/view.html
+index f5471ed..1e12f77 100644
+--- a/cfm/view.html
++++ b/cfm/view.html
+@@ -5,7 +5,7 @@
+   <meta name="color-scheme" content="dark"><meta name="theme-color" content="#12151a"><meta name="referrer" content="no-referrer">
+   <title>CFM · 战术地图</title>
+   <link rel="stylesheet" href="../connection.css">
+-  <script defer src="../transport.js" data-game="cfm" data-endpoint="ws://103.236.84.5:19558/radar-ws"></script>
++  <script defer src="../transport.js" data-game="cfm" data-endpoint="ws://127.0.0.1:18080/radar-ws"></script>
+   <link rel="icon" href="../portal-cfm.webp"><link rel="stylesheet" href="./radar.css">
+ </head>
+ <body class="cfm-battlefield">
+diff --git a/chat/index.html b/chat/index.html
+index 3ca6c19..c2f50fc 100644
+--- a/chat/index.html
++++ b/chat/index.html
+@@ -6,7 +6,7 @@
+   <meta name="referrer" content="no-referrer">
+   <title>同行聊天室</title>
+   <link rel="stylesheet" href="./room.css?v=20261120-chat-count">
+-  <script defer src="./room-join.js?v=7c4e7060e360" data-endpoint="ws://103.236.84.5:19558/radar-ws"></script>
++  <script defer src="./room-join.js?v=7c4e7060e360" data-endpoint="ws://127.0.0.1:18080/radar-ws"></script>
+ </head>
+ <body data-game="uam" data-view="entry">
+   <header class="site-header">
+diff --git a/chat/peer-chat.js b/chat/peer-chat.js
+index 44adc22..770bd02 100644
+--- a/chat/peer-chat.js
++++ b/chat/peer-chat.js
+@@ -1,7 +1,33 @@
+ (() => {
+   'use strict';
+ 
+-  const endpoint = document.currentScript.dataset.endpoint;
 +  const queryParams = new URLSearchParams(location.search);
-+  const room = queryParams.get('room') || '';
++  const LOOPBACK_HOSTS = ['127.0.0.1', 'localhost', '::1', '[::1]'];
 +  function resolveEndpoint(fallback) {
 +    const raw = queryParams.get('endpoint');
 +    if (raw) {
 +      try {
 +        const u = new URL(raw);
-+        if ((u.protocol === 'ws:' || u.protocol === 'wss:') &&
-+            ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(u.hostname)) {
++        if ((u.protocol === 'ws:' || u.protocol === 'wss:') && LOOPBACK_HOSTS.includes(u.hostname)) {
 +          return raw.replace(/\/$/, '');
 +        }
 +      } catch {}
 +    }
-+    if (['127.0.0.1', 'localhost', '::1', '[::1]'].includes(location.hostname)) {
++    if (LOOPBACK_HOSTS.includes(location.hostname)) {
 +      const proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
 +      return proto + location.host + '/radar-ws';
 +    }
-+    return fallback.replace(/\/$/, '');
++    if (fallback) {
++      try {
++        const f = new URL(fallback);
++        if ((f.protocol === 'ws:' || f.protocol === 'wss:') && LOOPBACK_HOSTS.includes(f.hostname)) {
++          return fallback.replace(/\/$/, '');
++        }
++      } catch {}
++    }
++    return 'ws://127.0.0.1:18080/radar-ws';
 +  }
++  const endpoint = resolveEndpoint(document.currentScript.dataset.endpoint);
+   const joinForm = document.getElementById('join-room');
+   const joinButton = document.getElementById('join');
+   const game = document.getElementById('game');
+diff --git a/chat/room-join.js b/chat/room-join.js
+index 1463c7f..a75a007 100644
+--- a/chat/room-join.js
++++ b/chat/room-join.js
+@@ -1,7 +1,33 @@
+ (() => {
+   'use strict';
+ 
+-  const endpoint = document.currentScript.dataset.endpoint;
++  const queryParams = new URLSearchParams(location.search);
++  const LOOPBACK_HOSTS = ['127.0.0.1', 'localhost', '::1', '[::1]'];
++  function resolveEndpoint(fallback) {
++    const raw = queryParams.get('endpoint');
++    if (raw) {
++      try {
++        const u = new URL(raw);
++        if ((u.protocol === 'ws:' || u.protocol === 'wss:') && LOOPBACK_HOSTS.includes(u.hostname)) {
++          return raw.replace(/\/$/, '');
++        }
++      } catch {}
++    }
++    if (LOOPBACK_HOSTS.includes(location.hostname)) {
++      const proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
++      return proto + location.host + '/radar-ws';
++    }
++    if (fallback) {
++      try {
++        const f = new URL(fallback);
++        if ((f.protocol === 'ws:' || f.protocol === 'wss:') && LOOPBACK_HOSTS.includes(f.hostname)) {
++          return fallback.replace(/\/$/, '');
++        }
++      } catch {}
++    }
++    return 'ws://127.0.0.1:18080/radar-ws';
++  }
++  const endpoint = resolveEndpoint(document.currentScript.dataset.endpoint);
+   const accessPanel = document.getElementById('access-panel');
+   const accessTitle = document.getElementById('access-title');
+   const joinForm = document.getElementById('join-room');
+diff --git a/chat/room.js b/chat/room.js
+index c761e08..8a56e4f 100644
+--- a/chat/room.js
++++ b/chat/room.js
+@@ -1,7 +1,33 @@
+ (() => {
+   'use strict';
+ 
+-  const endpoint = document.currentScript.dataset.endpoint;
++  const queryParams = new URLSearchParams(location.search);
++  const LOOPBACK_HOSTS = ['127.0.0.1', 'localhost', '::1', '[::1]'];
++  function resolveEndpoint(fallback) {
++    const raw = queryParams.get('endpoint');
++    if (raw) {
++      try {
++        const u = new URL(raw);
++        if ((u.protocol === 'ws:' || u.protocol === 'wss:') && LOOPBACK_HOSTS.includes(u.hostname)) {
++          return raw.replace(/\/$/, '');
++        }
++      } catch {}
++    }
++    if (LOOPBACK_HOSTS.includes(location.hostname)) {
++      const proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
++      return proto + location.host + '/radar-ws';
++    }
++    if (fallback) {
++      try {
++        const f = new URL(fallback);
++        if ((f.protocol === 'ws:' || f.protocol === 'wss:') && LOOPBACK_HOSTS.includes(f.hostname)) {
++          return fallback.replace(/\/$/, '');
++        }
++      } catch {}
++    }
++    return 'ws://127.0.0.1:18080/radar-ws';
++  }
++  const endpoint = resolveEndpoint(document.currentScript.dataset.endpoint);
+   const accessPanel = document.getElementById('access-panel');
+   const accessTitle = document.getElementById('access-title');
+   const joinForm = document.getElementById('join-room');
+diff --git a/codm/view.html b/codm/view.html
+index de2648a..103de45 100644
+--- a/codm/view.html
++++ b/codm/view.html
+@@ -4,7 +4,7 @@
+ <meta name="color-scheme" content="dark"><meta name="theme-color" content="#111310"><meta name="referrer" content="no-referrer">
+ <title>使命召唤手游 · 局域网雷达</title>
+   <link rel="stylesheet" href="../connection.css">
+-  <script defer src="../transport.js" data-game="codm" data-endpoint="ws://103.236.84.5:19558/radar-ws"></script>
++  <script defer src="../transport.js" data-game="codm" data-endpoint="ws://127.0.0.1:18080/radar-ws"></script>
+ <style>
+ :root{color-scheme:dark;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-synthesis:none;color:#ecede7;background:#10120f;--panel:#1a1d18;--line:#34392f;--muted:#a0a696;--yellow:#f5db36;--red:#ff6266;--blue:#63c3fa;--green:#8ed49b}
+ *{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:wait;opacity:.55}button:focus-visible,input:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}[hidden]{display:none!important}.icon-defs{position:absolute;width:0;height:0;overflow:hidden}.icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:600}.dot,.led{display:inline-block;flex:none;width:7px;height:7px;border-radius:50%;background:var(--yellow)}.dot.red{background:var(--red)}.dot.white{background:#ededdf}.dot.blue{background:var(--blue)}[data-tone=live] .led,.led[data-tone=live]{background:var(--green)}[data-tone=offline] .led,.led[data-tone=offline]{background:var(--red)}[data-tone=paused] .led,[data-tone=waiting] .led{background:var(--yellow)}
+diff --git a/dfm/room.mjs b/dfm/room.mjs
+index 675d4a0..89f0aa7 100644
+--- a/dfm/room.mjs
++++ b/dfm/room.mjs
+@@ -283,6 +283,7 @@ function openRoom() {
+     });
+   }
+   function loadTiles() {
++    if(['127.0.0.1','localhost','::1','[::1]'].includes(globalThis.location?.hostname)){tileIndex=index;tileFailed=true;tileStatus.hidden=!!scene?.active;return;}
+     if(tileIndex===index)return;
+     if (layer) layer.remove();
+     tileIndex=index;tileFailed=false;tileStatus.hidden=true;
+diff --git a/dfm/scene.js b/dfm/scene.js
+index b325f1e..d8b7e95 100644
+--- a/dfm/scene.js
++++ b/dfm/scene.js
+@@ -503,8 +503,9 @@ SOFTWARE.
+ (() => {
+   'use strict';
+ 
++  const isLocalMode = ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(globalThis.location?.hostname);
+   const source = {
+-    url: 'https://media.meilinvps.com/f.php?id=NdA2vWGHYSmh.zip',
++    url: isLocalMode ? '' : 'https://media.meilinvps.com/f.php?id=NdA2vWGHYSmh.zip',
+     bytes: 83101987,
+     files: ['Dam_Iris.dfcol', 'Forrest.dfcol', 'SpaceCenter.dfcol', 'Brakkesh.dfcol', 'Tide.dfcol', 'AZ-5.dfcol'],
+   };
+@@ -1037,7 +1038,8 @@ SOFTWARE.
+ (() => {
+   'use strict';
+ 
+-  const avatarArchiveUrl = 'https://media.meilinvps.com/f.php?id=Jkl8FW2NzjCL.zip';
++  const isLocalMode = ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(globalThis.location?.hostname);
++  const avatarArchiveUrl = isLocalMode ? '' : 'https://media.meilinvps.com/f.php?id=Jkl8FW2NzjCL.zip';
+   const limits = {'nailong.json': 2*1024*1024, 'nailong-2d.png': 256*1024};
+   let archive = null;
+ 
+@@ -1230,6 +1232,7 @@ SOFTWARE.
+       }
+     }
+     async function load() {
++    if (isLocalMode || !source.url) return { error: "本地离线模式已禁用外部 3D 模型下载" };
+       reset();
+       const {UamRadar3D, DfmRadarModelPack} = globalThis;
+       if (!UamRadar3D || !DfmRadarModelPack) {
+diff --git a/dfm/view.html b/dfm/view.html
+index 6862d8a..8886530 100644
+--- a/dfm/view.html
++++ b/dfm/view.html
+@@ -6,7 +6,7 @@
+   <meta name="theme-color" content="#101917">
+   <title>房间地图 · 三角洲行动</title>
+   <link rel="stylesheet" href="../connection.css">
+-  <script defer src="../transport.js" data-game="dfm" data-endpoint="ws://103.236.84.5:19558/radar-ws"></script>
++  <script defer src="../transport.js" data-game="dfm" data-endpoint="ws://127.0.0.1:18080/radar-ws"></script>
+   <link rel="stylesheet" href="./vendor/leaflet.css">
+   <link rel="stylesheet" href="./web.css">
+   <link rel="stylesheet" href="./scene.css?v=81f76edb3b07">
+diff --git a/index.html b/index.html
+index c9165a9..b5e2194 100644
+--- a/index.html
++++ b/index.html
+@@ -29,7 +29,7 @@
+     </a>
+     <nav class="primary-nav" aria-label="主导航"><a class="selected" href="#games" aria-current="page">大厅</a><a href="./online/">在线统计</a></nav>
+     <div class="header-tools">
+-      <div class="radar-online" data-viewer-count-url="ws://103.236.84.5:19558/radar-ws/viewer-count" role="status" aria-atomic="true">
++      <div class="radar-online" data-viewer-count-url="ws://127.0.0.1:18080/radar-ws/viewer-count" role="status" aria-atomic="true">
+         <span>雷达总在线</span><strong id="radar-online-total">—</strong>
+       </div>
+       <button class="icon-button" id="show-intro" type="button" aria-label="重新查看欢迎页" title="重新查看欢迎页" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.35"/><path d="M12 11v5M12 7.5v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+diff --git a/lolm/radar-unit-icons.js b/lolm/radar-unit-icons.js
+index 97db750..84f9d54 100644
+--- a/lolm/radar-unit-icons.js
++++ b/lolm/radar-unit-icons.js
+@@ -1,6 +1,7 @@
+ const MARKER_HEIGHTS = Object.freeze({ tower: 22, building: 26, ward: 18, trap: 18, plant: 16 });
+ const VIRTUAL_UNIT_MAX_HEALTH = 1;
+ const web = Boolean(globalThis.RadarPages?.Stream);
++const localMode = ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(globalThis.location?.hostname);
+ 
+ export function mapImageUrl(name) {
+   if (typeof name !== 'string' || !/^[a-z0-9_-]{1,80}$/i.test(name)) return null;
+@@ -25,6 +26,7 @@ export function assetImageUrl(route, frame) {
+ 
+ export function heroPortraitUrl(id, frame) {
+   if (!Number.isSafeInteger(id) || id <= 0) return null;
++  if (web && localMode) return null;
+   return web
+     ? `https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_${id}.png`
+     : assetImageUrl(`/assets/heroes/${id}.png`, frame);
+diff --git a/lolm/transport.js b/lolm/transport.js
+index eec2cac..2f44b98 100644
+--- a/lolm/transport.js
++++ b/lolm/transport.js
+@@ -3,7 +3,33 @@
+ 
+   const settings = document.currentScript.dataset;
+   const game = settings.game;
+-  const room = new URLSearchParams(location.search).get('room') || '';
++  const queryParams = new URLSearchParams(location.search);
++  const LOOPBACK_HOSTS = ['127.0.0.1', 'localhost', '::1', '[::1]'];
++  function resolveEndpoint(fallback) {
++    const raw = queryParams.get('endpoint');
++    if (raw) {
++      try {
++        const u = new URL(raw);
++        if ((u.protocol === 'ws:' || u.protocol === 'wss:') && LOOPBACK_HOSTS.includes(u.hostname)) {
++          return raw.replace(/\/$/, '');
++        }
++      } catch {}
++    }
++    if (LOOPBACK_HOSTS.includes(location.hostname)) {
++      const proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
++      return proto + location.host + '/radar-ws';
++    }
++    if (fallback) {
++      try {
++        const f = new URL(fallback);
++        if ((f.protocol === 'ws:' || f.protocol === 'wss:') && LOOPBACK_HOSTS.includes(f.hostname)) {
++          return fallback.replace(/\/$/, '');
++        }
++      } catch {}
++    }
++    return 'ws://127.0.0.1:18080/radar-ws';
++  }
++  const room = queryParams.get('room') || '';
    const route = {
      uam: '/' + room,
      codm: '/codm/' + room,
-@@ -14,7 +32,7 @@
+@@ -14,7 +40,7 @@
      status: '/online'
    }[game];
    const relayBase = 'https://relay.invalid';
@@ -38,55 +354,110 @@ index eec2cac..f8d28b6 100644
      (game === 'status' ? game : game + '/' + room);
    const roomValid = game === 'status' || /^\d{4}$/.test(room);
    const statusNode = document.getElementById('pages-connection');
+diff --git a/lolm/view.html b/lolm/view.html
+index 433a177..5a13fe3 100644
+--- a/lolm/view.html
++++ b/lolm/view.html
+@@ -6,7 +6,7 @@
+   <meta name="theme-color" content="#09131f">
+   <title>峡谷雷达 · LOLM 网页雷达</title>
+   <link rel="stylesheet" href="../connection.css">
+-  <script defer src="./transport.js?v=430752972e32" data-game="lolm" data-endpoint="ws://103.236.84.5:19558/radar-ws"></script>
++  <script defer src="./transport.js?v=430752972e32" data-game="lolm" data-endpoint="ws://127.0.0.1:18080/radar-ws"></script>
+   <link rel="icon" type="image/png" href="./assets/brand/lolm-logo.png">
+   <link rel="stylesheet" href="./radar.css?v=2ca97a8c86db">
+   <script src="./radar.js?v=2ca97a8c86db" type="module"></script>
+diff --git a/online/index.html b/online/index.html
+index bdf508c..7ff74ba 100644
+--- a/online/index.html
++++ b/online/index.html
+@@ -8,7 +8,7 @@
+   <meta name="description" content="black_snow · LightSnow 的游戏分支在线状态。">
+   <title>black_snow / 在线状态</title>
+   <link rel="stylesheet" href="../connection.css">
+-  <script defer src="../transport.js" data-game="status" data-endpoint="ws://103.236.84.5:19558/radar-ws"></script>
++  <script defer src="../transport.js" data-game="status" data-endpoint="ws://127.0.0.1:18080/radar-ws"></script>
+   <link rel="icon" href="./online-icons/black-snow.svg" type="image/svg+xml">
+   <link rel="stylesheet" href="./online.css?v=arena-3">
+   <script defer src="./online.js?v=arena-4-cfxf"></script>
 diff --git a/radar-portal.js b/radar-portal.js
-index d3160dc..75794c4 100644
+index d3160dc..b299acf 100644
 --- a/radar-portal.js
 +++ b/radar-portal.js
-@@ -1,7 +1,11 @@
+@@ -1,7 +1,32 @@
  'use strict';
  
  (() => {
 -  const endpoint = document.querySelector('.radar-online')?.dataset.viewerCountUrl;
-+  const rawEndpoint = document.querySelector('.radar-online')?.dataset.viewerCountUrl;
-+  const isLocalHost = ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(location.hostname);
-+  const endpoint = isLocalHost
-+    ? (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/radar-ws/status'
-+    : rawEndpoint;
++  const LOOPBACK_HOSTS = ['127.0.0.1', 'localhost', '::1', '[::1]'];
++  function resolveStatusEndpoint(fallback) {
++    const raw = new URLSearchParams(location.search).get('endpoint');
++    if (raw) {
++      try {
++        const u = new URL(raw);
++        if ((u.protocol === 'ws:' || u.protocol === 'wss:') && LOOPBACK_HOSTS.includes(u.hostname)) {
++          const clean = raw.replace(/\/$/, '');
++          return clean.endsWith('/viewer-count') || clean.endsWith('/status') ? clean : clean + '/viewer-count';
++        }
++      } catch {}
++    }
++    if (LOOPBACK_HOSTS.includes(location.hostname)) {
++      return (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/radar-ws/viewer-count';
++    }
++    if (fallback) {
++      try {
++        const f = new URL(fallback);
++        if ((f.protocol === 'ws:' || f.protocol === 'wss:') && LOOPBACK_HOSTS.includes(f.hostname)) {
++          return fallback;
++        }
++      } catch {}
++    }
++    return 'ws://127.0.0.1:18080/radar-ws/viewer-count';
++  }
++  const endpoint = resolveStatusEndpoint(document.querySelector('.radar-online')?.dataset.viewerCountUrl);
    const display = document.getElementById('radar-online-total');
    if (!endpoint || !display) return;
    const number = new Intl.NumberFormat('zh-CN');
 diff --git a/transport.js b/transport.js
-index bf5a2b6..7ed5040 100644
+index bf5a2b6..4d8af75 100644
 --- a/transport.js
 +++ b/transport.js
-@@ -3,7 +3,25 @@
+@@ -3,7 +3,33 @@
  
    const settings = document.currentScript.dataset;
    const game = settings.game;
 -  const room = new URLSearchParams(location.search).get('room') || '';
 +  const queryParams = new URLSearchParams(location.search);
-+  const room = queryParams.get('room') || '';
++  const LOOPBACK_HOSTS = ['127.0.0.1', 'localhost', '::1', '[::1]'];
 +  function resolveEndpoint(fallback) {
 +    const raw = queryParams.get('endpoint');
 +    if (raw) {
 +      try {
 +        const u = new URL(raw);
-+        if ((u.protocol === 'ws:' || u.protocol === 'wss:') &&
-+            ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(u.hostname)) {
++        if ((u.protocol === 'ws:' || u.protocol === 'wss:') && LOOPBACK_HOSTS.includes(u.hostname)) {
 +          return raw.replace(/\/$/, '');
 +        }
 +      } catch {}
 +    }
-+    if (['127.0.0.1', 'localhost', '::1', '[::1]'].includes(location.hostname)) {
++    if (LOOPBACK_HOSTS.includes(location.hostname)) {
 +      const proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
 +      return proto + location.host + '/radar-ws';
 +    }
-+    return fallback.replace(/\/$/, '');
++    if (fallback) {
++      try {
++        const f = new URL(fallback);
++        if ((f.protocol === 'ws:' || f.protocol === 'wss:') && LOOPBACK_HOSTS.includes(f.hostname)) {
++          return fallback.replace(/\/$/, '');
++        }
++      } catch {}
++    }
++    return 'ws://127.0.0.1:18080/radar-ws';
 +  }
++  const room = queryParams.get('room') || '';
    const route = {
      uam: '/' + room,
      codm: '/codm/' + room,
-@@ -15,7 +33,7 @@
+@@ -15,7 +41,7 @@
      status: '/online'
    }[game];
    const relayBase = 'https://relay.invalid';
@@ -95,3 +466,70 @@ index bf5a2b6..7ed5040 100644
      (game === 'status' ? game : game + '/' + room);
    const roomValid = game === 'status' || /^\d{4}$/.test(room);
    const statusNode = document.getElementById('pages-connection');
+diff --git a/uam/avatar-pack.js b/uam/avatar-pack.js
+index b36560e..1f2752d 100644
+--- a/uam/avatar-pack.js
++++ b/uam/avatar-pack.js
+@@ -1,7 +1,8 @@
+ (() => {
+   'use strict';
+ 
+-  const avatarArchiveUrl = 'https://media.meilinvps.com/f.php?id=Jkl8FW2NzjCL.zip';
++  const isLocalMode = ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(globalThis.location?.hostname);
++  const avatarArchiveUrl = isLocalMode ? '' : 'https://media.meilinvps.com/f.php?id=Jkl8FW2NzjCL.zip';
+   const limits = {'nailong.json': 2*1024*1024, 'nailong-2d.png': 256*1024};
+   let archive = null;
+ 
+diff --git a/uam/color-pack.js b/uam/color-pack.js
+index 8be8ca6..99f6026 100644
+--- a/uam/color-pack.js
++++ b/uam/color-pack.js
+@@ -161,7 +161,9 @@
+       } };
+   }
+ 
++  const isLocalMode = ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(globalThis.location?.hostname);
+   async function open(map, signal) {
++    if (isLocalMode) return { error: '本地离线模式已禁用外部 3D 彩图下载' };
+     const root = await readIndex(signal);
+     if (!root) return { error: '无法读取 3D 彩图 ZIP，请重试或切回 3D' };
+     if (!Object.hasOwn(root.maps, map.id)) return { error: '当前地图暂无 3D 彩图，可切回 3D' };
+diff --git a/uam/map-pack.js b/uam/map-pack.js
+index d1741dd..886b9fd 100644
+--- a/uam/map-pack.js
++++ b/uam/map-pack.js
+@@ -146,5 +146,6 @@
+     }
+   }
+ 
+-  globalThis.UamRadarMapPack = { load };
++  const isLocalMode = ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(globalThis.location?.hostname);
++  if (!isLocalMode) globalThis.UamRadarMapPack = { load };
+ })();
+diff --git a/uam/model-pack.js b/uam/model-pack.js
+index ffee610..890f5bd 100644
+--- a/uam/model-pack.js
++++ b/uam/model-pack.js
+@@ -18,7 +18,9 @@
+   const workerUrl = new URL('model-worker.js', script);
+   workerUrl.search = script.search;
+ 
++  const isLocalMode = ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(globalThis.location?.hostname);
+   function load(map, signal, report) {
++    if (isLocalMode) return Promise.resolve({ error: '本地离线模式已禁用外部 3D 模型下载' });
+     return new Promise(resolve => {
+       if (signal.aborted) { resolve({ canceled: true }); return; }
+ 
+diff --git a/uam/view.html b/uam/view.html
+index 30c133d..29fc8fd 100644
+--- a/uam/view.html
++++ b/uam/view.html
+@@ -6,7 +6,7 @@
+   <meta name="theme-color" content="#172022">
+   <title>暗区突围 · 局域网雷达</title>
+   <link rel="stylesheet" href="../connection.css">
+-  <script defer src="../transport.js" data-game="uam" data-endpoint="ws://103.236.84.5:19558/radar-ws"></script>
++  <script defer src="../transport.js" data-game="uam" data-endpoint="ws://127.0.0.1:18080/radar-ws"></script>
+   <link rel="stylesheet" href="vendor/leaflet.css">
+   <link rel="stylesheet" href="radar.css?v=touch-camera">
+   <script defer src="vendor/leaflet.js"></script>
