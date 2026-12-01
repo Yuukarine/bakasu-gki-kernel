@@ -142,12 +142,15 @@ flowchart LR
 | `UAM-CoordDecrypt.patch` `git apply --check` & CMake C++20/mbedTLS3 build | Static / Compile Verified | Clean apply on `aa05d12`; built `libuam_udp.a` |
 | `cfxf-physx-collision-reader.patch` `git apply --check` & CMake build | Static / Compile Verified | Clean apply on `155e319`; built `libcfxf_collision_reader.a` |
 | `radar-pages.patch` `git apply --check` & JS syntax check + PC runner test | Static / Compile Verified | Clean apply on `3d6f54f`; `node --check` + `test_four_tools_patches.sh` |
-| Static ARM64 Bionic API 30 cross-build (NDK `27.3.13750724`) | CI Verified (pending run ID update) | `ci-validate.yml` cross-build + `llvm-readelf` (`AArch64`, zero `INTERP`/`NEEDED`) |
+| Static ARM64 Bionic API 30 cross-build (NDK `27.3.13750724`) | CI Verified (`46571555012`) | `ci-validate.yml` PASS (`1m32s`) + `llvm-readelf` (`AArch64`, zero `INTERP`/`NEEDED`) |
 | Live OnePlus Ace 3V (`6.1.118`) HWBP/TPACKET_V3/SELinux runtime execution | Pending On-Device Runtime Verification | Blocked offline: no physical phone / ADB connection in this environment |
 
 ---
 
 ## 6. CI Run & Binary Artifact Checksums
 
-- **CI Workflow Run (`ci-validate.yml`):** Pending final CI completion in Phase 4 (updated upon `gh run watch` success).
-- **Downloaded Static ARM64 SHA256 Checksums:** Pending artifact download in Phase 4.
+- **CI Workflow Run (`ci-validate.yml`):** Run `46571555012` on commit `a0846d84f65f3c8547296e128aec3f5d92cf9901` (`https://github.com/Yuukarine/bakasu-gki-kernel/actions/runs/46571555012`) — **`success`** (`1m32s`), including ShellCheck, actionlint, YAML checks, Rust ktool + 13 tests, all 20 fixture suites, and NDK `27.3.13750724` API 30 static ARM64 cross-builds.
+- **Downloaded Static ARM64 Artifact Checksums (`ace3v-scopectl-android-arm64`, Run `46571555012`):**
+  - `ace3v-scopectl` (`2221224` B, ELF 64-bit LSB AArch64 static Android 30): `20472094dcb128e19f972e3beaa14f672de516eab367faa8739a9b847a2db63d`
+  - `libace3v_scope_adapter.a` (`24738` B, deterministic AArch64 `ar` archive): `4ae71b66c9c9058f99dc24911a78b4bc47129f770cf5ae84b58997a917fdbb77`
+  - `ace3v-scope-adapter-smoke` (`2234464` B, ELF 64-bit LSB AArch64 static Android 30): `a8fceb3fbf577281fc1d7fed8f092fa32a59d8d2334b44c1c48eb9aafb264904`

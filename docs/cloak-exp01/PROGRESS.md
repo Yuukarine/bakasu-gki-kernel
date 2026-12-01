@@ -299,4 +299,10 @@ TRANSPARENT_RUNTIME_LOCAL_GATES_PASS
 - Implemented `tools/ace3v-scope-adapter/` (`ace3v_scope_adapter.h`, `ace3v_scope_adapter.c`, `smoke_android.c`, `Makefile`) + TDD host suite `tests/test_ace3v_scope_adapter.{py,sh}` (`-std=c11 -Wall -Wextra -Werror`, host `--self-check` & mock `prctl` PASS).
 - Generated & verified all 4 unified patches in `patches/four-tools/` (`git apply --check` + compile/syntax verified on clean resets): `arm64-virtual-page-breakpoint.patch`, `UAM-CoordDecrypt.patch`, `cfxf-physx-collision-reader.patch`, `radar-pages.patch`.
 - Added PC-side Arch Linux offload runner `tools/ace3v-runtime-stack/pc_offload_runner.{py,sh}` + verification tests `tests/test_four_tools_patches.{py,sh}` and wired `tools/ace3v-scope-adapter` NDK `27.3.13750724` static ARM64 build into `.github/workflows/ci-validate.yml`.
-- Phase 4 local gates, git commit/push, and CI validation pending final run completion.
+- Phase 4 local gates PASS (`cargo fmt/clippy/13 tests/release`, YAML checks, 4/4 patch `git apply --check`, 18 non-`secilc` shell suites).
+- CI `ci-validate.yml` Run `46571555012` on commit `a0846d84f65f3c8547296e128aec3f5d92cf9901` (`exp/ace3v-tool-cloak-v1`): **`success`** (`1m32s`, all lint/ShellCheck/actionlint/`secilc` fixture/NDK `27.3.13750724` ARM64 cross-builds green).
+- Downloaded & locally hashed CI `ace3v-scopectl-android-arm64` artifacts:
+  - `ace3v-scopectl`: `20472094dcb128e19f972e3beaa14f672de516eab367faa8739a9b847a2db63d`
+  - `libace3v_scope_adapter.a`: `4ae71b66c9c9058f99dc24911a78b4bc47129f770cf5ae84b58997a917fdbb77`
+  - `ace3v-scope-adapter-smoke`: `a8fceb3fbf577281fc1d7fed8f092fa32a59d8d2334b44c1c48eb9aafb264904`
+- Phone hardware execution remains UNVERIFIED (offline / no physical device).
