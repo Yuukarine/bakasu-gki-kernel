@@ -269,27 +269,22 @@ FILE_PATCHES = [
          '\tif (ace3v_scope_hide_uprobes_vma(vma))\n'
          '\t\tgoto show_pad;\n'
          '#endif\n\n\tsmap_gather_stats(vma, &mss, 0);'),
-        ('\tvma_start = vma->vm_start;\n\tdo {\n\t\tsmap_gather_stats(vma, &mss, 0);',
+        ('\tvma_start = vma->vm_start;\n\tdo {\n',
          '\tvma_start = vma->vm_start;\n\tdo {\n'
          '#ifdef CONFIG_ACE3V_SCOPE\n'
          '\t\tif (ace3v_scope_hide_uprobes_vma(vma))\n'
          '\t\t\tgoto rollup_next;\n'
-         '#endif\n'
-         '\t\tsmap_gather_stats(vma, &mss, 0);'),
+         '#endif\n'),
         ('\t\t\t/* Case 4 above */\n'
-         '\t\t\tif (vma->vm_end > last_vma_end)\n'
-         '\t\t\t\tsmap_gather_stats(vma, &mss, last_vma_end);\n'
-         '\t\t}\n'
-         '\t\t/* Case 2 above */\n'
-         '\t} while ((vma = mas_find(&mas, ULONG_MAX)) != NULL);',
+         '\t\t\tif (vma->vm_end > last_vma_end)\n',
          '\t\t\t/* Case 4 above */\n'
          '#ifdef CONFIG_ACE3V_SCOPE\n'
          '\t\t\tif (vma->vm_end > last_vma_end && !ace3v_scope_hide_uprobes_vma(vma))\n'
          '#else\n'
          '\t\t\tif (vma->vm_end > last_vma_end)\n'
-         '#endif\n'
-         '\t\t\t\tsmap_gather_stats(vma, &mss, last_vma_end);\n'
-         '\t\t}\n'
+         '#endif\n'),
+        ('\t\t/* Case 2 above */\n'
+         '\t} while ((vma = mas_find(&mas, ULONG_MAX)) != NULL);',
          '\t\t/* Case 2 above */\n'
          '#ifdef CONFIG_ACE3V_SCOPE\n'
          'rollup_next:\n'

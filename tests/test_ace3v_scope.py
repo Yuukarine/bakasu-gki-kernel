@@ -98,6 +98,46 @@ class Scope(unittest.TestCase):
         self.assertIn('rollup_next:', task_mmu)
         self.assertIn('!ace3v_scope_hide_uprobes_vma(vma)', task_mmu)
 
+        # Also verify task_mmu.c integration succeeds idempotently when SUSFS v2.4.0 hunks are present.
+        susfs_dir = Path(tempfile.mkdtemp(dir=ROOT / 'artifacts', prefix='scope-susfs-'))
+        self.addCleanup(lambda: __import__('shutil').rmtree(susfs_dir, ignore_errors=True))
+        saved_d = self.d
+        self.d = susfs_dir
+        try:
+            self.source_fixture()
+        finally:
+            self.d = saved_d
+        tm = susfs_dir / 'fs/proc/task_mmu.c'
+        tm.write_text(
+            tm.read_text()
+            .replace(
+                '\tvma_start = vma->vm_start;\n\tdo {\n',
+                '\tvma_start = vma->vm_start;\n\tdo {\n'
+                '#ifdef CONFIG_KSU_SUSFS_SUS_MAP\n'
+                '\t\tif (vma->vm_file && SUSFS_IS_INODE_SUS_MAP(file_inode(vma->vm_file)))\n'
+                '\t\t\tgoto bypass_orig_flow;\n'
+                '#endif\n'
+                '\t\tsmap_gather_stats(vma, &mss, 0);\n'
+                '#ifdef CONFIG_KSU_SUSFS_SUS_MAP\n'
+                'bypass_orig_flow:\n'
+                '#endif\n',
+            )
+            .replace(
+                '\t\t\t/* Case 4 above */\n\t\t\tif (vma->vm_end > last_vma_end)\n',
+                '\t\t\t/* Case 4 above */\n'
+                '\t\t\tif (vma->vm_end > last_vma_end)\n'
+                '#ifdef CONFIG_KSU_SUSFS_SUS_MAP\n'
+                '\t\t\t{\n'
+                '\t\t\t\tsmap_gather_stats(vma, &mss, last_vma_end);\n'
+                '\t\t\t}\n'
+                '#endif\n',
+            )
+        )
+        first_susfs = integrate(susfs_dir, self.p)
+        self.assertEqual(first_susfs, integrate(susfs_dir, self.p, True))
+        self.assertIn(rollup_guard, tm.read_text())
+        self.assertIn('!ace3v_scope_hide_uprobes_vma(vma)', tm.read_text())
+
         h = (ROOT / 'security/ace3v_scope/ace3v_scope.h').read_text()
         for tok in (
             'ACE3V_SCOPE_CMD_READ_MEM = 11',
