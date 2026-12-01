@@ -1,0 +1,97 @@
+diff --git a/lolm/transport.js b/lolm/transport.js
+index eec2cac..f8d28b6 100644
+--- a/lolm/transport.js
++++ b/lolm/transport.js
+@@ -3,7 +3,25 @@
+ 
+   const settings = document.currentScript.dataset;
+   const game = settings.game;
+-  const room = new URLSearchParams(location.search).get('room') || '';
++  const queryParams = new URLSearchParams(location.search);
++  const room = queryParams.get('room') || '';
++  function resolveEndpoint(fallback) {
++    const raw = queryParams.get('endpoint');
++    if (raw) {
++      try {
++        const u = new URL(raw);
++        if ((u.protocol === 'ws:' || u.protocol === 'wss:') &&
++            ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(u.hostname)) {
++          return raw.replace(/\/$/, '');
++        }
++      } catch {}
++    }
++    if (['127.0.0.1', 'localhost', '::1', '[::1]'].includes(location.hostname)) {
++      const proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
++      return proto + location.host + '/radar-ws';
++    }
++    return fallback.replace(/\/$/, '');
++  }
+   const route = {
+     uam: '/' + room,
+     codm: '/codm/' + room,
+@@ -14,7 +32,7 @@
+     status: '/online'
+   }[game];
+   const relayBase = 'https://relay.invalid';
+-  const socketUrl = settings.endpoint.replace(/\/$/, '') + '/' +
++  const socketUrl = resolveEndpoint(settings.endpoint) + '/' +
+     (game === 'status' ? game : game + '/' + room);
+   const roomValid = game === 'status' || /^\d{4}$/.test(room);
+   const statusNode = document.getElementById('pages-connection');
+diff --git a/radar-portal.js b/radar-portal.js
+index d3160dc..75794c4 100644
+--- a/radar-portal.js
++++ b/radar-portal.js
+@@ -1,7 +1,11 @@
+ 'use strict';
+ 
+ (() => {
+-  const endpoint = document.querySelector('.radar-online')?.dataset.viewerCountUrl;
++  const rawEndpoint = document.querySelector('.radar-online')?.dataset.viewerCountUrl;
++  const isLocalHost = ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(location.hostname);
++  const endpoint = isLocalHost
++    ? (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/radar-ws/status'
++    : rawEndpoint;
+   const display = document.getElementById('radar-online-total');
+   if (!endpoint || !display) return;
+   const number = new Intl.NumberFormat('zh-CN');
+diff --git a/transport.js b/transport.js
+index bf5a2b6..7ed5040 100644
+--- a/transport.js
++++ b/transport.js
+@@ -3,7 +3,25 @@
+ 
+   const settings = document.currentScript.dataset;
+   const game = settings.game;
+-  const room = new URLSearchParams(location.search).get('room') || '';
++  const queryParams = new URLSearchParams(location.search);
++  const room = queryParams.get('room') || '';
++  function resolveEndpoint(fallback) {
++    const raw = queryParams.get('endpoint');
++    if (raw) {
++      try {
++        const u = new URL(raw);
++        if ((u.protocol === 'ws:' || u.protocol === 'wss:') &&
++            ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(u.hostname)) {
++          return raw.replace(/\/$/, '');
++        }
++      } catch {}
++    }
++    if (['127.0.0.1', 'localhost', '::1', '[::1]'].includes(location.hostname)) {
++      const proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
++      return proto + location.host + '/radar-ws';
++    }
++    return fallback.replace(/\/$/, '');
++  }
+   const route = {
+     uam: '/' + room,
+     codm: '/codm/' + room,
+@@ -15,7 +33,7 @@
+     status: '/online'
+   }[game];
+   const relayBase = 'https://relay.invalid';
+-  const socketUrl = settings.endpoint.replace(/\/$/, '') + '/' +
++  const socketUrl = resolveEndpoint(settings.endpoint) + '/' +
+     (game === 'status' ? game : game + '/' + room);
+   const roomValid = game === 'status' || /^\d{4}$/.test(room);
+   const statusNode = document.getElementById('pages-connection');

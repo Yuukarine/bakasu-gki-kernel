@@ -1,0 +1,191 @@
+diff --git a/include/cfxf/collision_reader.h b/include/cfxf/collision_reader.h
+index 45194b6..b60db10 100644
+--- a/include/cfxf/collision_reader.h
++++ b/include/cfxf/collision_reader.h
+@@ -14,9 +14,18 @@ using Address = std::uint64_t;
+ using Matrix4x3 = std::array<float, 12>;
+ 
+ struct MemoryReader {
++    struct BatchEntry {
++        Address address = 0;
++        void* destination = nullptr;
++        std::size_t size = 0;
++        bool ok = false;
++    };
+     using Read = bool (*)(Address address, void* destination, std::size_t size,
+                          void* context) noexcept;
++    using ReadBatch = std::size_t (*)(BatchEntry* entries, std::size_t count,
++                                      void* context) noexcept;
+     Read read = nullptr;
++    ReadBatch readBatch = nullptr;
+     void* context = nullptr;
+ };
+ 
+@@ -151,6 +160,9 @@ struct Snapshot {
+ [[nodiscard]] CaptureResult Capture(const Source& source, Snapshot& output,
+                                     const CaptureOptions& options = {});
+ 
++[[nodiscard]] bool SerializeSnapshotFrame(const Snapshot& snapshot,
++                                          std::vector<std::uint8_t>& outFrame);
++
+ [[nodiscard]] const char* Name(CaptureStatus status) noexcept;
+ [[nodiscard]] const char* Name(ShapeStatus status) noexcept;
+ [[nodiscard]] const char* Name(ShapeStage stage) noexcept;
+diff --git a/src/collision_reader.cpp b/src/collision_reader.cpp
+index c29febf..25330e9 100644
+--- a/src/collision_reader.cpp
++++ b/src/collision_reader.cpp
+@@ -279,14 +279,30 @@ private:
+ 
+     bool ReadName(Address address, std::string& output) {
+         std::array<char, kMaxNameBytes> bytes{};
+-        for (std::size_t i = 0; i < bytes.size(); ++i) {
++        for (std::size_t offset = 0; offset < bytes.size();) {
+             if (!Tick()) return false;
+-            if (!Read(Memory(), address, i, bytes[i]))
+-                return Stop(CaptureStatus::Unavailable, "object name unavailable", address);
+-            if (bytes[i] == '\0') {
+-                output.assign(bytes.data(), i);
++            const Address cur = address + offset;
++            const std::size_t pageRem = 4096U - static_cast<std::size_t>(cur & 4095U);
++            const std::size_t chunk = std::min({bytes.size() - offset, std::size_t{64}, pageRem});
++            if (!ReadBytes(Memory(), cur, 0, bytes.data() + offset, chunk)) {
++                for (std::size_t i = 0; i < chunk; ++i) {
++                    if (!Read(Memory(), cur, i, bytes[offset + i]))
++                        return Stop(CaptureStatus::Unavailable, "object name unavailable", address);
++                    if (bytes[offset + i] == '\0') {
++                        output.assign(bytes.data(), offset + i);
++                        return true;
++                    }
++                }
++                offset += chunk;
++                continue;
++            }
++            const void* nul = std::memchr(bytes.data() + offset, '\0', chunk);
++            if (nul) {
++                const auto len = static_cast<const char*>(nul) - reinterpret_cast<const char*>(bytes.data());
++                output.assign(bytes.data(), static_cast<std::size_t>(len));
+                 return true;
+             }
++            offset += chunk;
+         }
+         return Stop(CaptureStatus::Unavailable, "object name exceeds length limit", address);
+     }
+@@ -621,6 +637,19 @@ private:
+     }
+ 
+     bool ReadTriangleHeader(Address address, TriangleHeader& header) {
++        std::array<std::uint8_t, 128> raw{};
++        const std::size_t span = layout_.meshFlags + sizeof(header.flags);
++        if (span <= raw.size() && MeshBytes(address, raw.data(), span)) {
++            const BlockView view{raw.data(), span, 0};
++            if (!view.Get(0, header.vtable)) return false;
++            if (!MeshType(header.vtable))
++                return Stop(CaptureStatus::Changed, "triangle mesh type changed", address);
++            return view.Get(layout_.meshVertexCount, header.vertexCount) &&
++                   view.Get(layout_.meshTriangleCount, header.triangleCount) &&
++                   view.Get(layout_.meshVertices, header.vertices) &&
++                   view.Get(layout_.meshIndices, header.indices) &&
++                   view.Get(layout_.meshFlags, header.flags);
++        }
+         if (!MeshField(address, 0, header.vtable)) return false;
+         if (!MeshType(header.vtable))
+             return Stop(CaptureStatus::Changed, "triangle mesh type changed", address);
+@@ -870,13 +899,55 @@ private:
+ 
+     bool Revalidate() {
+         if (!RevalidateMeshes()) return false;
+-        for (const auto& check : bodyChecks_) {
+-            if (!Tick()) return false;
+-            BodyIdentity current{};
+-            if (!ReadBodyFields(check.address, current))
+-                return Stop(CaptureStatus::Unavailable, "rigid body recheck unavailable", check.address);
+-            if (!check.identity.SameAs(current))
+-                return Stop(CaptureStatus::Changed, "rigid body identity changed", check.address);
++        if (Memory().readBatch && !bodyChecks_.empty()) {
++            const auto start = layout_.bodyGroup;
++            const auto end = layout_.bodyGeneration + sizeof(std::uint32_t);
++            const auto headSize = layout_.bodyOwner + sizeof(Address);
++            const auto fieldSize = end - start;
++            constexpr std::size_t kBatchBodies = 64;
++            std::vector<std::array<std::uint8_t, 128>> heads(kBatchBodies);
++            std::vector<std::array<std::uint8_t, 1024>> fields(kBatchBodies);
++            std::vector<MemoryReader::BatchEntry> batch;
++            batch.reserve(kBatchBodies * 2);
++            for (std::size_t baseIdx = 0; baseIdx < bodyChecks_.size(); baseIdx += kBatchBodies) {
++                if (!Tick()) return false;
++                const std::size_t chunk = std::min(kBatchBodies, bodyChecks_.size() - baseIdx);
++                batch.clear();
++                for (std::size_t j = 0; j < chunk; ++j) {
++                    const Address addr = bodyChecks_[baseIdx + j].address;
++                    batch.push_back({addr, heads[j].data(), headSize, false});
++                    batch.push_back({addr + start, fields[j].data(), fieldSize, false});
++                }
++                if (Memory().readBatch(batch.data(), batch.size(), Memory().context) != batch.size())
++                    return Stop(CaptureStatus::Unavailable, "rigid body batch recheck unavailable", bodyChecks_[baseIdx].address);
++                for (std::size_t j = 0; j < chunk; ++j) {
++                    if (!batch[j * 2].ok || !batch[j * 2 + 1].ok)
++                        return Stop(CaptureStatus::Unavailable, "rigid body recheck unavailable", bodyChecks_[baseIdx + j].address);
++                    BodyIdentity current{};
++                    const BlockView prefix{heads[j].data(), headSize, 0};
++                    const BlockView data{fields[j].data(), fieldSize, start};
++                    if (!prefix.Get(0, current.vtable) || !prefix.Get(layout_.bodyOwner, current.owner) ||
++                        !data.Get(layout_.bodyGroup, current.group) ||
++                        !data.Get(layout_.bodyTrigger, current.trigger) ||
++                        !data.Get(layout_.bodyResources, current.resources) ||
++                        !data.Get(layout_.bodyMotion, current.motion) ||
++                        !data.Get(layout_.bodyShapeGuid, current.guid) ||
++                        !data.Get(layout_.bodyActor, current.actor) ||
++                        !data.Get(layout_.bodyGeneration, current.generation))
++                        return Stop(CaptureStatus::Unavailable, "rigid body recheck unavailable", bodyChecks_[baseIdx + j].address);
++                    if (!bodyChecks_[baseIdx + j].identity.SameAs(current))
++                        return Stop(CaptureStatus::Changed, "rigid body identity changed", bodyChecks_[baseIdx + j].address);
++                }
++            }
++        } else {
++            for (const auto& check : bodyChecks_) {
++                if (!Tick()) return false;
++                BodyIdentity current{};
++                if (!ReadBodyFields(check.address, current))
++                    return Stop(CaptureStatus::Unavailable, "rigid body recheck unavailable", check.address);
++                if (!check.identity.SameAs(current))
++                    return Stop(CaptureStatus::Changed, "rigid body identity changed", check.address);
++            }
+         }
+         for (const auto& check : nameChecks_) {
+             std::string current;
+@@ -1026,4 +1097,34 @@ const char* Name(GeometryType type) noexcept {
+     return "unknown";
+ }
+ 
++
++bool SerializeSnapshotFrame(const Snapshot& snapshot, std::vector<std::uint8_t>& outFrame) {
++    outFrame.clear();
++    const auto pushPod = [&](const auto& value) {
++        const auto* ptr = reinterpret_cast<const std::uint8_t*>(&value);
++        outFrame.insert(outFrame.end(), ptr, ptr + sizeof(value));
++    };
++    const std::uint32_t magic = 0x46584643U; /* "CFXF" */
++    const std::uint32_t version = 1U;
++    const std::uint32_t bodyCount = static_cast<std::uint32_t>(
++        std::min<std::size_t>(snapshot.bodies.size(), 1024U));
++    pushPod(magic);
++    pushPod(version);
++    pushPod(snapshot.scene.generation);
++    pushPod(bodyCount);
++    for (std::size_t i = 0; i < bodyCount; ++i) {
++        const auto& b = snapshot.bodies[i];
++        pushPod(b.actor);
++        pushPod(b.generation);
++        pushPod(b.group);
++        pushPod(b.bodyPose);
++        const std::uint32_t shapeCount = static_cast<std::uint32_t>(b.shapes.size());
++        pushPod(shapeCount);
++        if (outFrame.size() > 65536U) {
++            outFrame.clear();
++            return false;
++        }
++    }
++    return true;
++}
+ }

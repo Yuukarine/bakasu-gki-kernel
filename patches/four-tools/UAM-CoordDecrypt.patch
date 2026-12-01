@@ -1,0 +1,190 @@
+diff --git a/src/UdpReplicaCapture.cpp b/src/UdpReplicaCapture.cpp
+index a224f71..96b2236 100644
+--- a/src/UdpReplicaCapture.cpp
++++ b/src/UdpReplicaCapture.cpp
+@@ -16,6 +16,9 @@
+ #include <linux/if_ether.h>
+ #include <linux/if_packet.h>
+ #include <poll.h>
++#include <cstdlib>
++#include <sys/mman.h>
++#include <sys/prctl.h>
+ #include <sys/socket.h>
+ #include <time.h>
+ #include <unistd.h>
+@@ -168,6 +171,11 @@ struct PacketCapture::Impl final {
+     std::jthread receiver;
+     int descriptor=-1;
+     int processId{};
++    void* ringBase=nullptr;
++    std::size_t ringBytes{};
++    std::size_t ringBlockSize{};
++    std::size_t ringBlockCount{};
++    std::size_t ringBlockIndex{};
+     void Enqueue(CapturedPacket&& packet) {
+         if(queue.size()>=kMaximumQueuedPackets||packet.network.size()>kMaximumQueuedBytes-queueBytes) {
+             ++status.capacityLoss;return;
+@@ -177,6 +185,8 @@ struct PacketCapture::Impl final {
+     }
+     void CloseSource() {
+ #if defined(__linux__)
++        if(ringBase&&ringBase!=MAP_FAILED){munmap(ringBase,ringBytes);}
++        ringBase=nullptr;ringBytes=0;ringBlockSize=0;ringBlockCount=0;ringBlockIndex=0;
+         if(descriptor>=0){close(descriptor);descriptor=-1;}
+ #endif
+     }
+@@ -185,6 +195,50 @@ struct PacketCapture::Impl final {
+         timespec value{};if(clock_gettime(id,&value)!=0||value.tv_sec<0||value.tv_nsec<0)return 0;
+         return static_cast<std::uint64_t>(value.tv_sec)*1000000000ULL+static_cast<std::uint64_t>(value.tv_nsec);
+     }
++    void DrainRing(std::stop_token stop) {
++        while(!stop.stop_requested()) {
++            auto* desc=reinterpret_cast<tpacket_block_desc*>(
++                static_cast<std::uint8_t*>(ringBase)+ringBlockIndex*ringBlockSize);
++            const auto blockStatus=__atomic_load_n(&desc->hdr.bh1.block_status,__ATOMIC_ACQUIRE);
++            if((blockStatus&TP_STATUS_USER)==0)break;
++            const auto pkts=desc->hdr.bh1.num_pkts;
++            std::size_t offset=desc->hdr.bh1.offset_to_first_pkt;
++            for(std::uint32_t i=0;i<pkts&&!stop.stop_requested();++i) {
++                if(offset+sizeof(tpacket3_hdr)>ringBlockSize)break;
++                const auto* hdr=reinterpret_cast<const tpacket3_hdr*>(
++                    reinterpret_cast<const std::uint8_t*>(desc)+offset);
++                const std::size_t macOff=hdr->tp_mac;
++                const std::size_t snap=hdr->tp_snaplen;
++                if(offset+macOff+snap<=ringBlockSize) {
++                    const auto* ll=reinterpret_cast<const sockaddr_ll*>(
++                        reinterpret_cast<const std::uint8_t*>(hdr)+TPACKET_ALIGN(sizeof(*hdr)));
++                    CapturedPacket identity;
++                    identity.interfaceIndex=static_cast<std::uint32_t>(ll->sll_ifindex);
++                    identity.packetType=ll->sll_pkttype;
++                    identity.receivedMonotonicNanoseconds=Clock(CLOCK_MONOTONIC);
++                    identity.realtimeNanoseconds=static_cast<std::uint64_t>(hdr->tp_sec)*1000000000ULL+hdr->tp_nsec;
++                    identity.kernelTimestamp=true;
++                    std::vector<CapturedPacket> packets;
++                    const bool normalized=NormalizeCapturedFrame(
++                        std::span<const std::uint8_t>(reinterpret_cast<const std::uint8_t*>(hdr)+macOff,snap),
++                        status.vnetHeader,identity,packets);
++                    {
++                        std::lock_guard lock(mutex);
++                        if(!normalized){++status.discarded;}
++                        else {
++                            if(packets.size()>1){++status.splitFrames;status.splitSegments+=packets.size();}
++                            for(auto& packet:packets){++status.received;Enqueue(std::move(packet));}
++                        }
++                    }
++                    ready.notify_one();
++                }
++                if(!hdr->tp_next_offset)break;
++                offset+=hdr->tp_next_offset;
++            }
++            __atomic_store_n(&desc->hdr.bh1.block_status,TP_STATUS_KERNEL,__ATOMIC_RELEASE);
++            ringBlockIndex=(ringBlockIndex+1)%ringBlockCount;
++        }
++    }
+     void Receive(std::stop_token stop) {
+         std::vector<std::uint8_t> buffer(kCaptureBytes);
+         while(!stop.stop_requested()) {
+@@ -192,6 +246,7 @@ struct PacketCapture::Impl final {
+             if(poll(&descriptorPoll,1,20)<0&&errno!=EINTR) {
+                 std::lock_guard lock(mutex);status.state=CaptureState::Failed;status.systemError=errno;break;
+             }
++            if(ringBase){DrainRing(stop);continue;}
+             for(std::size_t drain=0;drain<kReceiverDrainLimit&&!stop.stop_requested();++drain) {
+                 sockaddr_ll source{};
+                 iovec bytes{buffer.data(),buffer.size()};
+@@ -265,6 +320,27 @@ struct PacketCapture::Impl final {
+         socklen_t receiveSize=sizeof(receiveBytes);
+         if(getsockopt(descriptor,SOL_SOCKET,SO_RCVBUF,&receiveBytes,&receiveSize)!=0)receiveBytes=0;
+         if(setsockopt(descriptor,SOL_SOCKET,SO_TIMESTAMPNS,&enabled,sizeof(enabled))!=0)return false;
++        if(const char* uidEnv=std::getenv("ACE3V_SCOPE_UID")){
++            const unsigned long uidVal=std::strtoul(uidEnv,nullptr,10);
++            if(uidVal>0)(void)prctl(0x41434533,3UL,uidVal,0UL,0UL);
++        }
++        int ver=TPACKET_V3;
++        if(setsockopt(descriptor,SOL_PACKET,PACKET_VERSION,&ver,sizeof(ver))==0){
++            tpacket_req3 req{};
++            req.tp_block_size=1U<<16;
++            req.tp_block_nr=32;
++            req.tp_frame_size=2048;
++            req.tp_frame_nr=(req.tp_block_size/req.tp_frame_size)*req.tp_block_nr;
++            req.tp_retire_blk_tov=16;
++            if(setsockopt(descriptor,SOL_PACKET,PACKET_RX_RING,&req,sizeof(req))==0){
++                const std::size_t bytes=static_cast<std::size_t>(req.tp_block_size)*req.tp_block_nr;
++                void* mapped=mmap(nullptr,bytes,PROT_READ|PROT_WRITE,MAP_SHARED,descriptor,0);
++                if(mapped!=MAP_FAILED){
++                    ringBase=mapped;ringBytes=bytes;ringBlockSize=req.tp_block_size;
++                    ringBlockCount=req.tp_block_nr;ringBlockIndex=0;
++                }
++            }
++        }
+         std::lock_guard lock(mutex);
+         status.vnetHeader=vnet;
+         status.receiveBufferBytes=receiveBytes>0?static_cast<std::uint32_t>(receiveBytes):0;
+diff --git a/src/UdpReplicaRuntime.cpp b/src/UdpReplicaRuntime.cpp
+index 47b12fe..8f6bceb 100644
+--- a/src/UdpReplicaRuntime.cpp
++++ b/src/UdpReplicaRuntime.cpp
+@@ -154,13 +154,16 @@ struct CoordinateRuntime::Impl final {
+         const auto readMarker=[&](int pid) {
+             return sources.processStartMarker?sources.processStartMarker(pid):ProcessStartMarker(pid);
+         };
+-        const auto refreshSockets=[&] {
++        const auto refreshSockets=[&](bool force=false) {
++            const auto nowTs=Now();
++            if(!force&&endpointsRefreshedAt&&nowTs-endpointsRefreshedAt<2000000000ULL)
++                return !metadata.endpoints.empty();
+             std::vector<SocketEndpoint> candidate;
+             const bool acquired=sources.ownedSockets?sources.ownedSockets(identity.identity.processId,candidate):
+                 ReadOwnedSocketEndpoints(identity.identity.processId,candidate);
+             if(acquired) {
+                 metadata.endpoints=std::move(candidate);
+-                endpointsRefreshedAt=Now();
++                endpointsRefreshedAt=nowTs;
+             }
+             return acquired;
+         };
+@@ -307,7 +310,7 @@ struct CoordinateRuntime::Impl final {
+ 
+                     if(packet.receivedMonotonicNanoseconds&&endpointsRefreshedAt&&
+                        packet.receivedMonotonicNanoseconds<endpointsRefreshedAt)continue;
+-                    if(!refreshSockets()||!Owned(metadata,datagram,packet.packetType==4))continue;
++                    if(!refreshSockets(true)||!Owned(metadata,datagram,packet.packetType==4))continue;
+                 }
+                 ++packetId;
+                 if(packet.packetType==4)continue;
+diff --git a/src/UdpReplicaTransport.cpp b/src/UdpReplicaTransport.cpp
+index 340b736..3bee88e 100644
+--- a/src/UdpReplicaTransport.cpp
++++ b/src/UdpReplicaTransport.cpp
+@@ -22,7 +22,8 @@ bool OpenIncomingPacket(const ReceiveTransport& transport,std::span<const std::u
+     if((wire.front()&3U)!=2U)return false;
+ 
+     if(wire.size()<=1+counterBytes+tagBytes||(wire.back()>>2)!=1U)return false;
+-    std::vector<std::uint8_t> aligned(wire.size()-1);
++    thread_local std::vector<std::uint8_t> aligned;
++    aligned.resize(wire.size()-1);
+     for(std::size_t i=0;i<aligned.size();++i)
+         aligned[i]=static_cast<std::uint8_t>((wire[i]>>2)|(wire[i+1]<<6));
+     std::array<std::uint8_t,12> nonce{};
+@@ -30,9 +31,18 @@ bool OpenIncomingPacket(const ReceiveTransport& transport,std::span<const std::u
+     std::copy_n(aligned.begin(),counterBytes,nonce.begin()+transport.noncePrefix.size());
+     const auto cipher=std::span(aligned).subspan(counterBytes+tagBytes);
+     storage.resize(cipher.size());
+-    GcmContext gcm;
+-    if(mbedtls_gcm_setkey(&gcm.value,MBEDTLS_CIPHER_ID_AES,transport.key.data(),256)!=0||
+-       mbedtls_gcm_auth_decrypt(&gcm.value,cipher.size(),nonce.data(),nonce.size(),nullptr,0,
++    thread_local struct CachedKeyedGcm {
++        GcmContext ctx;
++        std::array<std::uint8_t,32> lastKey{};
++        bool seeded=false;
++    } cached;
++    if(!cached.seeded||cached.lastKey!=transport.key){
++        if(mbedtls_gcm_setkey(&cached.ctx.value,MBEDTLS_CIPHER_ID_AES,transport.key.data(),256)!=0){
++            cached.seeded=false;storage.clear();return false;
++        }
++        cached.lastKey=transport.key;cached.seeded=true;
++    }
++    if(mbedtls_gcm_auth_decrypt(&cached.ctx.value,cipher.size(),nonce.data(),nonce.size(),nullptr,0,
+            aligned.data()+counterBytes,tagBytes,cipher.data(),storage.data())!=0||!storage.back()){
+         storage.clear();return false;
+     }

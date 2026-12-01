@@ -43,6 +43,10 @@ jobs:
           find tools/ace3v-runtime-stack -name '*.sh' -print0 | xargs -0 shellcheck -s bash
           bash -n tools/ace3v-hwbp-pool/build.sh
           shellcheck -s bash tools/ace3v-hwbp-pool/build.sh tests/test_hwbp_pool.sh
+          for s in tests/test_ace3v_scopectl.sh tests/test_ace3v_scope_adapter.sh tests/test_four_tools_patches.sh; do
+            bash -n "$s"
+            shellcheck -s bash "$s"
+          done
       - name: YAML syntax
         run: |
           set -euo pipefail
@@ -82,10 +86,17 @@ jobs:
           python3 tools/ace3v-runtime-stack/package.py
           NDK_ROOT="$ndk" bash tools/ace3v-hwbp-pool/build.sh
           make -C tools/ace3v-scopectl android NDK_ROOT="$ndk"
+          make -C tools/ace3v-scope-adapter android NDK_ROOT="$ndk"
           bin="$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin"
           "$bin/llvm-readelf" -h artifacts/scope-exp01/android-arm64/ace3v-scopectl | grep -q 'Machine:.*AArch64'
           if "$bin/llvm-readelf" -l -d artifacts/scope-exp01/android-arm64/ace3v-scopectl | grep -Eq 'INTERP|NEEDED'; then exit 1; fi
-          sha256sum artifacts/scope-exp01/android-arm64/ace3v-scopectl > artifacts/scope-exp01/android-arm64/SHA256SUMS.txt
+          "$bin/llvm-readelf" -h artifacts/scope-exp01/android-arm64/ace3v-scope-adapter-smoke | grep -q 'Machine:.*AArch64'
+          if "$bin/llvm-readelf" -l -d artifacts/scope-exp01/android-arm64/ace3v-scope-adapter-smoke | grep -Eq 'INTERP|NEEDED'; then exit 1; fi
+          sha256sum \
+            artifacts/scope-exp01/android-arm64/ace3v-scopectl \
+            artifacts/scope-exp01/android-arm64/libace3v_scope_adapter.a \
+            artifacts/scope-exp01/android-arm64/ace3v-scope-adapter-smoke \
+            > artifacts/scope-exp01/android-arm64/SHA256SUMS.txt
       - name: Self-only HWBP kernel delivery check (host, not Android)
         run: |
           set -euo pipefail

@@ -285,3 +285,18 @@ TRANSPARENT_RUNTIME_LOCAL_GATES_PASS
 - `ace3v-ak3-scope-exp01.zip` SHA256: `9ebe91ff0ef47893e49a0d50b06c6b8997d2babe95e09af88538ba445a6129d9`
 - `ace3v-scopectl` (static ARM64 Bionic API 30, NDK `27.3.13750724`) SHA256: `20472094dcb128e19f972e3beaa14f672de516eab367faa8739a9b847a2db63d`
 - Final report: `docs/ace3v-scope/FINAL_REPORT.md`
+
+## Phase 0 — Exact Kernel UAPI & Existing Tool Contract (2026-12-01)
+- Extracted verified binary ABI from `security/ace3v_scope/{ace3v_scope.h,ace3v_scope.c}` and `tools/ace3v-scopectl/ace3v-scopectl.c` matching `ace3v-ak3-scope-exp01.zip` (`9ebe91ff0ef47893e49a0d50b06c6b8997d2babe95e09af88538ba445a6129d9`):
+  - `prctl(0x41434533, cmd, arg3, 0, 0)` gated by `uid_eq(current_uid(), GLOBAL_ROOT_UID)` (`-EPERM` otherwise), `arg4/arg5 != 0 -> -EINVAL`.
+  - Opcodes `1..10`: `ADD_PID(1)`, `DEL_PID(2)`, `ADD_UID(3)`, `DEL_UID(4)`, `ADD_PORT(5)`, `DEL_PORT(6)`, `ADD_TARGET_MM(7)`, `DEL_TARGET_MM(8)`, `GET_STATUS(9)`, `RESET_ALL(10)`.
+  - `struct ace3v_scope_status` (24B, 6x `uint32_t`): `version(1U)`, `pid_count`, `uid_count`, `port_count`, `mm_count`, `session_count`.
+- Audited `tools/ace3v-hwbp-pool/` (`HWBP_MAX_BRP=6`, `HWBP_MAX_WRP=4`, `PERF_TYPE_BREAKPOINT`, `sigtrap=1`, `remove_on_exec=1`, `sig_data=(gen<<4)|idx`, one-shot auto-close in `trap()`) and `tools/ace3v-runtime-stack/` (`stream.c`/`bridge.py` 4-byte BE length-prefixed framing max 65536B, 4-seal `memfd`, `SO_PEERCRED` peer check, loopback-only `adb forward` + `ss -H -ltn`).
+
+## Phases 1–3 — Four-Tool Dissection, Linux 6.1.118 Research, Adapter & Patches (2026-12-01)
+- Cloned all 4 repos cleanly into untracked `.tmp/tool-audit/`: `arm64-virtual-page-breakpoint` (`0e00b76`), `UAM-CoordDecrypt` (`aa05d12`), `cfxf-physx-collision-reader` (`155e319`), and `radar-pages` (`3d6f54f`), and produced full file:line security/bottleneck dissection in `docs/ace3v-scope/FOUR_TOOLS_DEEP_OPTIMIZATION.md`.
+- Primary-source Linux `6.1.118` research verified: `arch/arm64/kernel/hw_breakpoint.c:653-693` + `include/linux/perf_event.h:1158-1168` + `kernel/events/core.c:12067,12247-12262` (`sigtrap=0` preserves `uses_default_overflow_handler()==true` for kernel single-step + `PERF_SAMPLE_REGS_USER` ring buffer without `.text` `BRK`/`SIGTRAP`/`ptrace`), `process_vm_readv(2)` batching, and `AF_PACKET` `TPACKET_V3` `PACKET_RX_RING` under `ACE3V_SCOPE_CMD_ADD_UID`.
+- Implemented `tools/ace3v-scope-adapter/` (`ace3v_scope_adapter.h`, `ace3v_scope_adapter.c`, `smoke_android.c`, `Makefile`) + TDD host suite `tests/test_ace3v_scope_adapter.{py,sh}` (`-std=c11 -Wall -Wextra -Werror`, host `--self-check` & mock `prctl` PASS).
+- Generated & verified all 4 unified patches in `patches/four-tools/` (`git apply --check` + compile/syntax verified on clean resets): `arm64-virtual-page-breakpoint.patch`, `UAM-CoordDecrypt.patch`, `cfxf-physx-collision-reader.patch`, `radar-pages.patch`.
+- Added PC-side Arch Linux offload runner `tools/ace3v-runtime-stack/pc_offload_runner.{py,sh}` + verification tests `tests/test_four_tools_patches.{py,sh}` and wired `tools/ace3v-scope-adapter` NDK `27.3.13750724` static ARM64 build into `.github/workflows/ci-validate.yml`.
+- Phase 4 local gates, git commit/push, and CI validation pending final run completion.
