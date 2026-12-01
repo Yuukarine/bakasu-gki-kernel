@@ -7,6 +7,9 @@
 
 #define ACE3V_SCOPE_PRCTL_OPTION	0x41434533
 #define ACE3V_SCOPE_STATUS_VERSION	1U
+#define ACE3V_SCOPE_READ_MAX_OPS	128U
+#define ACE3V_SCOPE_READ_MAX_OP_BYTES	65536U
+#define ACE3V_SCOPE_MOD_NAME_MAX	128U
 
 enum ace3v_scope_cmd {
 	ACE3V_SCOPE_CMD_ADD_PID = 1,
@@ -19,6 +22,8 @@ enum ace3v_scope_cmd {
 	ACE3V_SCOPE_CMD_DEL_TARGET_MM = 8,
 	ACE3V_SCOPE_CMD_GET_STATUS = 9,
 	ACE3V_SCOPE_CMD_RESET_ALL = 10,
+	ACE3V_SCOPE_CMD_READ_MEM = 11,
+	ACE3V_SCOPE_CMD_FIND_MODULE = 12,
 };
 
 struct ace3v_scope_status {
@@ -28,6 +33,29 @@ struct ace3v_scope_status {
 	__u32 port_count;
 	__u32 mm_count;
 	__u32 session_count;
+};
+
+struct ace3v_scope_read_op {
+	__u64 remote_addr;
+	__u64 local_buf;
+	__u64 size;
+	__u64 bytes_read;
+	__s32 err;
+	__u32 reserved;
+};
+
+struct ace3v_scope_read_batch {
+	__u32 count;
+	__u32 flags;
+	__u64 ops_ptr;
+};
+
+struct ace3v_scope_mod_query {
+	__s32 pid;
+	__u32 flags;
+	char name[ACE3V_SCOPE_MOD_NAME_MAX];
+	__u64 start;
+	__u64 end;
 };
 
 struct mm_struct;

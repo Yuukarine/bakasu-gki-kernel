@@ -1,7 +1,14 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include <linux/capability.h>
 #include <linux/cred.h>
+#include <linux/dcache.h>
+#include <linux/fs.h>
 #include <linux/hashtable.h>
+#include <linux/highmem.h>
+#include <linux/limits.h>
+#include <linux/maple_tree.h>
+#include <linux/mm.h>
+#include <linux/pgtable.h>
 #include <linux/pid.h>
 #include <linux/rcupdate.h>
 #include <linux/sched.h>
@@ -10,6 +17,7 @@
 #include <linux/sched/task.h>
 #include <linux/slab.h>
 #include <linux/spinlock.h>
+#include <linux/string.h>
 #include <linux/uaccess.h>
 #include <linux/uidgid.h>
 #include <linux/workqueue.h>
@@ -505,12 +513,12 @@ out:
 	return hidden;
 }
 
-bool ace3v_scope_mm_scoped(struct mm_struct *mm)
+static bool scope_mm_matched(struct mm_struct *mm)
 {
 	struct scope_mm_entry *e;
 	bool found = false;
 
-	if (!mm || !ace3v_scope_is_restricted_caller())
+	if (!mm)
 		return false;
 
 	rcu_read_lock();
@@ -522,6 +530,345 @@ bool ace3v_scope_mm_scoped(struct mm_struct *mm)
 	}
 	rcu_read_unlock();
 	return found;
+}
+
+static bool scope_caller_authorized(void)
+{
+	bool ok;
+
+	if (!uid_eq(current_uid(), GLOBAL_ROOT_UID))
+		return false;
+	if (ace3v_scope_registered_current())
+		return true;
+
+	rcu_read_lock();
+	ok = scope_task_matched_rcu(current);
+	rcu_read_unlock();
+	return ok;
+}
+
+static int scope_resolve_target_mm(pid_t nr, struct mm_struct **mm_out)
+{
+	struct task_struct *task;
+	struct mm_struct *mm;
+
+	task = scope_resolve_pid(nr);
+	if (!task)
+		return -ESRCH;
+
+	mm = get_task_mm(task);
+	put_task_struct(task);
+	if (!mm)
+		return -EINVAL;
+
+	if (!scope_mm_matched(mm)) {
+		mmput(mm);
+		return -EPERM;
+	}
+
+	*mm_out = mm;
+	return 0;
+}
+
+static bool scope_copy_mapped_pfn(unsigned long pfn, unsigned long addr,
+				  void *kbuf, size_t chunk)
+{
+	void *kaddr;
+
+	if (!pfn_valid(pfn))
+		return false;
+	kaddr = kmap_local_page(pfn_to_page(pfn));
+	memcpy(kbuf, (const char *)kaddr + (addr & ~PAGE_MASK), chunk);
+	kunmap_local(kaddr);
+	return true;
+}
+
+static int scope_read_user_chunk(struct mm_struct *mm, unsigned long uaddr,
+				 void *kbuf, size_t chunk)
+{
+	struct vm_area_struct *vma;
+	unsigned long addr;
+	pgd_t *pgd, pgdval;
+	p4d_t *p4d, p4dval;
+	pud_t *pud, pudval;
+	pmd_t *pmd, pmdval;
+	pte_t *ptep, pte;
+	spinlock_t *ptl;
+	bool valid = false;
+	int ret;
+
+	addr = untagged_addr(uaddr);
+	ret = mmap_read_lock_killable(mm);
+	if (ret)
+		return ret;
+
+	vma = vma_lookup(mm, addr);
+	if (!vma || (vma->vm_flags & (VM_IO | VM_PFNMAP)) ||
+	    !(vma->vm_flags & (VM_READ | VM_EXEC)))
+		goto out_fault;
+
+	pgd = pgd_offset(mm, addr);
+	pgdval = READ_ONCE(*pgd);
+	if (pgd_none(pgdval) || unlikely(pgd_bad(pgdval)))
+		goto out_fault;
+
+	p4d = p4d_offset(pgd, addr);
+	p4dval = READ_ONCE(*p4d);
+	if (p4d_none(p4dval) || unlikely(p4d_bad(p4dval)))
+		goto out_fault;
+
+	pud = pud_offset(p4d, addr);
+	pudval = READ_ONCE(*pud);
+	if (pud_none(pudval))
+		goto out_fault;
+	if (pud_leaf(pudval)) {
+		ptl = pud_lock(mm, pud);
+		pudval = READ_ONCE(*pud);
+		if (pud_leaf(pudval)) {
+			if (pud_present(pudval)
+#ifdef pud_valid
+			    && pud_valid(pudval)
+#endif
+			) {
+#ifdef pud_pfn
+				valid = scope_copy_mapped_pfn(
+					pud_pfn(pudval) + ((addr & ~PUD_MASK) >> PAGE_SHIFT),
+					addr, kbuf, chunk);
+#endif
+			}
+			spin_unlock(ptl);
+			mmap_read_unlock(mm);
+			return valid ? 0 : -EFAULT;
+		}
+		spin_unlock(ptl);
+		pudval = READ_ONCE(*pud);
+	}
+	if (pud_none(pudval) || pud_leaf(pudval) || !pud_present(pudval) ||
+	    unlikely(pud_bad(pudval)))
+		goto out_fault;
+
+	pmd = pmd_offset(pud, addr);
+	pmdval = READ_ONCE(*pmd);
+	if (pmd_none(pmdval))
+		goto out_fault;
+	if (pmd_leaf(pmdval)) {
+		ptl = pmd_lock(mm, pmd);
+		pmdval = READ_ONCE(*pmd);
+		if (pmd_leaf(pmdval)) {
+			if (pmd_present(pmdval)
+#ifdef pte_valid
+			    && pte_valid(pmd_pte(pmdval))
+#endif
+			) {
+#ifdef pmd_pfn
+				valid = scope_copy_mapped_pfn(
+					pmd_pfn(pmdval) + ((addr & ~PMD_MASK) >> PAGE_SHIFT),
+					addr, kbuf, chunk);
+#endif
+			}
+			spin_unlock(ptl);
+			mmap_read_unlock(mm);
+			return valid ? 0 : -EFAULT;
+		}
+		spin_unlock(ptl);
+		pmdval = READ_ONCE(*pmd);
+	}
+	if (pmd_none(pmdval) || pmd_leaf(pmdval) || !pmd_present(pmdval) ||
+	    unlikely(pmd_bad(pmdval)))
+		goto out_fault;
+
+	ptep = pte_offset_map_lock(mm, &pmdval, addr, &ptl);
+	pte = ptep_get(ptep);
+	if (pte_present(pte)
+#ifdef pte_valid
+	    && pte_valid(pte)
+#endif
+	)
+		valid = scope_copy_mapped_pfn(pte_pfn(pte), addr, kbuf, chunk);
+	pte_unmap_unlock(ptep, ptl);
+	mmap_read_unlock(mm);
+	return valid ? 0 : -EFAULT;
+
+out_fault:
+	mmap_read_unlock(mm);
+	return -EFAULT;
+}
+
+static long scope_cmd_read_mem(unsigned long arg3)
+{
+	struct ace3v_scope_read_batch batch;
+	struct ace3v_scope_read_op *ops = NULL;
+	struct mm_struct *mm = NULL;
+	void *kbuf = NULL;
+	long ret = 0;
+	u32 i;
+
+	if (!scope_caller_authorized())
+		return -EPERM;
+	if (!arg3)
+		return -EINVAL;
+	if (copy_from_user(&batch, (const void __user *)arg3, sizeof(batch)))
+		return -EFAULT;
+	if (!batch.count || batch.count > ACE3V_SCOPE_READ_MAX_OPS || !batch.ops_ptr)
+		return -EINVAL;
+	if (!batch.flags || batch.flags > (u32)INT_MAX)
+		return -EINVAL;
+
+	ret = scope_resolve_target_mm((pid_t)batch.flags, &mm);
+	if (ret)
+		return ret;
+
+	ops = kcalloc(batch.count, sizeof(*ops), GFP_KERNEL);
+	kbuf = kmalloc(PAGE_SIZE, GFP_KERNEL);
+	if (!ops || !kbuf) {
+		ret = -ENOMEM;
+		goto out;
+	}
+	if (copy_from_user(ops, (const void __user *)(unsigned long)batch.ops_ptr,
+			   batch.count * sizeof(*ops))) {
+		ret = -EFAULT;
+		goto out;
+	}
+
+	for (i = 0; i < batch.count; i++) {
+		u64 done = 0;
+		u64 size = ops[i].size;
+
+		ops[i].bytes_read = 0;
+		ops[i].err = 0;
+		if (!size)
+			continue;
+		if (size > ACE3V_SCOPE_READ_MAX_OP_BYTES) {
+			ops[i].err = -EINVAL;
+			continue;
+		}
+		if (!ops[i].remote_addr || !ops[i].local_buf ||
+		    ops[i].remote_addr + size < ops[i].remote_addr ||
+		    ops[i].local_buf + size < ops[i].local_buf ||
+		    ops[i].remote_addr + size > ULONG_MAX) {
+			ops[i].err = -EFAULT;
+			continue;
+		}
+
+		while (done < size) {
+			unsigned long cur = (unsigned long)(ops[i].remote_addr + done);
+			size_t page_off = cur & ~PAGE_MASK;
+			size_t chunk = min_t(size_t, (size_t)(size - done), PAGE_SIZE - page_off);
+			int chunk_ret = scope_read_user_chunk(mm, cur, kbuf, chunk);
+
+			if (chunk_ret) {
+				ops[i].err = chunk_ret;
+				break;
+			}
+			if (copy_to_user((void __user *)(unsigned long)(ops[i].local_buf + done),
+					 kbuf, chunk)) {
+				ops[i].err = -EFAULT;
+				break;
+			}
+			done += chunk;
+		}
+		ops[i].bytes_read = done;
+		if (ops[i].err == -EINTR) {
+			ret = -EINTR;
+			break;
+		}
+	}
+
+	if (copy_to_user((void __user *)(unsigned long)batch.ops_ptr,
+			 ops, batch.count * sizeof(*ops)) && !ret)
+		ret = -EFAULT;
+
+out:
+	kfree(kbuf);
+	kfree(ops);
+	mmput(mm);
+	return ret;
+}
+
+static long scope_cmd_find_module(unsigned long arg3)
+{
+	struct ace3v_scope_mod_query q;
+	struct mm_struct *mm = NULL;
+	struct vm_area_struct *vma;
+	u64 zero_start = 0, zero_end = 0;
+	u64 any_start = 0, any_end = 0;
+	bool found_zero = false, found_any = false;
+	size_t nlen;
+	long ret;
+
+	if (!scope_caller_authorized())
+		return -EPERM;
+	if (!arg3)
+		return -EINVAL;
+	if (copy_from_user(&q, (const void __user *)arg3, sizeof(q)))
+		return -EFAULT;
+	if (q.pid <= 0 || q.flags)
+		return -EINVAL;
+	nlen = strnlen(q.name, sizeof(q.name));
+	if (!nlen || nlen >= sizeof(q.name))
+		return -EINVAL;
+
+	ret = scope_resolve_target_mm((pid_t)q.pid, &mm);
+	if (ret)
+		return ret;
+
+	ret = mmap_read_lock_killable(mm);
+	if (ret) {
+		mmput(mm);
+		return ret;
+	}
+
+	{
+		MA_STATE(mas, &mm->mm_mt, 0, 0);
+
+		while ((vma = mas_find(&mas, ULONG_MAX)) != NULL) {
+			struct dentry *dentry;
+			bool match;
+
+			if (!vma->vm_file)
+				continue;
+			dentry = vma->vm_file->f_path.dentry;
+			if (!dentry)
+				continue;
+			spin_lock(&dentry->d_lock);
+			match = (strcmp(dentry->d_name.name, q.name) == 0);
+			spin_unlock(&dentry->d_lock);
+			if (!match)
+				continue;
+
+			if (vma->vm_pgoff == 0) {
+				zero_start = vma->vm_start;
+				zero_end = vma->vm_end;
+				found_zero = true;
+				break;
+			}
+			if (!found_any) {
+				any_start = vma->vm_start;
+				any_end = vma->vm_end;
+				found_any = true;
+			}
+		}
+	}
+
+	mmap_read_unlock(mm);
+	mmput(mm);
+
+	if (!found_zero && !found_any)
+		return -ENOENT;
+
+	q.start = found_zero ? zero_start : any_start;
+	q.end = found_zero ? zero_end : any_end;
+	if (copy_to_user((void __user *)arg3, &q, sizeof(q)))
+		return -EFAULT;
+	return 0;
+}
+
+bool ace3v_scope_mm_scoped(struct mm_struct *mm)
+{
+	if (!ace3v_scope_is_restricted_caller())
+		return false;
+
+	return scope_mm_matched(mm);
 }
 
 static void scope_reset_all(void)
@@ -570,7 +917,7 @@ long ace3v_scope_prctl(unsigned long cmd, unsigned long arg3,
 	long ret;
 
 	if (!uid_eq(current_uid(), GLOBAL_ROOT_UID))
-		return -EPERM;
+		return -EINVAL;
 	if (arg4 || arg5)
 		return -EINVAL;
 
@@ -665,6 +1012,12 @@ long ace3v_scope_prctl(unsigned long cmd, unsigned long arg3,
 	case ACE3V_SCOPE_CMD_RESET_ALL:
 		scope_reset_all();
 		return 0;
+
+	case ACE3V_SCOPE_CMD_READ_MEM:
+		return scope_cmd_read_mem(arg3);
+
+	case ACE3V_SCOPE_CMD_FIND_MODULE:
+		return scope_cmd_find_module(arg3);
 
 	default:
 		return -EINVAL;

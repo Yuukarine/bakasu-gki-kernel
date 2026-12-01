@@ -451,6 +451,39 @@ void scope_module_cache_invalidate(struct scope_module_cache *cache, pid_t pid)
 	}
 }
 
+static bool scope_module_cache_lookup(const struct scope_module_cache *cache, pid_t pid,
+				      const char *module_name, uintptr_t *base_out)
+{
+	size_t i;
+
+	if (!cache)
+		return false;
+	for (i = 0; i < SCOPE_MOD_CACHE_CAP; i++) {
+		if (cache->entries[i].valid &&
+		    cache->entries[i].pid == pid &&
+		    strcmp(cache->entries[i].name, module_name) == 0) {
+			*base_out = cache->entries[i].base;
+			return true;
+		}
+	}
+	return false;
+}
+
+static void scope_module_cache_store(struct scope_module_cache *cache, pid_t pid,
+				     const char *module_name, uintptr_t chosen)
+{
+	size_t i;
+
+	if (!cache || strlen(module_name) >= sizeof(cache->entries[0].name))
+		return;
+	i = cache->next_slot % SCOPE_MOD_CACHE_CAP;
+	cache->next_slot = (i + 1) % SCOPE_MOD_CACHE_CAP;
+	cache->entries[i].pid = pid;
+	snprintf(cache->entries[i].name, sizeof(cache->entries[i].name), "%s", module_name);
+	cache->entries[i].base = chosen;
+	cache->entries[i].valid = true;
+}
+
 int scope_cached_module_base(struct scope_module_cache *cache, pid_t pid,
 			     const char *module_name, uintptr_t *base_out)
 {
@@ -459,7 +492,6 @@ int scope_cached_module_base(struct scope_module_cache *cache, pid_t pid,
 	size_t cap = 0;
 	ssize_t nread;
 	FILE *f;
-	size_t i;
 	uintptr_t zero_off_base = 0;
 	uintptr_t fallback_base = 0;
 	bool found_zero = false;
@@ -469,14 +501,8 @@ int scope_cached_module_base(struct scope_module_cache *cache, pid_t pid,
 	if (!cache || pid <= 0 || !module_name || !*module_name || !base_out)
 		return -EINVAL;
 
-	for (i = 0; i < SCOPE_MOD_CACHE_CAP; i++) {
-		if (cache->entries[i].valid &&
-		    cache->entries[i].pid == pid &&
-		    strcmp(cache->entries[i].name, module_name) == 0) {
-			*base_out = cache->entries[i].base;
-			return 0;
-		}
-	}
+	if (scope_module_cache_lookup(cache, pid, module_name, base_out))
+		return 0;
 
 	snprintf(maps_path, sizeof(maps_path), "/proc/%d/maps", (int)pid);
 	f = fopen(maps_path, "re");
@@ -534,16 +560,60 @@ int scope_cached_module_base(struct scope_module_cache *cache, pid_t pid,
 		return read_err ? read_err : -ENOENT;
 
 	uintptr_t chosen = found_zero ? zero_off_base : fallback_base;
-	if (strlen(module_name) < sizeof(cache->entries[0].name)) {
-		i = cache->next_slot % SCOPE_MOD_CACHE_CAP;
-		cache->next_slot = (i + 1) % SCOPE_MOD_CACHE_CAP;
-		cache->entries[i].pid = pid;
-		snprintf(cache->entries[i].name, sizeof(cache->entries[i].name), "%s", module_name);
-		cache->entries[i].base = chosen;
-		cache->entries[i].valid = true;
-	}
+	scope_module_cache_store(cache, pid, module_name, chosen);
 	*base_out = chosen;
 	return 0;
+}
+
+int scope_kernel_find_module(struct scope_module_cache *cache, pid_t pid,
+			     const char *module_name, uintptr_t *base_out)
+{
+	struct ace3v_scope_mod_query q;
+	size_t nlen;
+	int err;
+
+	if (pid <= 0 || !module_name || !*module_name || !base_out)
+		return -EINVAL;
+	nlen = strlen(module_name);
+	if (nlen >= sizeof(q.name))
+		return -ENAMETOOLONG;
+	if (geteuid() != 0)
+		return -EINVAL;
+
+	if (scope_module_cache_lookup(cache, pid, module_name, base_out))
+		return 0;
+
+	memset(&q, 0, sizeof(q));
+	q.pid = (int32_t)pid;
+	q.flags = 0;
+	memcpy(q.name, module_name, nlen + 1U);
+
+	if (prctl(ACE3V_SCOPE_PRCTL_OPTION, (unsigned long)ACE3V_SCOPE_CMD_FIND_MODULE,
+		  (unsigned long)(uintptr_t)&q, 0, 0) == 0) {
+		if (!q.start || q.end < q.start)
+			return -ENOENT;
+		scope_module_cache_store(cache, pid, module_name, (uintptr_t)q.start);
+		*base_out = (uintptr_t)q.start;
+		return 0;
+	}
+
+	err = errno ? -errno : -EIO;
+	return err;
+}
+
+int scope_kernel_find_module_or_fallback(struct scope_module_cache *cache, pid_t pid,
+					 const char *module_name, uintptr_t *base_out)
+{
+	int err;
+
+	if (!cache || pid <= 0 || !module_name || !*module_name || !base_out)
+		return -EINVAL;
+	err = scope_kernel_find_module(cache, pid, module_name, base_out);
+	if (err == 0)
+		return 0;
+	if (err == -EINVAL || err == -ENOSYS)
+		return scope_cached_module_base(cache, pid, module_name, base_out);
+	return err;
 }
 
 ssize_t scope_batch_vm_read(pid_t pid, struct scope_vm_read_op *ops, size_t count)
@@ -600,6 +670,77 @@ ssize_t scope_batch_vm_read(pid_t pid, struct scope_vm_read_op *ops, size_t coun
 		offset += chunk;
 	}
 	return total_read;
+}
+
+ssize_t scope_kernel_batch_read(pid_t pid, struct scope_vm_read_op *ops, size_t count)
+{
+	struct ace3v_scope_read_op kops[ACE3V_SCOPE_READ_MAX_OPS];
+	size_t map_idx[ACE3V_SCOPE_READ_MAX_OPS];
+	ssize_t total_read = 0;
+	size_t offset = 0;
+
+	if (pid <= 0 || (!ops && count > 0))
+		return -EINVAL;
+	for (size_t i = 0; i < count; i++) {
+		ops[i].ok = 0;
+		if (ops[i].size > ACE3V_SCOPE_READ_MAX_OP_BYTES)
+			return -EMSGSIZE;
+	}
+	if (geteuid() != 0)
+		return -EINVAL;
+
+	while (offset < count) {
+		size_t chunk = count - offset;
+		size_t valid = 0;
+
+		if (chunk > ACE3V_SCOPE_READ_MAX_OPS)
+			chunk = ACE3V_SCOPE_READ_MAX_OPS;
+
+		memset(kops, 0, sizeof(kops));
+		for (size_t i = 0; i < chunk; i++) {
+			struct scope_vm_read_op *op = &ops[offset + i];
+			if (!op->remote_addr || !op->local_buf || !op->size)
+				continue;
+			kops[valid].remote_addr = (uint64_t)op->remote_addr;
+			kops[valid].local_buf = (uint64_t)(uintptr_t)op->local_buf;
+			kops[valid].size = (uint64_t)op->size;
+			map_idx[valid] = offset + i;
+			valid++;
+		}
+
+		if (valid > 0) {
+			struct ace3v_scope_read_batch batch = {
+				.count = (uint32_t)valid,
+				.flags = (uint32_t)pid,
+				.ops_ptr = (uint64_t)(uintptr_t)kops,
+			};
+
+			if (prctl(ACE3V_SCOPE_PRCTL_OPTION, (unsigned long)ACE3V_SCOPE_CMD_READ_MEM,
+				  (unsigned long)(uintptr_t)&batch, 0, 0) != 0)
+				return errno ? -errno : -EIO;
+			for (size_t j = 0; j < valid; j++) {
+				if (kops[j].bytes_read > (uint64_t)(SSIZE_MAX - total_read))
+					return -EOVERFLOW;
+				total_read += (ssize_t)kops[j].bytes_read;
+				if (kops[j].err == 0 && kops[j].bytes_read == kops[j].size)
+					ops[map_idx[j]].ok = 1;
+			}
+		}
+		offset += chunk;
+	}
+	return total_read;
+}
+
+ssize_t scope_kernel_batch_read_or_fallback(pid_t pid, struct scope_vm_read_op *ops, size_t count)
+{
+	ssize_t ret;
+
+	if (pid <= 0 || (!ops && count > 0))
+		return -EINVAL;
+	ret = scope_kernel_batch_read(pid, ops, count);
+	if (ret == -EINVAL || ret == -ENOSYS)
+		return scope_batch_vm_read(pid, ops, count);
+	return ret;
 }
 
 static int send_sock_exact(int sock_fd, const uint8_t *buf, size_t len)

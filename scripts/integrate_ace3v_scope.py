@@ -214,6 +214,29 @@ FILE_PATCHES = [
          '\t}\n'
          '#endif'),
     ]),
+    ('net/unix/af_unix.c', '#include <net/af_unix.h>\n', INC_SUB, [
+        ('\telse {\n\t\tstruct sock *s = v;\n\t\tstruct unix_sock *u = unix_sk(s);\n\t\tunix_state_lock(s);',
+         '\telse {\n\t\tstruct sock *s = v;\n\t\tstruct unix_sock *u = unix_sk(s);\n'
+         '#ifdef CONFIG_ACE3V_SCOPE\n'
+         '\t\tif (ace3v_scope_sock_hidden(s, false))\n'
+         '\t\t\treturn 0;\n'
+         '#endif\n'
+         '\t\tunix_state_lock(s);'),
+    ]),
+    ('net/unix/diag.c', '#include <net/af_unix.h>\n', INC_SUB, [
+        ('\t\tsk_for_each(sk, &net->unx.table.buckets[slot]) {\n\t\t\tif (num < s_num)\n\t\t\t\tgoto next;',
+         '\t\tsk_for_each(sk, &net->unx.table.buckets[slot]) {\n\t\t\tif (num < s_num)\n\t\t\t\tgoto next;\n'
+         '#ifdef CONFIG_ACE3V_SCOPE\n'
+         '\t\t\tif (ace3v_scope_sock_hidden(sk, false))\n'
+         '\t\t\t\tgoto next;\n'
+         '#endif'),
+        ('\tsk = unix_lookup_by_ino(net, req->udiag_ino);\n\terr = -ENOENT;\n\tif (sk == NULL)\n\t\tgoto out_nosk;',
+         '\tsk = unix_lookup_by_ino(net, req->udiag_ino);\n\terr = -ENOENT;\n\tif (sk == NULL)\n\t\tgoto out_nosk;\n'
+         '#ifdef CONFIG_ACE3V_SCOPE\n'
+         '\tif (ace3v_scope_sock_hidden(sk, false))\n'
+         '\t\tgoto out;\n'
+         '#endif'),
+    ]),
     ('fs/proc/task_mmu.c', '#include <linux/pagewalk.h>\n', INC_SUB, [
         ('static void\nshow_map_vma(struct seq_file *m, struct vm_area_struct *vma)\n{',
          '#ifdef CONFIG_ACE3V_SCOPE\n'
@@ -240,12 +263,39 @@ FILE_PATCHES = [
          '\t\treturn;\n'
          '#endif\n'
          '\tif (file) {'),
-        ('\tmemset(&mss, 0, sizeof(mss));\n\n\tif (!vma_pages(vma))',
+        ('\tmemset(&mss, 0, sizeof(mss));\n\n\tif (!vma_pages(vma))\n\t\tgoto show_pad;\n\n\tsmap_gather_stats(vma, &mss, 0);',
+         '\tmemset(&mss, 0, sizeof(mss));\n\n\tif (!vma_pages(vma))\n\t\tgoto show_pad;\n'
          '#ifdef CONFIG_ACE3V_SCOPE\n'
          '\tif (ace3v_scope_hide_uprobes_vma(vma))\n'
-         '\t\treturn 0;\n'
+         '\t\tgoto show_pad;\n'
+         '#endif\n\n\tsmap_gather_stats(vma, &mss, 0);'),
+        ('\tvma_start = vma->vm_start;\n\tdo {\n\t\tsmap_gather_stats(vma, &mss, 0);',
+         '\tvma_start = vma->vm_start;\n\tdo {\n'
+         '#ifdef CONFIG_ACE3V_SCOPE\n'
+         '\t\tif (ace3v_scope_hide_uprobes_vma(vma))\n'
+         '\t\t\tgoto rollup_next;\n'
          '#endif\n'
-         '\tmemset(&mss, 0, sizeof(mss));\n\n\tif (!vma_pages(vma))'),
+         '\t\tsmap_gather_stats(vma, &mss, 0);'),
+        ('\t\t\t/* Case 4 above */\n'
+         '\t\t\tif (vma->vm_end > last_vma_end)\n'
+         '\t\t\t\tsmap_gather_stats(vma, &mss, last_vma_end);\n'
+         '\t\t}\n'
+         '\t\t/* Case 2 above */\n'
+         '\t} while ((vma = mas_find(&mas, ULONG_MAX)) != NULL);',
+         '\t\t\t/* Case 4 above */\n'
+         '#ifdef CONFIG_ACE3V_SCOPE\n'
+         '\t\t\tif (vma->vm_end > last_vma_end && !ace3v_scope_hide_uprobes_vma(vma))\n'
+         '#else\n'
+         '\t\t\tif (vma->vm_end > last_vma_end)\n'
+         '#endif\n'
+         '\t\t\t\tsmap_gather_stats(vma, &mss, last_vma_end);\n'
+         '\t\t}\n'
+         '\t\t/* Case 2 above */\n'
+         '#ifdef CONFIG_ACE3V_SCOPE\n'
+         'rollup_next:\n'
+         '\t\t;\n'
+         '#endif\n'
+         '\t} while ((vma = mas_find(&mas, ULONG_MAX)) != NULL);'),
         ('\tif (!start)\n\t\twalk_page_vma(vma, ops, mss);\n\telse\n\t\twalk_page_range(vma->vm_mm, start, vma->vm_end, ops, mss);\n}',
          '\tif (!start)\n\t\twalk_page_vma(vma, ops, mss);\n\telse\n\t\twalk_page_range(vma->vm_mm, start, vma->vm_end, ops, mss);\n'
          '#ifdef CONFIG_ACE3V_SCOPE\n'

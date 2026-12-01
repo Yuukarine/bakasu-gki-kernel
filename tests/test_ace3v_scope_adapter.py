@@ -41,6 +41,8 @@ class ScopeAdapterTests(unittest.TestCase):
 #include <string.h>
 #include <sys/mman.h>
 #include <sys/socket.h>
+#include <sys/syscall.h>
+#include <sys/uio.h>
 #include <unistd.h>
 #include "ace3v_scope_adapter.h"
 
@@ -55,6 +57,25 @@ static unsigned long g_fail_cmd = 0;
 static int g_fail_errno = 0;
 static unsigned long g_eexist_cmd = 0;
 
+static uintptr_t g_mock_fault_addr = 0;
+static int g_mock_allow_read_mem = 1;
+static int g_mock_allow_find_mod = 1;
+static uid_t g_mock_euid = 0;
+static int g_pvm_calls = 0;
+
+uid_t geteuid(void)
+{
+    return g_mock_euid;
+}
+
+ssize_t process_vm_readv(pid_t pid, const struct iovec *local_iov, unsigned long liovcnt,
+                         const struct iovec *remote_iov, unsigned long riovcnt,
+                         unsigned long flags)
+{
+    g_pvm_calls++;
+    return syscall(SYS_process_vm_readv, pid, local_iov, liovcnt, remote_iov, riovcnt, flags);
+}
+
 static void reset_mock(void)
 {
     memset(g_logs, 0, sizeof(g_logs));
@@ -62,6 +83,10 @@ static void reset_mock(void)
     g_fail_cmd = 0;
     g_fail_errno = 0;
     g_eexist_cmd = 0;
+    g_mock_allow_read_mem = 1;
+    g_mock_allow_find_mod = 1;
+    g_mock_euid = 0;
+    g_pvm_calls = 0;
 }
 
 int prctl(int option, unsigned long arg2, unsigned long arg3,
@@ -86,6 +111,64 @@ int prctl(int option, unsigned long arg2, unsigned long arg3,
         st->port_count = 0;
         st->mm_count = 1;
         st->session_count = 1;
+        return 0;
+    }
+    if (arg2 == ACE3V_SCOPE_CMD_READ_MEM) {
+        if (!g_mock_allow_read_mem) {
+            errno = EINVAL;
+            return -1;
+        }
+        struct ace3v_scope_read_batch *b = (struct ace3v_scope_read_batch *)(uintptr_t)arg3;
+        if (!b || !b->count || b->count > ACE3V_SCOPE_READ_MAX_OPS || !b->ops_ptr || !b->flags) {
+            errno = EINVAL;
+            return -1;
+        }
+        struct ace3v_scope_read_op *kops = (struct ace3v_scope_read_op *)(uintptr_t)b->ops_ptr;
+        for (uint32_t i = 0; i < b->count; i++) {
+            kops[i].bytes_read = 0;
+            kops[i].err = 0;
+            if (!kops[i].size)
+                continue;
+            if (kops[i].size > ACE3V_SCOPE_READ_MAX_OP_BYTES) {
+                kops[i].err = -EINVAL;
+                continue;
+            }
+            if (g_mock_fault_addr &&
+                kops[i].remote_addr <= (uint64_t)g_mock_fault_addr &&
+                kops[i].remote_addr + kops[i].size > (uint64_t)g_mock_fault_addr) {
+                uint64_t partial = (uint64_t)g_mock_fault_addr - kops[i].remote_addr;
+                if (partial > 0)
+                    memcpy((void *)(uintptr_t)kops[i].local_buf,
+                           (const void *)(uintptr_t)kops[i].remote_addr,
+                           (size_t)partial);
+                kops[i].bytes_read = partial;
+                kops[i].err = -EFAULT;
+                continue;
+            }
+            memcpy((void *)(uintptr_t)kops[i].local_buf,
+                   (const void *)(uintptr_t)kops[i].remote_addr,
+                   (size_t)kops[i].size);
+            kops[i].bytes_read = kops[i].size;
+        }
+        return 0;
+    }
+    if (arg2 == ACE3V_SCOPE_CMD_FIND_MODULE) {
+        if (!g_mock_allow_find_mod) {
+            errno = EINVAL;
+            return -1;
+        }
+        struct ace3v_scope_mod_query *q = (struct ace3v_scope_mod_query *)(uintptr_t)arg3;
+        if (!q || q->pid <= 0 || q->flags != 0 || q->name[0] == '\0') {
+            errno = EINVAL;
+            return -1;
+        }
+        if (strcmp(q->name, "libkernel_virt.so") == 0) {
+            q->start = 0x7abc001000ULL;
+            q->end = 0x7abc201000ULL;
+            return 0;
+        }
+        errno = ENOENT;
+        return -1;
     }
     return 0;
 }
@@ -182,6 +265,58 @@ int main(int argc, char **argv)
     assert(base1 == (uintptr_t)m_zero);
     assert(scope_cached_module_base(&cache, getpid(), "longmod_ace3v.so", &base2) == 0);
     assert(base2 == base1);
+
+    /* 2b. Zero-procfs kernel module lookup: strict fail-closed vs explicit _or_fallback */
+    reset_mock();
+    uintptr_t kbase = 0, kbase_cached = 0;
+    assert(scope_kernel_find_module(&cache, 99999, "libkernel_virt.so", &kbase) == 0);
+    assert(kbase == 0x7abc001000ULL && g_log_count == 1);
+    assert(g_logs[0].a2 == ACE3V_SCOPE_CMD_FIND_MODULE);
+    assert(scope_kernel_find_module(&cache, 99999, "libkernel_virt.so", &kbase_cached) == 0);
+    assert(kbase_cached == kbase && g_log_count == 1); /* served from cache without prctl */
+
+    /* Strict call with non-root geteuid() != 0 returns -EINVAL without prctl or /proc access */
+    reset_mock();
+    scope_module_cache_invalidate(&cache, getpid());
+    g_mock_euid = 1000;
+    assert(scope_kernel_find_module(&cache, getpid(), "longmod_ace3v.so", &kbase) == -EINVAL);
+    assert(g_log_count == 0);
+
+    /* Strict call NEVER falls back to /proc/<pid>/maps on -EINVAL or -ENOSYS (even if mapped!) */
+    reset_mock();
+    g_mock_allow_find_mod = 0;
+    assert(scope_kernel_find_module(&cache, getpid(), "longmod_ace3v.so", &kbase) == -EINVAL);
+    reset_mock();
+    g_fail_cmd = ACE3V_SCOPE_CMD_FIND_MODULE;
+    g_fail_errno = ENOSYS;
+    assert(scope_kernel_find_module(&cache, getpid(), "longmod_ace3v.so", &kbase) == -ENOSYS);
+
+    /* Explicit _or_fallback MUST still fail closed on -EPERM / -ESRCH / -ENOENT */
+    reset_mock();
+    g_fail_cmd = ACE3V_SCOPE_CMD_FIND_MODULE;
+    g_fail_errno = EPERM;
+    assert(scope_kernel_find_module_or_fallback(&cache, getpid(), "longmod_ace3v.so", &kbase) == -EPERM);
+    reset_mock();
+    g_fail_cmd = ACE3V_SCOPE_CMD_FIND_MODULE;
+    g_fail_errno = ESRCH;
+    assert(scope_kernel_find_module_or_fallback(&cache, getpid(), "longmod_ace3v.so", &kbase) == -ESRCH);
+    reset_mock();
+    assert(scope_kernel_find_module_or_fallback(&cache, getpid(), "longmod_ace3v.so", &kbase) == -ENOENT);
+
+    /* Explicit _or_fallback falls back cleanly on -EINVAL / -ENOSYS */
+    reset_mock();
+    g_mock_allow_find_mod = 0;
+    kbase = 0;
+    assert(scope_kernel_find_module_or_fallback(&cache, getpid(), "longmod_ace3v.so", &kbase) == 0);
+    assert(kbase == (uintptr_t)m_zero);
+    reset_mock();
+    scope_module_cache_invalidate(&cache, getpid());
+    g_fail_cmd = ACE3V_SCOPE_CMD_FIND_MODULE;
+    g_fail_errno = ENOSYS;
+    kbase = 0;
+    assert(scope_kernel_find_module_or_fallback(&cache, getpid(), "longmod_ace3v.so", &kbase) == 0);
+    assert(kbase == (uintptr_t)m_zero);
+    assert(scope_kernel_find_module_or_fallback(NULL, getpid(), "nonexistent.so", &kbase) == -EINVAL);
     munmap(arena, (size_t)(4 * page_sz));
 
     /* 3. Batch process_vm_readv: chunk >=2 failure must propagate negative -errno */
@@ -209,6 +344,103 @@ int main(int argc, char **argv)
         assert(out[i] == g_test_vals[i]);
     }
     munmap(prot_none, (size_t)page_sz);
+
+    /* 3b. Kernel READ_MEM (>128 ops, unaligned cross-page 8192B, partial fault, strict fail-closed vs _or_fallback) */
+    reset_mock();
+    memset(out, 0, sizeof(out));
+    for (size_t i = 0; i < 130; i++)
+        ops[i].ok = 0;
+    total = scope_kernel_batch_read(getpid(), ops, 130);
+    assert(total == (ssize_t)(130 * sizeof(uint64_t)));
+    assert(g_log_count == 2 && g_pvm_calls == 0);
+    assert(g_logs[0].a2 == ACE3V_SCOPE_CMD_READ_MEM && g_logs[1].a2 == ACE3V_SCOPE_CMD_READ_MEM);
+    for (size_t i = 0; i < 130; i++) {
+        assert(ops[i].ok == 1);
+        assert(out[i] == g_test_vals[i]);
+    }
+
+    /* Unaligned cross-page read (8192 bytes spanning 3 pages from page_sz + 137) */
+    uint8_t *cross_src = mmap(NULL, (size_t)(4 * page_sz), PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    assert(cross_src != MAP_FAILED);
+    uint8_t *cross_dst = malloc(8192);
+    assert(cross_dst != NULL);
+    for (size_t i = 0; i < (size_t)(4 * page_sz); i++)
+        cross_src[i] = (uint8_t)(i * 17U + 3U);
+    struct scope_vm_read_op cross_op = {
+        .remote_addr = (uintptr_t)(cross_src + page_sz + 137U),
+        .local_buf = cross_dst,
+        .size = 8192,
+        .ok = 0,
+    };
+    reset_mock();
+    assert(scope_kernel_batch_read(getpid(), &cross_op, 1) == 8192);
+    assert(cross_op.ok == 1 && g_pvm_calls == 0);
+    assert(memcmp(cross_dst, cross_src + page_sz + 137U, 8192) == 0);
+
+    /* Partial fault inside read batch */
+    uint8_t partial_dst[256];
+    uint64_t ok_val = 0;
+    struct scope_vm_read_op part_ops[2] = {
+        { (uintptr_t)&g_test_vals[5], &ok_val, sizeof(ok_val), 0 },
+        { (uintptr_t)(cross_src + 64U), partial_dst, sizeof(partial_dst), 0 },
+    };
+    g_mock_fault_addr = (uintptr_t)(cross_src + 128U);
+    assert(scope_kernel_batch_read(getpid(), part_ops, 2) == (ssize_t)(sizeof(ok_val) + 64U));
+    assert(part_ops[0].ok == 1 && ok_val == g_test_vals[5]);
+    assert(part_ops[1].ok == 0 && g_pvm_calls == 0);
+    g_mock_fault_addr = 0;
+    free(cross_dst);
+    munmap(cross_src, (size_t)(4 * page_sz));
+
+    /* Oversize op (>64K) rejected cleanly before prctl */
+    struct scope_vm_read_op huge_op = { (uintptr_t)&g_test_vals[0], out, ACE3V_SCOPE_READ_MAX_OP_BYTES + 1U, 0 };
+    assert(scope_kernel_batch_read(getpid(), &huge_op, 1) == -EMSGSIZE);
+
+    /* Strict call MUST return -EINVAL/-ENOSYS on non-root/unpatched kernel with ZERO process_vm_readv! */
+    reset_mock();
+    g_mock_euid = 1000;
+    assert(scope_kernel_batch_read(getpid(), &ops[0], 1) == -EINVAL);
+    assert(g_log_count == 0 && g_pvm_calls == 0);
+
+    reset_mock();
+    g_mock_allow_read_mem = 0;
+    assert(scope_kernel_batch_read(getpid(), &ops[0], 1) == -EINVAL);
+    assert(g_pvm_calls == 0);
+
+    reset_mock();
+    g_fail_cmd = ACE3V_SCOPE_CMD_READ_MEM;
+    g_fail_errno = ENOSYS;
+    assert(scope_kernel_batch_read(getpid(), &ops[0], 1) == -ENOSYS);
+    assert(g_pvm_calls == 0);
+
+    /* Explicit _or_fallback MUST fail closed on -EPERM / -ESRCH without process_vm_readv */
+    reset_mock();
+    g_fail_cmd = ACE3V_SCOPE_CMD_READ_MEM;
+    g_fail_errno = EPERM;
+    assert(scope_kernel_batch_read_or_fallback(getpid(), &ops[0], 1) == -EPERM);
+    assert(g_pvm_calls == 0);
+
+    reset_mock();
+    g_fail_cmd = ACE3V_SCOPE_CMD_READ_MEM;
+    g_fail_errno = ESRCH;
+    assert(scope_kernel_batch_read_or_fallback(getpid(), &ops[0], 1) == -ESRCH);
+    assert(g_pvm_calls == 0);
+
+    /* Explicit _or_fallback succeeds on -EINVAL / -ENOSYS via process_vm_readv */
+    reset_mock();
+    g_mock_allow_read_mem = 0;
+    memset(out, 0, sizeof(out));
+    ops[0].ok = 0;
+    assert(scope_kernel_batch_read_or_fallback(getpid(), ops, 1) == (ssize_t)sizeof(uint64_t));
+    assert(ops[0].ok == 1 && out[0] == g_test_vals[0] && g_pvm_calls == 1);
+
+    reset_mock();
+    g_fail_cmd = ACE3V_SCOPE_CMD_READ_MEM;
+    g_fail_errno = ENOSYS;
+    memset(out, 0, sizeof(out));
+    ops[0].ok = 0;
+    assert(scope_kernel_batch_read_or_fallback(getpid(), ops, 1) == (ssize_t)sizeof(uint64_t));
+    assert(ops[0].ok == 1 && out[0] == g_test_vals[0] && g_pvm_calls == 1);
 
     /* 4. AF_UNIX EPIPE without SIGPIPE death (default SIG_DFL active!) */
     signal(SIGPIPE, SIG_DFL);
@@ -356,10 +588,35 @@ int main(int argc, char **argv)
     def test_step_pc_removed_and_no_64k_stack_buf(self):
         hdr = (ADAPTER_DIR / 'ace3v_scope_adapter.h').read_text()
         src = (ADAPTER_DIR / 'ace3v_scope_adapter.c').read_text()
+        smoke = (ADAPTER_DIR / 'smoke_android.c').read_text()
         self.assertNotIn('scope_hwbp_arm64_step_pc', hdr)
         self.assertNotIn('scope_hwbp_arm64_step_pc', src)
         self.assertNotIn('buf[ACE3V_SCOPE_FRAME_LIMIT]', src)
         self.assertIn('MSG_NOSIGNAL', src)
+        self.assertLess(hdr.index('#include <signal.h>'), hdr.index('#include "hwbp_pool.h"'))
+        for tok in (
+            'ACE3V_SCOPE_CMD_READ_MEM = 11',
+            'ACE3V_SCOPE_CMD_FIND_MODULE = 12',
+            'scope_kernel_batch_read',
+            'scope_kernel_find_module',
+            'scope_kernel_batch_read_or_fallback',
+            'scope_kernel_find_module_or_fallback',
+        ):
+            self.assertIn(tok, hdr)
+        self.assertIn('ACE3V_SCOPE_CMD_READ_MEM', src)
+        self.assertIn('ACE3V_SCOPE_CMD_FIND_MODULE', src)
+        self.assertIn('scope_kernel_batch_read_or_fallback', smoke)
+        self.assertIn('scope_kernel_find_module_or_fallback', smoke)
+
+        standalone_c = self.d / 'standalone_hdr.c'
+        standalone_o = self.d / 'standalone_hdr.o'
+        standalone_c.write_text('#include "ace3v_scope_adapter.h"\nint dummy_fn(void) { return ACE3V_SCOPE_CMD_READ_MEM; }\n')
+        subprocess.run([
+            'cc', '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror',
+            '-I', str(ADAPTER_DIR),
+            '-I', str(ROOT / 'tools/ace3v-hwbp-pool'),
+            '-c', str(standalone_c), '-o', str(standalone_o),
+        ], check=True)
 
 
 if __name__ == '__main__':

@@ -36,6 +36,12 @@ class Scope(unittest.TestCase):
                 extra = 'void release_task(struct task_struct *p)\n{\n'
             elif rel == 'fs/exec.c':
                 extra = 'int begin_new_exec(struct linux_binprm * bprm)\n{\n'
+            elif rel == 'net/unix/af_unix.c':
+                extra = 'static int unix_seq_show(struct seq_file *seq, void *v)\n{\n\tif (0) {}\n'
+            elif rel == 'net/unix/diag.c':
+                extra = 'static int unix_diag_funcs(struct net *net)\n{\n'
+            elif rel == 'fs/proc/task_mmu.c':
+                extra = 'static int show_smap(struct seq_file *m, void *v)\n{\n'
             body = header + extra + '\n'.join(anchor for anchor, _ in hunks) + '\n}\n'
             values[rel] = body
         for name, value in values.items():
@@ -76,7 +82,32 @@ class Scope(unittest.TestCase):
         self.assertIn('ACE3V_SCOPE_PRCTL_OPTION', (self.d / 'kernel/sys.c').read_text())
         self.assertIn('ace3v_scope_task_hidden', (self.d / 'fs/proc/base.c').read_text())
         self.assertIn('ace3v_scope_sock_hidden', (self.d / 'net/ipv4/inet_diag.c').read_text())
-        self.assertIn('ace3v_scope_hide_uprobes_vma', (self.d / 'fs/proc/task_mmu.c').read_text())
+        af_unix = (self.d / 'net/unix/af_unix.c').read_text()
+        self.assertIn('ace3v_scope_sock_hidden(s, false)', af_unix)
+        unix_diag = (self.d / 'net/unix/diag.c').read_text()
+        self.assertIn('ace3v_scope_sock_hidden(sk, false)', unix_diag)
+        self.assertIn('goto next;', unix_diag)
+        self.assertIn('goto out;', unix_diag)
+        task_mmu = (self.d / 'fs/proc/task_mmu.c').read_text()
+        self.assertIn('ace3v_scope_hide_uprobes_vma', task_mmu)
+        smap_guard = 'if (ace3v_scope_hide_uprobes_vma(vma))\n\t\tgoto show_pad;'
+        self.assertIn(smap_guard, task_mmu)
+        self.assertLess(task_mmu.index(smap_guard), task_mmu.index('smap_gather_stats(vma, &mss, 0);'))
+        rollup_guard = 'if (ace3v_scope_hide_uprobes_vma(vma))\n\t\t\tgoto rollup_next;'
+        self.assertIn(rollup_guard, task_mmu)
+        self.assertIn('rollup_next:', task_mmu)
+        self.assertIn('!ace3v_scope_hide_uprobes_vma(vma)', task_mmu)
+
+        h = (ROOT / 'security/ace3v_scope/ace3v_scope.h').read_text()
+        for tok in (
+            'ACE3V_SCOPE_CMD_READ_MEM = 11',
+            'ACE3V_SCOPE_CMD_FIND_MODULE = 12',
+            'struct ace3v_scope_read_op',
+            'struct ace3v_scope_read_batch',
+            'struct ace3v_scope_mod_query',
+        ):
+            self.assertIn(tok, h)
+
         c = (ROOT / 'security/ace3v_scope/ace3v_scope.c').read_text()
         for table in ('pid_ht', 'uid_ht', 'port_ht', 'mm_ht'):
             self.assertIn('DEFINE_HASHTABLE(' + table, c)
@@ -84,9 +115,22 @@ class Scope(unittest.TestCase):
             'rcu_read_lock()', 'spin_lock_irqsave(', 'call_rcu(', 'queue_work(',
             'mmgrab(', 'mmdrop(', 'get_task_struct(', 'put_task_struct(',
             'uid_eq(current_uid(), GLOBAL_ROOT_UID)', 'capable(CAP_SYS_ADMIN)',
+            'if (!uid_eq(current_uid(), GLOBAL_ROOT_UID))\n\t\treturn -EINVAL;',
+            'ACE3V_SCOPE_CMD_READ_MEM', 'ACE3V_SCOPE_CMD_FIND_MODULE',
+            'scope_mm_matched(', 'ace3v_scope_registered_current()',
+            'mmap_read_lock_killable(', 'vma_lookup(', 'pgd_offset(', 'p4d_offset(',
+            'pud_offset(', 'pud_leaf(', 'pud_lock(', 'pmd_offset(', 'pmd_leaf(', 'pmd_lock(',
+            'READ_ONCE(*pgd)', 'READ_ONCE(*p4d)', 'READ_ONCE(*pud)', 'READ_ONCE(*pmd)',
+            'pte_offset_map_lock(mm, &pmdval, addr, &ptl)', 'ptep_get(ptep)',
+            'kmap_local_page(', 'kunmap_local(', 'pte_unmap_unlock(', 'pfn_valid(',
+            'MA_STATE(mas, &mm->mm_mt, 0, 0);', 'mas_find(', 'vma->vm_pgoff == 0',
         ):
             self.assertIn(token, c)
-        for token in ('EXPORT_SYMBOL', 'SYSCALL_DEFINE', 'proc_create', 'misc_register', 'printk(', 'pr_info('):
+        for token in (
+            'EXPORT_SYMBOL', 'SYSCALL_DEFINE', 'proc_create', 'misc_register', 'printk(', 'pr_info(',
+            'get_user_pages_remote', 'access_process_vm', 'ptrace_may_access', 'expand_stack',
+            'if (!ptep)',
+        ):
             self.assertNotIn(token, c)
         self.assertEqual(
             re.findall(r'^struct (\w+) \{', c, re.M),

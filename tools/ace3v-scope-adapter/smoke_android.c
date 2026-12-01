@@ -2,6 +2,7 @@
 #define _GNU_SOURCE
 #include "ace3v_scope_adapter.h"
 
+#include <errno.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -25,9 +26,40 @@ static int run_self_check(void)
 	op.remote_addr = (uintptr_t)&magic;
 	op.local_buf = &observed;
 	op.size = sizeof(observed);
-	nread = scope_batch_vm_read(getpid(), &op, 1);
-	if (nread != (ssize_t)sizeof(observed) || !op.ok || observed != magic)
+
+	/* Strict API must fail closed (-EINVAL) as non-root or unpatched kernel without fallback. */
+	nread = scope_kernel_batch_read(getpid(), &op, 1);
+	if (geteuid() != 0 && nread != -EINVAL)
 		return 1;
+	if (nread < 0 && nread != -EINVAL && nread != -ENOSYS && nread != -EPERM)
+		return 1;
+
+	/* Opt-in host diagnostic fallback must succeed reading self memory. */
+	observed = 0;
+	op.ok = 0;
+	nread = scope_kernel_batch_read_or_fallback(getpid(), &op, 1);
+	if (nread != (ssize_t)sizeof(observed) || !op.ok || observed != magic)
+		return 5;
+
+	{
+		char exe_path[256];
+		ssize_t elen = readlink("/proc/self/exe", exe_path, sizeof(exe_path) - 1);
+		if (elen > 0) {
+			const char *exe_name;
+			uintptr_t b1 = 0, b2 = 0;
+			int ferr;
+			exe_path[elen] = '\0';
+			exe_name = strrchr(exe_path, '/');
+			exe_name = exe_name ? exe_name + 1 : exe_path;
+			ferr = scope_kernel_find_module(&cache, getpid(), exe_name, &b1);
+			if (geteuid() != 0 && ferr != -EINVAL)
+				return 6;
+			if (scope_kernel_find_module_or_fallback(&cache, getpid(), exe_name, &b1) != 0 || b1 == 0)
+				return 6;
+			if (scope_kernel_find_module_or_fallback(&cache, getpid(), exe_name, &b2) != 0 || b2 != b1)
+				return 7;
+		}
+	}
 
 	memfd = scope_create_sealed_memfd("ace3v-adapter-smoke", &magic, sizeof(magic));
 	if (memfd < 0)
@@ -54,10 +86,12 @@ int main(int argc, char **argv)
 		struct ace3v_scope_status st;
 		struct scope_hwbp_watch w;
 		struct scope_hwbp_sample sample;
+		struct scope_vm_read_op kread_op;
 		struct hwbp_pool pool;
 		struct hwbp_handle h;
 		uintptr_t base = 0;
 
+		memset(&kread_op, 0, sizeof(kread_op));
 		(void)scope_self_cloak_init(0, 0);
 		(void)scope_self_cloak_add_port(0);
 		(void)scope_self_cloak_del_port(0);
@@ -70,6 +104,10 @@ int main(int argc, char **argv)
 		(void)scope_hwbp_arm64_watch_poll(&w, &sample, 1);
 		scope_hwbp_arm64_watch_close(&w);
 		(void)scope_cached_module_base(NULL, 1, "libc.so", &base);
+		(void)scope_kernel_find_module(NULL, 1, "libc.so", &base);
+		(void)scope_kernel_find_module_or_fallback(NULL, 1, "libc.so", &base);
+		(void)scope_kernel_batch_read(1, &kread_op, 1);
+		(void)scope_kernel_batch_read_or_fallback(1, &kread_op, 1);
 		(void)scope_pc_stream_send("/nonexistent", &base, sizeof(base));
 		(void)scope_pc_stream_send_memfd("/nonexistent", -1);
 	}
